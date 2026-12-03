@@ -622,6 +622,10 @@
     sleepTimerEndsAt: 0,
     sleepTimerInterval: null,
     sleepFadeRaf: null,
+    giftWhatsappOverride: '',
+    replyModalIndex: 0,
+    replyModalNewArrival: false,
+    replyDeleteArmed: false,
   };
 
   // DOM References
@@ -773,6 +777,8 @@
     deskMoodBackdrop: document.getElementById('desk-mood-backdrop'),
     btnAtmosphere: document.getElementById('btn-atmosphere'),
     atmosphereLabel: document.getElementById('atmosphere-label'),
+    btnReplyInbox: document.getElementById('btn-reply-inbox'),
+    replyInboxBadge: document.getElementById('reply-inbox-badge'),
     btnPrivacy: document.getElementById('btn-privacy'),
     btnPrintBook: document.getElementById('btn-print-book'),
     btnExitGift: document.getElementById('btn-exit-gift'),
@@ -802,8 +808,23 @@
     btnRemovePin: document.getElementById('btn-remove-pin'),
     giftHeadingInput: document.getElementById('gift-heading-input'),
     giftGreetingInput: document.getElementById('gift-greeting-input'),
+    giftWaInput: document.getElementById('gift-wa-input'),
     btnSaveGiftConfig: document.getElementById('btn-save-gift-config'),
+    btnCopyGiftLink: document.getElementById('btn-copy-gift-link'),
     btnToggleGiftMode: document.getElementById('btn-toggle-gift-mode'),
+    replyNotificationOverlay: document.getElementById('reply-notification-overlay'),
+    btnCloseReplyModal: document.getElementById('btn-close-reply-modal'),
+    replyModalKicker: document.getElementById('reply-modal-kicker'),
+    replyModalSender: document.getElementById('reply-modal-sender'),
+    replyModalDate: document.getElementById('reply-modal-date'),
+    replyModalBody: document.getElementById('reply-modal-body'),
+    replyModalPager: document.getElementById('reply-modal-pager'),
+    btnReplyPrev: document.getElementById('btn-reply-prev'),
+    replyModalCounter: document.getElementById('reply-modal-counter'),
+    btnReplyNext: document.getElementById('btn-reply-next'),
+    btnExportIncomingReply: document.getElementById('btn-export-incoming-reply'),
+    btnAckReply: document.getElementById('btn-ack-reply'),
+    btnDeleteIncomingReply: document.getElementById('btn-delete-incoming-reply'),
     privacyBackupSection: document.getElementById('privacy-backup-section'),
     btnBackupJson: document.getElementById('btn-backup-json'),
     importJsonInput: document.getElementById('import-json-input'),
@@ -2746,6 +2767,10 @@
         state.giftMode = true;
         state.giftUrlForced = true;
       }
+      const waParam = searchParams.get('wa');
+      if (waParam) {
+        state.giftWhatsappOverride = normalizeWhatsappNumber(waParam);
+      }
     } catch {
       // Ignore URL parse error
     }
@@ -2827,7 +2852,10 @@
         greeting:
           'Buku kecil ini ditulis diam-diam sepanjang 2026 — tentang jatuh bangun, rumah kedua di KSE, dan rasa syukur karena pernah mengenalmu.',
         sender: '— Riski',
+        whatsappNumber: '',
       };
+    } else if (typeof book.giftConfig.whatsappNumber !== 'string') {
+      book.giftConfig.whatsappNumber = '';
     }
     if (!book.readerReply || typeof book.readerReply !== 'object') {
       book.readerReply = {
@@ -2835,6 +2863,9 @@
         message: '',
         updatedAt: '',
       };
+    }
+    if (!Array.isArray(book.receivedReplies)) {
+      book.receivedReplies = [];
     }
     return book;
   }
@@ -4086,9 +4117,236 @@
     return pages;
   }
 
+  function normalizeWhatsappNumber(raw) {
+    const digits = String(raw || '').replace(/\D+/g, '');
+    if (!digits) return '';
+    const normalized = digits.startsWith('0') ? `62${digits.slice(1)}` : digits;
+    if (normalized.length < 8 || normalized.length > 16) return '';
+    return normalized;
+  }
+
+  function encodeReplyPayload({ senderName = '', message = '', date = '' }) {
+    const payload = JSON.stringify({
+      s: String(senderName || '').trim().slice(0, 60),
+      m: String(message || '').trim().slice(0, 600),
+      d: /^\d{4}-\d{2}-\d{2}$/.test(date || '') ? date : todayIsoLocal(),
+    });
+    const bytes = new TextEncoder().encode(payload);
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 1) {
+      bin += String.fromCharCode(bytes[i]);
+    }
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function decodeReplyPayload(encoded) {
+    if (!encoded || typeof encoded !== 'string' || encoded.length > 2400) return null;
+    try {
+      const padded = encoded.replace(/-/g, '+').replace(/_/g, '/');
+      const padLen = (4 - (padded.length % 4)) % 4;
+      const bin = atob(padded + '='.repeat(padLen));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i += 1) {
+        bytes[i] = bin.charCodeAt(i);
+      }
+      const text = new TextDecoder().decode(bytes);
+      const parsed = JSON.parse(text);
+      if (!parsed || typeof parsed.m !== 'string' || !parsed.m.trim()) return null;
+      return {
+        senderName: String(parsed.s || '').trim().slice(0, 60),
+        message: String(parsed.m || '').trim().slice(0, 800),
+        date: /^\d{4}-\d{2}-\d{2}$/.test(parsed.d || '') ? parsed.d : todayIsoLocal(),
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function buildPublicBookBaseUrl() {
+    if (
+      window.location &&
+      (window.location.protocol === 'https:' || window.location.protocol === 'http:')
+    ) {
+      return `${window.location.origin}${window.location.pathname}`;
+    }
+    return 'https://riskian293.github.io/diary-2026/';
+  }
+
+  function getActiveReplyWhatsappNumber() {
+    if (state.giftWhatsappOverride) return state.giftWhatsappOverride;
+    ensureBookHeirloomFields(state.book);
+    return normalizeWhatsappNumber(state.book.giftConfig.whatsappNumber);
+  }
+
+  function buildShareableGiftLink() {
+    const base = buildPublicBookBaseUrl();
+    const wa = getActiveReplyWhatsappNumber();
+    return wa ? `${base}?mode=hadiah&wa=${wa}` : `${base}?mode=hadiah`;
+  }
+
+  function sendReaderReplyViaWhatsApp({ senderName, message }) {
+    const cleanMsg = String(message || '').trim();
+    const cleanSender = String(senderName || '').trim();
+    if (!cleanMsg) {
+      showToast('Tuliskan dulu sepatah kata sebelum mengirim ke WhatsApp.');
+      return;
+    }
+
+    const code = encodeReplyPayload({
+      senderName: cleanSender,
+      message: cleanMsg,
+      date: todayIsoLocal(),
+    });
+    const envelopeUrl = `${buildPublicBookBaseUrl()}?balasan=${code}`;
+    const waLines = [
+      'Surat Balasan untuk Diary 2026',
+      '',
+      `“${cleanMsg}”`,
+      cleanSender ? `— ${cleanSender}` : '— Pembaca Khusus',
+      '',
+      'Buka sebagai amplop surat di dalam bukumu:',
+      envelopeUrl,
+    ];
+    const waNumber = getActiveReplyWhatsappNumber();
+    const waBase = waNumber ? `https://wa.me/${waNumber}` : 'https://wa.me/';
+    const targetUrl = `${waBase}?text=${encodeURIComponent(waLines.join('\n'))}`;
+
+    const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.href = targetUrl;
+    }
+    showToast(
+      waNumber
+        ? 'Membuka WhatsApp Riski beserta tautan amplop surat buku.'
+        : 'Membuka WhatsApp — pilih kontak Riski untuk mengirim surat balasan.'
+    );
+  }
+
+  function updateReplyInboxBadge() {
+    if (!el.btnReplyInbox || !el.replyInboxBadge) return;
+    ensureBookHeirloomFields(state.book);
+    const list = state.book.receivedReplies || [];
+    const show = !state.giftMode && list.length > 0;
+    el.btnReplyInbox.classList.toggle('is-hidden', !show);
+    if (!show) return;
+    const unread = list.filter((item) => !item.isRead).length;
+    el.btnReplyInbox.classList.toggle('has-unread', unread > 0);
+    el.replyInboxBadge.textContent = String(unread > 0 ? unread : list.length);
+    el.replyInboxBadge.classList.remove('is-hidden');
+  }
+
+  function renderReplyNotificationModal() {
+    if (!el.replyNotificationOverlay) return;
+    ensureBookHeirloomFields(state.book);
+    const list = state.book.receivedReplies || [];
+    if (!list.length) {
+      closeReplyNotificationModal();
+      return;
+    }
+    state.replyModalIndex = Math.max(0, Math.min(state.replyModalIndex, list.length - 1));
+    const item = list[state.replyModalIndex];
+    state.replyDeleteArmed = false;
+    if (el.btnDeleteIncomingReply) {
+      el.btnDeleteIncomingReply.textContent = 'Hapus surat ini dari kotak masuk';
+    }
+
+    if (!item.isRead) {
+      item.isRead = true;
+      persistBook();
+    }
+
+    el.replyModalKicker.textContent = state.replyModalNewArrival
+      ? 'Ada Surat Balasan Baru · Diary 2026'
+      : 'Kotak Surat Balasan · Diary 2026';
+    el.replyModalSender.textContent = item.senderName
+      ? `Dari ${item.senderName}`
+      : 'Dari Pembaca Khusus';
+    el.replyModalDate.textContent = `Diterima · ${formatIndonesianDate(
+      item.date || todayIsoLocal()
+    )}`;
+    el.replyModalBody.textContent = item.message || '';
+
+    if (el.replyModalPager && el.replyModalCounter) {
+      el.replyModalPager.classList.toggle('is-hidden', list.length <= 1);
+      el.replyModalCounter.textContent = `${state.replyModalIndex + 1} / ${list.length}`;
+      if (el.btnReplyPrev) el.btnReplyPrev.disabled = state.replyModalIndex <= 0;
+      if (el.btnReplyNext) el.btnReplyNext.disabled = state.replyModalIndex >= list.length - 1;
+    }
+
+    updateReplyInboxBadge();
+  }
+
+  function openReplyNotificationModal(index = 0, { isNewArrival = false } = {}) {
+    if (!el.replyNotificationOverlay) return;
+    ensureBookHeirloomFields(state.book);
+    if (!state.book.receivedReplies.length) {
+      showToast('Belum ada surat balasan masuk di kotak surat.');
+      return;
+    }
+    state.replyModalIndex = index;
+    state.replyModalNewArrival = Boolean(isNewArrival);
+    renderReplyNotificationModal();
+    el.replyNotificationOverlay.classList.remove('is-hidden');
+  }
+
+  function closeReplyNotificationModal() {
+    if (!el.replyNotificationOverlay) return;
+    el.replyNotificationOverlay.classList.add('is-hidden');
+    state.replyModalNewArrival = false;
+    state.replyDeleteArmed = false;
+  }
+
+  function checkIncomingReplyFromUrl() {
+    let encoded = '';
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      encoded = params.get('balasan') || '';
+    } catch {
+      return;
+    }
+    if (!encoded) return;
+
+    const decoded = decodeReplyPayload(encoded);
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.delete('balasan');
+      window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+    } catch {
+      // Ignore history API restrictions on file://
+    }
+
+    if (!decoded) {
+      showToast('Tautan surat balasan tidak utuh atau rusak.');
+      return;
+    }
+
+    ensureBookHeirloomFields(state.book);
+    const replyId = hashPinSync(
+      `${decoded.senderName}|${decoded.message}|${decoded.date}`
+    );
+    let idx = state.book.receivedReplies.findIndex((r) => r.id === replyId);
+    if (idx === -1) {
+      state.book.receivedReplies.unshift({
+        id: replyId,
+        senderName: decoded.senderName,
+        message: decoded.message,
+        date: decoded.date,
+        receivedAt: new Date().toISOString(),
+        isRead: false,
+      });
+      idx = 0;
+      persistBook();
+    }
+
+    updateReplyInboxBadge();
+    openReplyNotificationModal(idx, { isNewArrival: true });
+    paginateAndRender();
+  }
+
   function buildReaderReplyPage() {
     ensureBookHeirloomFields(state.book);
     const rr = state.book.readerReply;
+    const inbox = state.book.receivedReplies || [];
 
     const wrap = document.createElement('div');
     wrap.className = 'reply-card';
@@ -4102,7 +4360,7 @@
     kicker.className = 'capsule-kicker';
     kicker.textContent = state.giftMode
       ? 'Kartu Pos untuk Penulis'
-      : 'Ruang Balasan Pembaca Khusus';
+      : 'Kartu Balasan & Kotak Surat';
 
     const title = document.createElement('h2');
     title.className = 'capsule-title';
@@ -4111,8 +4369,56 @@
     const desc = document.createElement('p');
     desc.className = 'reply-card__desc';
     desc.textContent = state.giftMode
-      ? 'Jika ada sepatah kata, doa, atau kesan yang ingin kautitipkan setelah membaca Diary 2026 ini, tuliskan di kartu pos di bawah lalu simpan sebagai gambar atau salin pesannya.'
-      : 'Saat buku dibuka dalam Mode Hadiah, pembaca khusus dapat menulis balasan singkat di sini lalu menyimpannya sebagai Kartu Pos PNG atau menyalinnya ke WhatsApp.';
+      ? 'Tulis sepatah kata atau doa di bawah lalu tekan Kirim ke WhatsApp — balasanmu akan terkirim beserta tautan amplop surat yang langsung muncul di buku Riski.'
+      : 'Pembaca Mode Hadiah dapat mengirim balasan lewat WhatsApp beserta tautan amplop surat. Saat tautan itu kamu buka, suratnya otomatis tersimpan di kotak masuk di bawah.';
+
+    wrap.appendChild(stamp);
+    wrap.appendChild(kicker);
+    wrap.appendChild(title);
+    wrap.appendChild(desc);
+
+    if (!state.giftMode && inbox.length > 0) {
+      const tray = document.createElement('div');
+      tray.className = 'reply-inbox-tray';
+
+      const trayHead = document.createElement('div');
+      trayHead.className = 'reply-inbox-tray__head';
+      trayHead.innerHTML = `<span>Surat Balasan Masuk (${inbox.length})</span>`;
+
+      if (inbox.length > 2) {
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'reply-inbox-tray__all';
+        allBtn.setAttribute('data-open-reply-idx', '0');
+        allBtn.textContent = 'Lihat Semua';
+        trayHead.appendChild(allBtn);
+      }
+
+      tray.appendChild(trayHead);
+
+      inbox.slice(0, 2).forEach((item, idx) => {
+        const itemBtn = document.createElement('button');
+        itemBtn.type = 'button';
+        itemBtn.className = 'reply-inbox-item';
+        itemBtn.setAttribute('data-open-reply-idx', String(idx));
+
+        const top = document.createElement('span');
+        top.className = 'reply-inbox-item__top';
+        top.textContent = `${item.senderName || 'Pembaca Khusus'} · ${formatIndonesianDate(
+          item.date || todayIsoLocal()
+        )}`;
+
+        const snippet = document.createElement('span');
+        snippet.className = 'reply-inbox-item__msg';
+        snippet.textContent = `“${item.message}”`;
+
+        itemBtn.appendChild(top);
+        itemBtn.appendChild(snippet);
+        tray.appendChild(itemBtn);
+      });
+
+      wrap.appendChild(tray);
+    }
 
     const nameLabel = document.createElement('label');
     nameLabel.className = 'capsule-compose-label';
@@ -4132,7 +4438,7 @@
 
     const ta = document.createElement('textarea');
     ta.className = 'capsule-textarea reply-textarea';
-    ta.rows = 5;
+    ta.rows = !state.giftMode && inbox.length > 0 ? 3 : 4;
     ta.maxLength = 600;
     ta.placeholder = 'Tulis kesan singkat atau pesan hangatmu di sini...';
     ta.textContent = rr.message || '';
@@ -4141,25 +4447,29 @@
     const actions = document.createElement('div');
     actions.className = 'reply-actions';
 
+    const waBtn = document.createElement('button');
+    waBtn.type = 'button';
+    waBtn.className = 'btn-action reply-btn reply-btn--wa';
+    waBtn.setAttribute('data-reply-action', 'whatsapp');
+    waBtn.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg><span>Kirim ke WhatsApp</span>';
+
     const pngBtn = document.createElement('button');
     pngBtn.type = 'button';
-    pngBtn.className = 'btn-action btn-action--primary reply-btn';
+    pngBtn.className = 'btn-secondary reply-btn';
     pngBtn.setAttribute('data-reply-action', 'png');
-    pngBtn.textContent = 'Simpan Kartu Pos (PNG)';
+    pngBtn.textContent = 'Kartu Pos PNG';
 
     const copyBtn = document.createElement('button');
     copyBtn.type = 'button';
     copyBtn.className = 'btn-secondary reply-btn';
     copyBtn.setAttribute('data-reply-action', 'copy');
-    copyBtn.textContent = 'Salin Pesan';
+    copyBtn.textContent = 'Salin';
 
+    actions.appendChild(waBtn);
     actions.appendChild(pngBtn);
     actions.appendChild(copyBtn);
 
-    wrap.appendChild(stamp);
-    wrap.appendChild(kicker);
-    wrap.appendChild(title);
-    wrap.appendChild(desc);
     wrap.appendChild(nameLabel);
     wrap.appendChild(nameInput);
     wrap.appendChild(msgLabel);
@@ -4188,6 +4498,13 @@
       });
     });
 
+    card.querySelectorAll('[data-open-reply-idx]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = parseInt(btn.getAttribute('data-open-reply-idx'), 10) || 0;
+        openReplyNotificationModal(idx, { isNewArrival: false });
+      });
+    });
+
     const senderInput = card.querySelector('[data-reply-input="sender"]');
     const msgInput = card.querySelector('[data-reply-input="message"]');
 
@@ -4209,6 +4526,15 @@
       });
     }
 
+    const waBtn = card.querySelector('[data-reply-action="whatsapp"]');
+    if (waBtn) {
+      waBtn.addEventListener('click', () => {
+        const text = (msgInput ? msgInput.value : rr.message || '').trim();
+        const from = (senderInput ? senderInput.value : rr.senderName || '').trim();
+        sendReaderReplyViaWhatsApp({ senderName: from, message: text });
+      });
+    }
+
     const pngBtn = card.querySelector('[data-reply-action="png"]');
     if (pngBtn) {
       pngBtn.addEventListener('click', () => {
@@ -4222,7 +4548,9 @@
           kicker: 'KARTU POS BALASAN · DIARY 2026',
           title: 'Untuk Riski',
           body: text,
-          footer: from ? `— ${from} · ${formatIndonesianDate(todayIsoLocal())}` : `— Pembaca Khusus · ${formatIndonesianDate(todayIsoLocal())}`,
+          footer: from
+            ? `— ${from} · ${formatIndonesianDate(todayIsoLocal())}`
+            : `— Pembaca Khusus · ${formatIndonesianDate(todayIsoLocal())}`,
           filename: 'kartu-balasan-diary-2026.png',
           variant: 'postcard',
         });
@@ -4238,7 +4566,15 @@
           return;
         }
         const from = (senderInput ? senderInput.value : rr.senderName || '').trim();
-        const payload = `Balasan untuk Diary 2026:\n\n"${text}"${from ? `\n\n— ${from}` : ''}`;
+        const code = encodeReplyPayload({
+          senderName: from,
+          message: text,
+          date: todayIsoLocal(),
+        });
+        const envelopeUrl = `${buildPublicBookBaseUrl()}?balasan=${code}`;
+        const payload = `Surat Balasan untuk Diary 2026:\n\n“${text}”${
+          from ? `\n— ${from}` : ''
+        }\n\nBuka sebagai amplop surat di dalam bukumu:\n${envelopeUrl}`;
         try {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             await navigator.clipboard.writeText(payload);
@@ -4250,7 +4586,7 @@
             document.execCommand('copy');
             tmp.remove();
           }
-          showToast('Pesan balasan disalin — siap ditempel di WhatsApp.');
+          showToast('Pesan + tautan amplop surat disalin ke clipboard.');
         } catch {
           showToast('Gagal menyalin otomatis. Kamu bisa menyalin teksnya langsung.');
         }
@@ -5301,6 +5637,7 @@
     if (el.privacyBackupSection) {
       el.privacyBackupSection.classList.toggle('is-hidden', Boolean(state.giftMode));
     }
+    updateReplyInboxBadge();
     if (el.btnToggleGiftMode) {
       el.btnToggleGiftMode.textContent = state.giftMode
         ? 'Matikan Mode Hadiah'
@@ -5329,6 +5666,9 @@
     el.pinSetupInput.value = '';
     el.giftHeadingInput.value = state.book.giftConfig.heading || '';
     el.giftGreetingInput.value = state.book.giftConfig.greeting || '';
+    if (el.giftWaInput) {
+      el.giftWaInput.value = state.book.giftConfig.whatsappNumber || '';
+    }
     el.privacyModal.classList.remove('is-hidden');
   }
 
@@ -7251,8 +7591,131 @@
         state.book.giftConfig.greeting =
           el.giftGreetingInput.value.trim() ||
           'Buku kecil ini ditulis diam-diam sepanjang 2026.';
+        if (el.giftWaInput) {
+          const rawWa = el.giftWaInput.value.trim();
+          const normWa = normalizeWhatsappNumber(rawWa);
+          if (rawWa && !normWa) {
+            showToast('Format nomor WA belum valid. Contoh: 081234567890 atau 6281234567890.');
+            return;
+          }
+          state.book.giftConfig.whatsappNumber = normWa;
+          el.giftWaInput.value = normWa;
+        }
         await persistBook();
-        showToast('Pesan amplop Mode Hadiah tersimpan.');
+        showToast('Pengaturan Mode Hadiah & nomor WA tersimpan.');
+      });
+    }
+    if (el.btnCopyGiftLink) {
+      el.btnCopyGiftLink.addEventListener('click', async () => {
+        ensureBookHeirloomFields(state.book);
+        if (el.giftWaInput) {
+          const rawWa = el.giftWaInput.value.trim();
+          const normWa = normalizeWhatsappNumber(rawWa);
+          if (rawWa && !normWa) {
+            showToast('Periksa format nomor WhatsApp dulu (contoh: 081234567890).');
+            return;
+          }
+          state.book.giftConfig.whatsappNumber = normWa;
+          el.giftWaInput.value = normWa;
+          await persistBook();
+        }
+        const giftLink = buildShareableGiftLink();
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(giftLink);
+          } else {
+            const tmp = document.createElement('textarea');
+            tmp.value = giftLink;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            tmp.remove();
+          }
+          showToast(
+            state.book.giftConfig.whatsappNumber
+              ? 'Link Mode Hadiah tersalin (terhubung langsung ke WA kamu).'
+              : 'Link Mode Hadiah tersalin ke clipboard.'
+          );
+        } catch {
+          showToast(giftLink);
+        }
+      });
+    }
+    if (el.btnReplyInbox) {
+      el.btnReplyInbox.addEventListener('click', () => {
+        ensureBookHeirloomFields(state.book);
+        const unreadIdx = state.book.receivedReplies.findIndex((r) => !r.isRead);
+        openReplyNotificationModal(unreadIdx >= 0 ? unreadIdx : 0, { isNewArrival: false });
+      });
+    }
+    if (el.btnCloseReplyModal) {
+      el.btnCloseReplyModal.addEventListener('click', closeReplyNotificationModal);
+    }
+    if (el.replyNotificationOverlay) {
+      el.replyNotificationOverlay.addEventListener('click', (e) => {
+        if (e.target === el.replyNotificationOverlay) closeReplyNotificationModal();
+      });
+    }
+    if (el.btnReplyPrev) {
+      el.btnReplyPrev.addEventListener('click', () => {
+        if (state.replyModalIndex > 0) {
+          state.replyModalIndex -= 1;
+          renderReplyNotificationModal();
+        }
+      });
+    }
+    if (el.btnReplyNext) {
+      el.btnReplyNext.addEventListener('click', () => {
+        const maxIdx = Math.max(0, (state.book.receivedReplies || []).length - 1);
+        if (state.replyModalIndex < maxIdx) {
+          state.replyModalIndex += 1;
+          renderReplyNotificationModal();
+        }
+      });
+    }
+    if (el.btnExportIncomingReply) {
+      el.btnExportIncomingReply.addEventListener('click', () => {
+        const list = state.book.receivedReplies || [];
+        const item = list[state.replyModalIndex];
+        if (!item) return;
+        exportHeirloomCardPng({
+          kicker: 'SURAT BALASAN MASUK · DIARY 2026',
+          title: 'Untuk Riski',
+          body: item.message || '',
+          footer: `${item.senderName ? `— ${item.senderName}` : '— Pembaca Khusus'} · ${formatIndonesianDate(
+            item.date || todayIsoLocal()
+          )}`,
+          filename: 'surat-balasan-diary-2026.png',
+          variant: 'postcard',
+        });
+      });
+    }
+    if (el.btnAckReply) {
+      el.btnAckReply.addEventListener('click', () => {
+        closeReplyNotificationModal();
+        jumpToSpecialPage('reader-reply');
+      });
+    }
+    if (el.btnDeleteIncomingReply) {
+      el.btnDeleteIncomingReply.addEventListener('click', async () => {
+        const list = state.book.receivedReplies || [];
+        if (!list.length) return;
+        if (!state.replyDeleteArmed) {
+          state.replyDeleteArmed = true;
+          el.btnDeleteIncomingReply.textContent = 'Klik sekali lagi untuk menghapus surat ini';
+          return;
+        }
+        list.splice(state.replyModalIndex, 1);
+        state.replyDeleteArmed = false;
+        await persistBook();
+        updateReplyInboxBadge();
+        paginateAndRender({ preserveKind: 'reader-reply' });
+        if (!list.length) {
+          closeReplyNotificationModal();
+        } else {
+          renderReplyNotificationModal();
+        }
+        showToast('Surat dihapus dari kotak masuk.');
       });
     }
     if (el.btnToggleGiftMode) {
@@ -7375,9 +7838,13 @@
       const lightboxOpen = el.photoLightbox && !el.photoLightbox.classList.contains('is-hidden');
       const privacyOpen = el.privacyModal && !el.privacyModal.classList.contains('is-hidden');
       const pinOpen = el.pinUnlockOverlay && !el.pinUnlockOverlay.classList.contains('is-hidden');
+      const replyModalOpen =
+        el.replyNotificationOverlay &&
+        !el.replyNotificationOverlay.classList.contains('is-hidden');
 
       if (e.key === 'Escape') {
         if (lightboxOpen) closePhotoLightbox();
+        else if (replyModalOpen) closeReplyNotificationModal();
         else if (pinOpen) el.btnCancelPin.click();
         else if (privacyOpen) closePrivacyModal();
         else if (modalOpen) closeEditorModal();
@@ -7471,9 +7938,11 @@
       paginateBook();
       renderSpread();
       renderCoverResumeButton();
+      updateReplyInboxBadge();
       syncAtmosphereWithSpread();
       syncDeskMoodBackdrop();
       startAtmosphereLoop();
+      checkIncomingReplyFromUrl();
     });
     registerPwaServiceWorker();
     syncWithServerOnBoot();

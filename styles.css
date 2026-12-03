@@ -4644,6 +4644,221 @@ html[data-theme='lamp'] .reply-input {
   font-size: 12px;
 }
 
+.reply-btn--wa {
+  background: #24784d;
+  color: #fffdf9;
+  border-color: transparent;
+  box-shadow: 0 3px 10px rgba(36, 120, 77, 0.28);
+}
+
+.reply-btn--wa:hover {
+  background: #1d643f;
+}
+
+.reply-btn--wa .icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* Toolbar Reply Inbox Pill + Badge */
+.reply-inbox-btn {
+  position: relative;
+}
+
+.reply-inbox-btn.has-unread {
+  border-color: rgba(168, 52, 44, 0.45);
+  color: var(--ink);
+  background: rgba(168, 52, 44, 0.08);
+}
+
+.reply-inbox-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #a53c35;
+  color: #fffaf5;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Compact Received Replies Tray on Kartu Balasan Page */
+.reply-inbox-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 9px;
+  border-radius: 8px;
+  border: 1px dashed rgba(156, 67, 56, 0.36);
+  background: rgba(156, 67, 56, 0.055);
+  margin-bottom: 2px;
+}
+
+.reply-inbox-tray__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #9c4338;
+}
+
+html[data-theme='lamp'] .reply-inbox-tray__head {
+  color: #e38c7e;
+}
+
+.reply-inbox-tray__all {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 10.5px;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+.reply-inbox-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--paper-rule);
+  background: var(--paper-bg);
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+
+.reply-inbox-item:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.reply-inbox-item__top {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.reply-inbox-item__msg {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Wax-Sealed Incoming Reply Letter Notification Modal */
+.reply-envelope-card {
+  position: relative;
+  width: min(460px, 100%);
+  max-height: min(88dvh, 640px);
+  overflow-y: auto;
+  background: var(--paper-bg);
+  color: var(--ink);
+  border: 1.5px solid rgba(154, 121, 78, 0.45);
+  border-radius: 14px;
+  padding: 26px 24px 20px;
+  box-shadow: var(--shadow-modal);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  animation: gentleFadeIn 200ms ease;
+}
+
+.reply-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.reply-wax-seal {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+}
+
+.reply-modal-date {
+  margin: -2px 0 4px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.reply-modal-letter {
+  width: 100%;
+  margin: 4px 0 8px;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent);
+  border-radius: 7px;
+  background: rgba(139, 94, 60, 0.06);
+  text-align: left;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  white-space: pre-wrap;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.reply-modal-pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.reply-pager-btn {
+  padding: 4px 10px;
+  font-size: 11.5px;
+}
+
+.reply-modal-counter {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.reply-modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.reply-delete-link {
+  margin-top: 4px;
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 11px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 2px 6px;
+}
+
+.reply-delete-link:hover {
+  color: var(--danger);
+}
+
 /* Lightbox Jump Button & Privacy Backup Button */
 .lightbox-actions {
   display: flex;
