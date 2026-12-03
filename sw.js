@@ -1,12 +1,12 @@
 /* Diary 2026 — Offline App-Shell Service Worker */
-const CACHE_NAME = 'diary-2026-v14';
+const CACHE_NAME = 'diary-2026-v15';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=14',
-  './seed-data.js?v=14',
-  './music-catalog.js?v=14',
-  './app.js?v=14',
+  './styles.css?v=15',
+  './seed-data.js?v=15',
+  './music-catalog.js?v=15',
+  './app.js?v=15',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -67,8 +67,10 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  const netReq = isNavigation ? new Request(request, { cache: 'no-cache' }) : request;
+
   event.respondWith(
-    fetch(request)
+    fetch(netReq)
       .then((res) => {
         if (res && res.ok) {
           const copy = res.clone();

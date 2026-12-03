@@ -827,6 +827,14 @@
     btnExportIncomingReply: document.getElementById('btn-export-incoming-reply'),
     btnAckReply: document.getElementById('btn-ack-reply'),
     btnDeleteIncomingReply: document.getElementById('btn-delete-incoming-reply'),
+    replyComposeModal: document.getElementById('reply-compose-modal'),
+    replyComposeForm: document.getElementById('reply-compose-form'),
+    btnCloseReplyCompose: document.getElementById('btn-close-reply-compose'),
+    replyModalSenderInput: document.getElementById('reply-modal-sender-input'),
+    replyModalMsgInput: document.getElementById('reply-modal-msg-input'),
+    btnModalReplyWa: document.getElementById('btn-modal-reply-wa'),
+    btnModalReplyPng: document.getElementById('btn-modal-reply-png'),
+    btnModalReplyCopy: document.getElementById('btn-modal-reply-copy'),
     privacyBackupSection: document.getElementById('privacy-backup-section'),
     btnBackupJson: document.getElementById('btn-backup-json'),
     importJsonInput: document.getElementById('import-json-input'),
@@ -4474,6 +4482,13 @@
     actions.appendChild(pngBtn);
     actions.appendChild(copyBtn);
 
+    const fsBtn = document.createElement('button');
+    fsBtn.type = 'button';
+    fsBtn.className = 'reply-fullscreen-link';
+    fsBtn.setAttribute('data-reply-action', 'fullscreen');
+    fsBtn.textContent = 'Tulis di Layar Penuh (Layar HP)';
+
+    wrap.appendChild(fsBtn);
     wrap.appendChild(nameLabel);
     wrap.appendChild(nameInput);
     wrap.appendChild(msgLabel);
@@ -4490,26 +4505,92 @@
     };
   }
 
+  function openReplyComposeModal() {
+    if (!el.replyComposeModal) return;
+    ensureBookHeirloomFields(state.book);
+    const rr = state.book.readerReply;
+    if (el.replyModalSenderInput) el.replyModalSenderInput.value = rr.senderName || '';
+    if (el.replyModalMsgInput) el.replyModalMsgInput.value = rr.message || '';
+    el.replyComposeModal.classList.remove('is-hidden');
+    setTimeout(() => {
+      if (el.replyModalMsgInput && !rr.message) el.replyModalMsgInput.focus();
+      else if (el.replyModalSenderInput) el.replyModalSenderInput.focus();
+    }, 80);
+  }
+
+  function closeReplyComposeModal() {
+    if (!el.replyComposeModal) return;
+    el.replyComposeModal.classList.add('is-hidden');
+    ensureBookHeirloomFields(state.book);
+    const rr = state.book.readerReply;
+    document.querySelectorAll('[data-reply-input="sender"]').forEach((inp) => {
+      inp.value = rr.senderName || '';
+    });
+    document.querySelectorAll('[data-reply-input="message"]').forEach((ta) => {
+      ta.value = rr.message || '';
+    });
+  }
+
+  async function copyReaderReplyPayload({ senderName, message }) {
+    const text = String(message || '').trim();
+    if (!text) {
+      showToast('Belum ada pesan untuk disalin.');
+      return;
+    }
+    const from = String(senderName || '').trim();
+    const code = encodeReplyPayload({
+      senderName: from,
+      message: text,
+      date: todayIsoLocal(),
+    });
+    const envelopeUrl = `${buildPublicBookBaseUrl()}?balasan=${code}`;
+    const payload = `Surat Balasan untuk Diary 2026:\n\n“${text}”${
+      from ? `\n— ${from}` : ''
+    }\n\nBuka sebagai amplop surat di dalam bukumu:\n${envelopeUrl}`;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(payload);
+      } else {
+        const tmp = document.createElement('textarea');
+        tmp.value = payload;
+        document.body.appendChild(tmp);
+        tmp.select();
+        document.execCommand('copy');
+        tmp.remove();
+      }
+      showToast('Pesan + tautan amplop surat disalin ke clipboard.');
+    } catch {
+      showToast('Gagal menyalin otomatis. Kamu bisa menyalin teksnya langsung.');
+    }
+  }
+
   function bindReaderReplyEvents(container) {
     const card = container.querySelector('.reply-card');
     if (!card) return;
     ensureBookHeirloomFields(state.book);
     const rr = state.book.readerReply;
 
-    card.querySelectorAll('textarea, input, button').forEach((ctrl) => {
-      ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((evt) => {
-        ctrl.addEventListener(evt, (ev) => ev.stopPropagation());
-      });
-      if (ctrl.tagName === 'INPUT' || ctrl.tagName === 'TEXTAREA') {
-        ctrl.addEventListener('focus', () => {
-          setTimeout(() => {
-            try {
-              ctrl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            } catch {}
-          }, 260);
-        });
-      }
+    card.querySelectorAll('button').forEach((ctrl) => {
+      ctrl.addEventListener('pointerdown', (ev) => ev.stopPropagation());
     });
+
+    card.querySelectorAll('input, textarea').forEach((ctrl) => {
+      ctrl.addEventListener('focus', () => {
+        setTimeout(() => {
+          try {
+            ctrl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } catch {}
+        }, 260);
+      });
+    });
+
+    const fsBtn = card.querySelector('[data-reply-action="fullscreen"]');
+    if (fsBtn) {
+      fsBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openReplyComposeModal();
+      });
+    }
 
     card.querySelectorAll('[data-open-reply-idx]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -4572,37 +4653,10 @@
 
     const copyBtn = card.querySelector('[data-reply-action="copy"]');
     if (copyBtn) {
-      copyBtn.addEventListener('click', async () => {
+      copyBtn.addEventListener('click', () => {
         const text = (msgInput ? msgInput.value : rr.message || '').trim();
-        if (!text) {
-          showToast('Belum ada pesan untuk disalin.');
-          return;
-        }
         const from = (senderInput ? senderInput.value : rr.senderName || '').trim();
-        const code = encodeReplyPayload({
-          senderName: from,
-          message: text,
-          date: todayIsoLocal(),
-        });
-        const envelopeUrl = `${buildPublicBookBaseUrl()}?balasan=${code}`;
-        const payload = `Surat Balasan untuk Diary 2026:\n\n“${text}”${
-          from ? `\n— ${from}` : ''
-        }\n\nBuka sebagai amplop surat di dalam bukumu:\n${envelopeUrl}`;
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(payload);
-          } else {
-            const tmp = document.createElement('textarea');
-            tmp.value = payload;
-            document.body.appendChild(tmp);
-            tmp.select();
-            document.execCommand('copy');
-            tmp.remove();
-          }
-          showToast('Pesan + tautan amplop surat disalin ke clipboard.');
-        } catch {
-          showToast('Gagal menyalin otomatis. Kamu bisa menyalin teksnya langsung.');
-        }
+        copyReaderReplyPayload({ senderName: from, message: text });
       });
     }
   }
@@ -4772,19 +4826,17 @@
     ensureBookHeirloomFields(state.book);
     const tc = state.book.timeCapsule;
 
-    card.querySelectorAll('textarea, input, button').forEach((ctrl) => {
-      ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((evt) => {
-        ctrl.addEventListener(evt, (ev) => ev.stopPropagation());
+    card.querySelectorAll('button').forEach((ctrl) => {
+      ctrl.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+    });
+    card.querySelectorAll('input, textarea').forEach((ctrl) => {
+      ctrl.addEventListener('focus', () => {
+        setTimeout(() => {
+          try {
+            ctrl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } catch {}
+        }, 260);
       });
-      if (ctrl.tagName === 'INPUT' || ctrl.tagName === 'TEXTAREA') {
-        ctrl.addEventListener('focus', () => {
-          setTimeout(() => {
-            try {
-              ctrl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            } catch {}
-          }, 260);
-        });
-      }
     });
 
     const msgInput = card.querySelector('[data-capsule-input="message"]');
@@ -4993,6 +5045,13 @@
   ) {
     bodyEl.innerHTML = '';
     footActEl.innerHTML = '';
+    const isFormPage = Boolean(
+      pageObj && (pageObj.kind === 'reader-reply' || pageObj.kind === 'time-capsule')
+    );
+    bodyEl.classList.toggle('is-form-page', isFormPage);
+    if (bodyEl.parentElement) {
+      bodyEl.parentElement.classList.toggle('is-form-page', isFormPage);
+    }
 
     if (!pageObj) {
       headChapEl.textContent = '';
@@ -7082,7 +7141,21 @@
   function registerPwaServiceWorker() {
     if (!('serviceWorker' in navigator)) return;
     if (window.location.protocol !== 'https:' && !isLocalNodeHost()) return;
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const hadController = Boolean(navigator.serviceWorker.controller);
+    navigator.serviceWorker
+      .register('./sw.js', { updateViaCache: 'none' })
+      .then((reg) => {
+        reg.update().catch(() => {});
+      })
+      .catch(() => {});
+    if (hadController) {
+      let reloaded = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (reloaded || isTypingInFormControl()) return;
+        reloaded = true;
+        window.location.reload();
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -7759,6 +7832,65 @@
         showToast('Surat dihapus dari kotak masuk.');
       });
     }
+    if (el.btnCloseReplyCompose) {
+      el.btnCloseReplyCompose.addEventListener('click', closeReplyComposeModal);
+    }
+    if (el.replyComposeModal) {
+      el.replyComposeModal.addEventListener('click', (e) => {
+        if (e.target === el.replyComposeModal) closeReplyComposeModal();
+      });
+    }
+    if (el.replyModalSenderInput) {
+      el.replyModalSenderInput.addEventListener('input', (e) => {
+        ensureBookHeirloomFields(state.book);
+        state.book.readerReply.senderName = e.target.value;
+        state.book.readerReply.updatedAt = todayIsoLocal();
+        saveLocalBook();
+      });
+    }
+    if (el.replyModalMsgInput) {
+      el.replyModalMsgInput.addEventListener('input', (e) => {
+        ensureBookHeirloomFields(state.book);
+        state.book.readerReply.message = e.target.value;
+        state.book.readerReply.updatedAt = todayIsoLocal();
+        saveLocalBook();
+      });
+    }
+    if (el.replyComposeForm) {
+      el.replyComposeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const from = el.replyModalSenderInput ? el.replyModalSenderInput.value.trim() : '';
+        const text = el.replyModalMsgInput ? el.replyModalMsgInput.value.trim() : '';
+        sendReaderReplyViaWhatsApp({ senderName: from, message: text });
+      });
+    }
+    if (el.btnModalReplyPng) {
+      el.btnModalReplyPng.addEventListener('click', () => {
+        const from = el.replyModalSenderInput ? el.replyModalSenderInput.value.trim() : '';
+        const text = el.replyModalMsgInput ? el.replyModalMsgInput.value.trim() : '';
+        if (!text) {
+          showToast('Tuliskan dulu sepatah kata sebelum menyimpan kartu pos.');
+          return;
+        }
+        exportHeirloomCardPng({
+          kicker: 'KARTU POS BALASAN · DIARY 2026',
+          title: 'Untuk Riski',
+          body: text,
+          footer: from
+            ? `— ${from} · ${formatIndonesianDate(todayIsoLocal())}`
+            : `— Pembaca Khusus · ${formatIndonesianDate(todayIsoLocal())}`,
+          filename: 'kartu-balasan-diary-2026.png',
+          variant: 'postcard',
+        });
+      });
+    }
+    if (el.btnModalReplyCopy) {
+      el.btnModalReplyCopy.addEventListener('click', () => {
+        const from = el.replyModalSenderInput ? el.replyModalSenderInput.value.trim() : '';
+        const text = el.replyModalMsgInput ? el.replyModalMsgInput.value.trim() : '';
+        copyReaderReplyPayload({ senderName: from, message: text });
+      });
+    }
     if (el.btnToggleGiftMode) {
       el.btnToggleGiftMode.addEventListener('click', async () => {
         ensureBookHeirloomFields(state.book);
@@ -7882,9 +8014,13 @@
       const replyModalOpen =
         el.replyNotificationOverlay &&
         !el.replyNotificationOverlay.classList.contains('is-hidden');
+      const replyComposeOpen =
+        el.replyComposeModal &&
+        !el.replyComposeModal.classList.contains('is-hidden');
 
       if (e.key === 'Escape') {
         if (lightboxOpen) closePhotoLightbox();
+        else if (replyComposeOpen) closeReplyComposeModal();
         else if (replyModalOpen) closeReplyNotificationModal();
         else if (pinOpen) el.btnCancelPin.click();
         else if (privacyOpen) closePrivacyModal();

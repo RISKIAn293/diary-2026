@@ -630,14 +630,20 @@ html[data-sound='off'] #btn-sound {
   border-radius: 7px 7px 0 0;
 }
 
-/* Unified Book Shell — translates -25% when closed so right-half cover sits centered */
+/* Unified Book Shell — 3D perspective ONLY while closed or cover-swinging so Android IME inputs never glitch */
 .book-shell {
   position: relative;
   width: 100%;
   padding: 9px 18px 13px;
+  perspective: none;
+  transform-style: flat;
+  transition: transform 860ms cubic-bezier(0.32, 0.08, 0.22, 1);
+}
+
+.book-stage.is-closed .book-shell,
+.book-stage.is-cover-animating .book-shell {
   perspective: 2600px;
   transform-style: preserve-3d;
-  transition: transform 860ms cubic-bezier(0.32, 0.08, 0.22, 1);
 }
 
 .book-stage.is-closed .book-shell {
@@ -1236,6 +1242,17 @@ html[data-theme='lamp'] .book-page--right {
 
 .book-page.is-clickable {
   cursor: pointer;
+}
+
+.book-page.is-form-page {
+  cursor: default;
+  touch-action: auto;
+}
+
+.page-body.is-form-page {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
 }
 
 /* Interactive Dog-Ear Corner Peel */
@@ -3989,7 +4006,9 @@ html.is-gift-mode .blank-endpaper .btn-action {
   .reply-input,
   .reply-textarea,
   .capsule-textarea,
-  .capsule-date-input {
+  .capsule-date-input,
+  .field-input,
+  .field-textarea {
     font-size: 16px;
     user-select: text;
     -webkit-user-select: text;
@@ -4669,6 +4688,35 @@ html[data-theme='lamp'] .reply-input {
 .reply-btn--wa .icon {
   width: 14px;
   height: 14px;
+}
+
+.reply-fullscreen-link {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--bar-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.reply-fullscreen-link:hover {
+  background: var(--accent);
+  color: #fffdf9;
+  border-color: var(--accent);
+}
+
+.reply-compose-sheet {
+  width: min(560px, 100%);
+}
+
+.reply-compose-textarea {
+  min-height: 150px;
 }
 
 /* Toolbar Reply Inbox Pill + Badge */
