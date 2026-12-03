@@ -1,12 +1,12 @@
 /* Diary 2026 — Offline App-Shell Service Worker */
-const CACHE_NAME = 'diary-2026-v13';
+const CACHE_NAME = 'diary-2026-v14';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=13',
-  './seed-data.js?v=13',
-  './music-catalog.js?v=13',
-  './app.js?v=13',
+  './styles.css?v=14',
+  './seed-data.js?v=14',
+  './music-catalog.js?v=14',
+  './app.js?v=14',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',

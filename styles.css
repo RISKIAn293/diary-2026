@@ -3982,7 +3982,18 @@ html.is-gift-mode .blank-endpaper .btn-action {
 
 @media (max-width: 768px) {
   :root {
-    --page-height: clamp(430px, calc(100dvh - 170px - env(safe-area-inset-bottom, 0px)), 660px);
+    --page-height: clamp(430px, calc(100vh - 170px), 660px);
+    --page-height: clamp(430px, calc(100svh - 170px - env(safe-area-inset-bottom, 0px)), 660px);
+  }
+
+  .reply-input,
+  .reply-textarea,
+  .capsule-textarea,
+  .capsule-date-input {
+    font-size: 16px;
+    user-select: text;
+    -webkit-user-select: text;
+    touch-action: manipulation;
   }
 
   .desk-bar {
@@ -4151,7 +4162,7 @@ html.is-gift-mode .blank-endpaper .btn-action {
   .capsule-textarea {
     min-height: 98px;
     max-height: 135px;
-    font-size: 12.5px;
+    font-size: 16px;
   }
 
   .drawer-panel {

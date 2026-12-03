@@ -626,6 +626,8 @@
     replyModalIndex: 0,
     replyModalNewArrival: false,
     replyDeleteArmed: false,
+    lastPaginatedWidth: 0,
+    lastPaginatedHeight: 0,
   };
 
   // DOM References
@@ -3545,6 +3547,8 @@
 
     state.pages = allPages;
     state.entryStartPages = entryStartPages;
+    state.lastPaginatedWidth = window.innerWidth;
+    state.lastPaginatedHeight = window.innerHeight;
   }
 
   function paginateTocEntries(entries, startPageMap, maxHeight) {
@@ -4496,6 +4500,15 @@
       ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((evt) => {
         ctrl.addEventListener(evt, (ev) => ev.stopPropagation());
       });
+      if (ctrl.tagName === 'INPUT' || ctrl.tagName === 'TEXTAREA') {
+        ctrl.addEventListener('focus', () => {
+          setTimeout(() => {
+            try {
+              ctrl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch {}
+          }, 260);
+        });
+      }
     });
 
     card.querySelectorAll('[data-open-reply-idx]').forEach((btn) => {
@@ -4763,6 +4776,15 @@
       ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((evt) => {
         ctrl.addEventListener(evt, (ev) => ev.stopPropagation());
       });
+      if (ctrl.tagName === 'INPUT' || ctrl.tagName === 'TEXTAREA') {
+        ctrl.addEventListener('focus', () => {
+          setTimeout(() => {
+            try {
+              ctrl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } catch {}
+          }, 260);
+        });
+      }
     });
 
     const msgInput = card.querySelector('[data-capsule-input="message"]');
@@ -5550,17 +5572,36 @@
     animateCurvedTurn(zeroBasedPageIdx, dir, false);
   }
 
+  function isTypingInFormControl() {
+    const active = document.activeElement;
+    if (!active) return false;
+    const tag = active.tagName;
+    return (
+      tag === 'INPUT' ||
+      tag === 'TEXTAREA' ||
+      tag === 'SELECT' ||
+      Boolean(active.isContentEditable)
+    );
+  }
+
   function paginateAndRender({
     preserveEntry = false,
     targetEntryId = null,
     preserveKind = null,
   } = {}) {
     const prevEntryId = targetEntryId || (preserveEntry ? getActiveEntryId() : null);
+    let effectiveKind = preserveKind;
+    if (!effectiveKind && preserveEntry && !prevEntryId && state.pages.length) {
+      const curPg = state.pages[state.currentPageIndex];
+      if (curPg && curPg.kind && curPg.kind !== 'entry' && curPg.kind !== 'flyleaf') {
+        effectiveKind = curPg.kind;
+      }
+    }
 
     paginateBook();
 
-    if (preserveKind) {
-      const kIdx = state.pages.findIndex((p) => p.kind === preserveKind);
+    if (effectiveKind) {
+      const kIdx = state.pages.findIndex((p) => p.kind === effectiveKind);
       if (kIdx !== -1) {
         state.currentPageIndex =
           isDesktopSpread() && kIdx % 2 === 1 ? kIdx - 1 : kIdx;
@@ -7871,18 +7912,28 @@
       }
     });
 
-    // Reflow pagination cleanly on resize and font load
+    // Reflow pagination cleanly on resize and font load (never interrupt mobile keyboard typing!)
     let resizeTimer = null;
     window.addEventListener('resize', () => {
+      if (isTypingInFormControl()) return;
+      const isCompactMobile = window.innerWidth <= 920;
+      const widthUnchanged =
+        state.lastPaginatedWidth > 0 &&
+        Math.abs(window.innerWidth - state.lastPaginatedWidth) < 24;
+      if (isCompactMobile && widthUnchanged) {
+        return;
+      }
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
+        if (isTypingInFormControl()) return;
         clearFlipAnimation();
         paginateAndRender({ preserveEntry: true });
-      }, 150);
+      }, 180);
     });
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
+        if (isTypingInFormControl()) return;
         paginateAndRender({ preserveEntry: true });
       });
     }
