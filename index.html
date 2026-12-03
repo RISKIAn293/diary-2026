@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta id="meta-theme-color" name="theme-color" content="#f3ede2" />
   <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Diary 2026" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
   <title>Diary 2026 — Edisi Memoar Pribadi Riski</title>
   <meta
     name="description"
@@ -16,9 +21,11 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="styles.css?v=12" />
 </head>
 <body>
+  <!-- Dynamic Mood Desk Backdrop (adapts gently to active chapter & mood) -->
+  <div id="desk-mood-backdrop" class="desk-mood-backdrop" data-mood-backdrop="prolog" aria-hidden="true"></div>
   <!-- Quiet Desk Toolbar -->
   <header class="desk-bar" aria-label="Bilah alat buku diary">
     <div class="desk-bar__group desk-bar__left">
@@ -121,8 +128,8 @@
         type="button"
         id="btn-theme"
         class="tool-btn tool-btn--ghost"
-        aria-label="Ganti pencahayaan meja"
-        title="Lampu Meja (Terang / Malam)"
+        aria-label="Ganti kertas dan pencahayaan meja"
+        title="Ganti Tema Kertas (Siang / Sepia / Terik / Malam)"
       >
         <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4" />
@@ -371,6 +378,12 @@
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M5 12h14M12 5l7 7-7 7" />
             </svg>
+          </button>
+          <button type="button" id="btn-resume-reading" class="btn-action btn-action--resume is-hidden">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" />
+            </svg>
+            <span id="resume-reading-label">Lanjutkan Bacaan</span>
           </button>
           <button type="button" id="btn-cover-write" class="btn-action btn-action--secondary">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -918,7 +931,48 @@
         <div id="local-track-list" class="local-track-list"></div>
       </section>
     </div>
+
+    <div class="music-sleep-bar">
+      <label for="sleep-timer-select" class="music-sleep-label">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <polyline points="12 7 12 12 15 14" />
+        </svg>
+        <span>Timer Tidur</span>
+      </label>
+      <select id="sleep-timer-select" class="local-track-select music-sleep-select" aria-label="Timer tidur musik">
+        <option value="0">Mati</option>
+        <option value="15">15 menit</option>
+        <option value="30">30 menit</option>
+        <option value="45">45 menit</option>
+        <option value="60">60 menit</option>
+      </select>
+      <span id="sleep-timer-status" class="music-sleep-status is-hidden" aria-live="polite"></span>
+    </div>
   </aside>
+
+  <!-- Compact Floating Mini Music Player Pill -->
+  <div id="mini-music-pill" class="mini-music-pill is-hidden" role="region" aria-label="Pemutar musik mini">
+    <button type="button" id="btn-mini-play" class="mini-pill-btn" aria-label="Putar atau jeda musik" title="Putar / Jeda">
+      <svg class="icon mini-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="6 3 20 12 6 21 6 3" />
+      </svg>
+      <svg class="icon mini-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16" />
+        <rect x="14" y="4" width="4" height="16" />
+      </svg>
+    </button>
+    <button type="button" id="btn-mini-expand" class="mini-pill-meta" title="Buka panel musik lengkap">
+      <span id="mini-track-title" class="mini-track-title">Musik Latar</span>
+      <span id="mini-sleep-badge" class="mini-sleep-badge is-hidden"></span>
+    </button>
+    <button type="button" id="btn-mini-next" class="mini-pill-btn" aria-label="Lagu berikutnya" title="Lagu berikutnya">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="5 4 15 12 5 20 5 4" />
+        <line x1="19" y1="5" x2="19" y2="19" />
+      </svg>
+    </button>
+  </div>
 
   <!-- Quiet Toast Feedback -->
   <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
@@ -938,6 +992,9 @@
         <img id="lightbox-img" class="lightbox-img" src="" alt="" />
       </div>
       <p id="lightbox-caption" class="lightbox-caption"></p>
+      <div id="lightbox-actions" class="lightbox-actions is-hidden">
+        <button id="btn-lightbox-jump" class="btn-secondary lightbox-jump-btn" type="button">Buka Bab Terkait</button>
+      </div>
     </div>
   </div>
 
@@ -1011,6 +1068,18 @@
             <button id="btn-toggle-gift-mode" class="btn-primary" type="button">Pratinjau Mode Hadiah</button>
           </div>
         </section>
+
+        <section id="privacy-backup-section" class="privacy-section">
+          <h3 class="privacy-sec-title">3. Cadangan &amp; Sinkronisasi Lengkap (.json)</h3>
+          <p class="privacy-sec-desc">Simpan atau pulihkan seluruh bab, sketsa unggahan, Kapsul Waktu 31 Desember, pesan Mode Hadiah, dan balasan pembaca agar tetap selaras antara laptop dan HP.</p>
+          <div class="privacy-row">
+            <button id="btn-backup-json" class="btn-secondary" type="button">Unduh Backup (.json)</button>
+            <label class="btn-primary privacy-import-btn" for="import-json-input">
+              <span>Pulihkan Backup (.json)</span>
+              <input id="import-json-input" type="file" accept=".json,application/json" class="sr-only" />
+            </label>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -1018,8 +1087,8 @@
   <!-- Offscreen Full Book Container for @media print / Save PDF -->
   <section id="print-book-root" class="print-book-root" aria-hidden="true"></section>
 
-  <script src="seed-data.js?v=11"></script>
-  <script src="music-catalog.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="seed-data.js?v=12"></script>
+  <script src="music-catalog.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>

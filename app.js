@@ -29,6 +29,36 @@
 
   const FONT_SIZES = ['sm', 'md', 'lg', 'xl'];
 
+  const THEME_PRESETS = [
+    { id: 'linen', label: 'Kertas Siang', metaColor: '#f3ede2' },
+    { id: 'sepia', label: 'Sepia Teduh', metaColor: '#efe2cb' },
+    { id: 'crisp', label: 'Siang Terik', metaColor: '#faf8f3' },
+    { id: 'lamp', label: 'Lampu Malam', metaColor: '#1a1511' },
+  ];
+
+  const EPILOGUE_POEM = {
+    kicker: 'Epilog · Puisi Penutup 2026',
+    title: 'Di Antara Oktober dan Senja Desember',
+    stanzas: [
+      'Sebelum kamu singgah, tahun ini hanya kalender yang berjalan pelan,\nriuh di luar, namun menyimpan sunyi yang tak sempat kujelaskan.\nLalu Oktober datang tanpa pernah kubuatkan rencana—\ndi sebuah ruang rapat, saat pandanganku tertambat pada senyum yang sederhana,\ndan seketika, hari-hari yang pucat menemukan kembali warnanya.',
+      'Kita tidak pernah merangkai kisah yang serba megah.\nBahagiaku tumbuh dari hal-hal yang barangkali tak pernah kausadari:\nsuaramu di ujung telepon yang meredakan lelah larut malam,\nlayar gelap bioskop dan tawa kecil yang sedikit kikuk,\nhingga semangkuk bakso hangat di sudut meja sederhana\nyang diam-diam kuikat kuat dalam ingatan, agar tak pernah tercecer oleh waktu.',
+      'Kita bahkan belum sempat berdiri dalam satu bingkai foto berdua.\nHanya bayangmu yang kutitipkan pada garis-garis pensil di buku ini,\ndan namamu yang kusebut paling tenang di sela doa-doa sunyi.\nSaat jeda sempat menarik jarak di antara langkah kita,\naku belajar bahwa menyayangimu dengan benar bukan soal memaksa tetap tinggal,\nmelainkan menghormati arahmu—seraya menjaga perasaan ini tetap utuh dan terhormat.',
+      'Lalu 1 Desember datang membawa sore menjelang magrib,\ndan dua baris pesan singkatmu kembali mengetuk pintu yang kukira telah tertutup.\nAku tidak tahu halaman apa yang masih disimpan semesta di ujung tahun ini,\natau sejauh mana takdir akan mengizinkan langkah kita berjalan beriringan.',
+      'Namun jika suatu hari kamu sampai di lembar terakhir buku ini, ketahuilah satu hal:\nbertemu denganmu tidak pernah menjadi kebetulan yang kusesali.\nJika Tuhan menulis kelanjutan untuk kita, akan kujaga dengan hati yang lebih dewasa;\ndan jika jalan kita kelak berbeda, kamu akan tetap menetap di sini—\nsebagai warna paling hangat di bulan Oktober-ku,\ndan tokoh paling istimewa dalam catatan tahun 2026.',
+    ],
+    signature: '— Riski',
+  };
+
+  const MOOD_ARC_POINTS = [
+    { x: 24, y: 118, month: 'Jan', mood: 'Sunyi', label: 'Prolog · Datar & Sepi', entryId: 'pembuka-2026' },
+    { x: 76, y: 126, month: 'Apr', mood: 'Melepaskan', label: 'April · Belajar Ikhlas', entryId: 'april-2026' },
+    { x: 132, y: 66, month: 'Agu', mood: 'Hangat', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
+    { x: 186, y: 28, month: 'Okt I', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
+    { x: 238, y: 98, month: 'Okt II', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
+    { x: 288, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
+    { x: 336, y: 34, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
+  ];
+
   const MONTHS_ID = [
     'Januari',
     'Februari',
@@ -584,6 +614,14 @@
     pinHash: '',
     coverUnlockedThisSession: false,
     pendingUnlockAction: null,
+    lastReadPageIndex: 0,
+    lastReadLabel: '',
+    deskMoodBackdrop: 'prolog',
+    lightboxEntryId: null,
+    sleepTimerMinutes: 0,
+    sleepTimerEndsAt: 0,
+    sleepTimerInterval: null,
+    sleepFadeRaf: null,
   };
 
   // DOM References
@@ -632,6 +670,8 @@
 
     btnCoverToggle: document.getElementById('btn-cover-toggle'),
     btnOpenBook: document.getElementById('btn-open-book'),
+    btnResumeReading: document.getElementById('btn-resume-reading'),
+    resumeReadingLabel: document.getElementById('resume-reading-label'),
     btnCoverWrite: document.getElementById('btn-cover-write'),
     btnToc: document.getElementById('btn-toc'),
     btnCloseToc: document.getElementById('btn-close-toc'),
@@ -730,6 +770,7 @@
     embedPresetList: document.getElementById('embed-preset-list'),
 
     deskAtmosphereCanvas: document.getElementById('desk-atmosphere'),
+    deskMoodBackdrop: document.getElementById('desk-mood-backdrop'),
     btnAtmosphere: document.getElementById('btn-atmosphere'),
     atmosphereLabel: document.getElementById('atmosphere-label'),
     btnPrivacy: document.getElementById('btn-privacy'),
@@ -741,6 +782,8 @@
     lightboxFrame: document.getElementById('lightbox-frame'),
     lightboxImg: document.getElementById('lightbox-img'),
     lightboxCaption: document.getElementById('lightbox-caption'),
+    lightboxActions: document.getElementById('lightbox-actions'),
+    btnLightboxJump: document.getElementById('btn-lightbox-jump'),
     pinUnlockOverlay: document.getElementById('pin-unlock-overlay'),
     pinUnlockForm: document.getElementById('pin-unlock-form'),
     pinUnlockInput: document.getElementById('pin-unlock-input'),
@@ -761,6 +804,17 @@
     giftGreetingInput: document.getElementById('gift-greeting-input'),
     btnSaveGiftConfig: document.getElementById('btn-save-gift-config'),
     btnToggleGiftMode: document.getElementById('btn-toggle-gift-mode'),
+    privacyBackupSection: document.getElementById('privacy-backup-section'),
+    btnBackupJson: document.getElementById('btn-backup-json'),
+    importJsonInput: document.getElementById('import-json-input'),
+    sleepTimerSelect: document.getElementById('sleep-timer-select'),
+    sleepTimerStatus: document.getElementById('sleep-timer-status'),
+    miniMusicPill: document.getElementById('mini-music-pill'),
+    btnMiniPlay: document.getElementById('btn-mini-play'),
+    btnMiniExpand: document.getElementById('btn-mini-expand'),
+    miniTrackTitle: document.getElementById('mini-track-title'),
+    miniSleepBadge: document.getElementById('mini-sleep-badge'),
+    btnMiniNext: document.getElementById('btn-mini-next'),
     printBookRoot: document.getElementById('print-book-root'),
   };
 
@@ -1338,7 +1392,16 @@
 
   function resolveSuiteForActiveChapter() {
     const entryId = getActiveEntryId();
-    if (!entryId) return state.ambientSuiteId || 'sunyi';
+    if (!entryId) {
+      const leftPg = state.pages[state.currentPageIndex];
+      const rightPg = isDesktopSpread() ? state.pages[state.currentPageIndex + 1] : null;
+      const isClosingKind = (pg) =>
+        pg && (pg.kind === 'poem' || pg.kind === 'time-capsule' || pg.kind === 'reader-reply');
+      if (isClosingKind(leftPg) || isClosingKind(rightPg)) {
+        return 'harapan';
+      }
+      return state.ambientSuiteId || 'sunyi';
+    }
     if (CHAPTER_SUITE_MAP[entryId]) return CHAPTER_SUITE_MAP[entryId];
 
     const entry = state.book.entries.find((e) => e.id === entryId);
@@ -1512,6 +1575,7 @@
     el.musicPanel.classList.add('is-open');
     el.musicPanel.setAttribute('aria-hidden', 'false');
     el.btnMusic.setAttribute('aria-expanded', 'true');
+    renderMiniMusicPill();
   }
 
   function closeMusicPanel() {
@@ -1519,6 +1583,157 @@
     el.musicPanel.classList.remove('is-open');
     el.musicPanel.setAttribute('aria-hidden', 'true');
     el.btnMusic.setAttribute('aria-expanded', 'false');
+    renderMiniMusicPill();
+  }
+
+  function formatSleepRemaining(ms) {
+    const totalSec = Math.max(0, Math.ceil(ms / 1000));
+    const m = Math.floor(totalSec / 60);
+    const s = totalSec % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function clearSleepTimer({ resetSelect = true } = {}) {
+    if (state.sleepTimerInterval) {
+      clearInterval(state.sleepTimerInterval);
+      state.sleepTimerInterval = null;
+    }
+    if (state.sleepFadeRaf) {
+      cancelAnimationFrame(state.sleepFadeRaf);
+      state.sleepFadeRaf = null;
+    }
+    state.sleepTimerMinutes = 0;
+    state.sleepTimerEndsAt = 0;
+    if (resetSelect && el.sleepTimerSelect) {
+      el.sleepTimerSelect.value = '0';
+    }
+    updateSleepTimerUI();
+  }
+
+  function updateSleepTimerUI() {
+    const remaining = state.sleepTimerEndsAt ? state.sleepTimerEndsAt - Date.now() : 0;
+    const active = remaining > 0;
+    const text = active ? formatSleepRemaining(remaining) : '';
+
+    if (el.sleepTimerStatus) {
+      el.sleepTimerStatus.textContent = active ? `Tersisa ${text}` : '';
+      el.sleepTimerStatus.classList.toggle('is-hidden', !active);
+    }
+    if (el.miniSleepBadge) {
+      el.miniSleepBadge.textContent = active ? text : '';
+      el.miniSleepBadge.classList.toggle('is-hidden', !active);
+    }
+    renderMiniMusicPill();
+  }
+
+  function fadeOutAndPauseForSleep() {
+    if (state.sleepTimerInterval) {
+      clearInterval(state.sleepTimerInterval);
+      state.sleepTimerInterval = null;
+    }
+    state.sleepTimerMinutes = 0;
+    state.sleepTimerEndsAt = 0;
+    if (el.sleepTimerSelect) el.sleepTimerSelect.value = '0';
+
+    const localDeck =
+      state.localPlaying && state.localDecks
+        ? state.localDecks[state.localActiveDeck]
+        : null;
+    const localStartVol = localDeck ? localDeck.volume : 0;
+
+    if (state.ambientPlaying && state.ambientEngine) {
+      const { ctx, masterGain } = state.ambientEngine;
+      const now = ctx.currentTime;
+      masterGain.gain.cancelScheduledValues(now);
+      masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+      masterGain.gain.linearRampToValueAtTime(0.0001, now + 2.2);
+    }
+
+    const fadeStart = performance.now();
+    const fadeDuration = 2200;
+
+    const finishPause = () => {
+      state.sleepFadeRaf = null;
+      if (state.localPlaying) {
+        pauseLocalMp3({ userInitiated: true });
+        if (localDeck) localDeck.volume = state.localMp3Volume;
+      }
+      if (state.ambientPlaying) {
+        stopAmbientMusic();
+      }
+      updateSleepTimerUI();
+      showToast('Timer tidur selesai — musik dijedakan perlahan. Selamat beristirahat.');
+    };
+
+    if (!localDeck && !state.ambientPlaying) {
+      updateSleepTimerUI();
+      return;
+    }
+
+    const step = (now) => {
+      const t = Math.min(1, (now - fadeStart) / fadeDuration);
+      if (localDeck && state.localPlaying) {
+        localDeck.volume = Math.max(0, localStartVol * (1 - t));
+      }
+      if (t < 1) {
+        state.sleepFadeRaf = requestAnimationFrame(step);
+      } else {
+        finishPause();
+      }
+    };
+    state.sleepFadeRaf = requestAnimationFrame(step);
+  }
+
+  function setSleepTimer(minutes) {
+    const mins = Math.max(0, parseInt(minutes, 10) || 0);
+    clearSleepTimer({ resetSelect: false });
+    if (mins <= 0) {
+      showToast('Timer tidur dimatikan.');
+      return;
+    }
+    state.sleepTimerMinutes = mins;
+    state.sleepTimerEndsAt = Date.now() + mins * 60 * 1000;
+    updateSleepTimerUI();
+    state.sleepTimerInterval = setInterval(() => {
+      if (Date.now() >= state.sleepTimerEndsAt) {
+        fadeOutAndPauseForSleep();
+      } else {
+        updateSleepTimerUI();
+      }
+    }, 1000);
+    showToast(`Timer tidur aktif — musik otomatis berhenti dalam ${mins} menit.`);
+  }
+
+  function renderMiniMusicPill() {
+    if (!el.miniMusicPill) return;
+    const isPlaying = state.localPlaying || state.ambientPlaying;
+    const hasTimer = state.sleepTimerEndsAt > Date.now();
+    const shouldShow = !state.musicPanelOpen && (isPlaying || hasTimer);
+
+    el.miniMusicPill.classList.toggle('is-hidden', !shouldShow);
+    if (!shouldShow) return;
+
+    if (el.btnMiniPlay) {
+      el.btnMiniPlay.classList.toggle('is-playing', isPlaying);
+    }
+
+    let titleText = 'Musik Latar';
+    if (state.localPlaying && state.localCurrentTrackId) {
+      const cur = state.localTracks.find((t) => t.id === state.localCurrentTrackId);
+      titleText = cur ? cur.displayTitle : 'MP3 Diary';
+    } else if (state.ambientPlaying) {
+      const suite = getActiveAmbientSuite();
+      titleText = `Piano · ${suite.title}`;
+    } else if (hasTimer) {
+      titleText = 'Timer Tidur Aktif';
+    }
+    if (el.miniTrackTitle) {
+      el.miniTrackTitle.textContent = titleText;
+    }
+    if (el.btnMiniNext) {
+      const showNext = state.localPlaying && state.localTracks.length > 1;
+      el.btnMiniNext.classList.toggle('is-hidden', !showNext);
+    }
   }
 
   function toggleMusicPanel() {
@@ -1738,10 +1953,9 @@
     if (!entryId) {
       const leftPg = state.pages[pageIdx];
       const rightPg = isDesktopSpread() ? state.pages[pageIdx + 1] : null;
-      if (
-        (leftPg && leftPg.kind === 'time-capsule') ||
-        (rightPg && rightPg.kind === 'time-capsule')
-      ) {
+      const isClosingKind = (pg) =>
+        pg && (pg.kind === 'poem' || pg.kind === 'time-capsule' || pg.kind === 'reader-reply');
+      if (isClosingKind(leftPg) || isClosingKind(rightPg)) {
         return 'desember-kesempatan-2026';
       }
       return null;
@@ -2460,6 +2674,7 @@
     renderAmbientSuites();
     renderLocalTrackList();
     renderCuratedEmbeds();
+    renderMiniMusicPill();
   }
 
   /* ------------------------------------------------------------------------
@@ -2471,7 +2686,7 @@
       const raw = localStorage.getItem(PREFS_KEY);
       if (raw) {
         const prefs = JSON.parse(raw);
-        if (prefs.theme === 'linen' || prefs.theme === 'lamp') {
+        if (THEME_PRESETS.some((t) => t.id === prefs.theme)) {
           state.theme = prefs.theme;
         }
         if (FONT_SIZES.includes(prefs.fontSize)) {
@@ -2515,6 +2730,12 @@
         if (typeof prefs.giftMode === 'boolean') {
           state.giftMode = prefs.giftMode;
         }
+        if (typeof prefs.lastReadPageIndex === 'number' && prefs.lastReadPageIndex >= 0) {
+          state.lastReadPageIndex = Math.floor(prefs.lastReadPageIndex);
+        }
+        if (typeof prefs.lastReadLabel === 'string') {
+          state.lastReadLabel = prefs.lastReadLabel;
+        }
       }
     } catch {
       // Ignore malformed prefs
@@ -2551,6 +2772,8 @@
           atmosphereEnabled: state.atmosphereEnabled,
           pinHash: state.pinHash,
           giftMode: state.giftUrlForced ? false : state.giftMode,
+          lastReadPageIndex: state.lastReadPageIndex,
+          lastReadLabel: state.lastReadLabel,
         })
       );
     } catch {
@@ -2562,12 +2785,13 @@
     el.html.setAttribute('data-theme', state.theme);
     el.html.setAttribute('data-font-size', state.fontSize);
     el.html.setAttribute('data-sound', state.soundEnabled ? 'on' : 'off');
+    const activeTheme =
+      THEME_PRESETS.find((t) => t.id === state.theme) || THEME_PRESETS[0];
     const metaTheme = document.getElementById('meta-theme-color');
     if (metaTheme) {
-      metaTheme.setAttribute('content', state.theme === 'lamp' ? '#1a1511' : '#f3ede2');
+      metaTheme.setAttribute('content', activeTheme.metaColor);
     }
-    el.themeLabel.textContent =
-      state.theme === 'linen' ? 'Lampu Malam' : 'Cahaya Siang';
+    el.themeLabel.textContent = activeTheme.label;
     el.btnSound.setAttribute('aria-pressed', state.soundEnabled ? 'true' : 'false');
     el.soundLabel.textContent = state.soundEnabled ? 'Suara Kertas' : 'Senyap';
     if (el.btnAtmosphere && el.atmosphereLabel) {
@@ -2576,6 +2800,9 @@
     }
     if (el.deskAtmosphereCanvas) {
       el.deskAtmosphereCanvas.classList.toggle('is-hidden', !state.atmosphereEnabled);
+    }
+    if (el.deskMoodBackdrop) {
+      el.deskMoodBackdrop.classList.toggle('is-hidden', !state.atmosphereEnabled);
     }
   }
 
@@ -2600,6 +2827,13 @@
         greeting:
           'Buku kecil ini ditulis diam-diam sepanjang 2026 — tentang jatuh bangun, rumah kedua di KSE, dan rasa syukur karena pernah mengenalmu.',
         sender: '— Riski',
+      };
+    }
+    if (!book.readerReply || typeof book.readerReply !== 'object') {
+      book.readerReply = {
+        senderName: '',
+        message: '',
+        updatedAt: '',
       };
     }
     return book;
@@ -2793,6 +3027,21 @@
     return header;
   }
 
+  function createQuoteExportButton(quoteText, citeText, kickerText = 'Kutipan · Diary 2026') {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'quote-export-btn';
+    btn.setAttribute('data-export-card', 'quote');
+    btn.setAttribute('data-card-kicker', kickerText);
+    btn.setAttribute('data-card-quote', quoteText);
+    btn.setAttribute('data-card-cite', citeText || '');
+    btn.setAttribute('title', 'Simpan kartu kutipan sebagai PNG');
+    btn.setAttribute('aria-label', 'Simpan kartu kutipan sebagai PNG');
+    btn.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Kartu PNG</span>';
+    return btn;
+  }
+
   function createEpigraphElement(epigraph) {
     const box = document.createElement('aside');
     box.className = 'chapter-epigraph';
@@ -2801,14 +3050,21 @@
     q.className = 'chapter-epigraph__quote';
     q.textContent = `“${epigraph.quote}”`;
 
+    const foot = document.createElement('div');
+    foot.className = 'quote-card-foot';
+
     const cite = document.createElement('p');
     cite.className = 'chapter-epigraph__cite';
     const citeParts = [epigraph.author];
     if (epigraph.book) citeParts.push(epigraph.book);
-    cite.textContent = `— ${citeParts.join(', ')}`;
+    const citeLabel = `— ${citeParts.join(', ')}`;
+    cite.textContent = citeLabel;
+
+    foot.appendChild(cite);
+    foot.appendChild(createQuoteExportButton(epigraph.quote, citeLabel, 'Epigraf Bab · Diary 2026'));
 
     box.appendChild(q);
-    box.appendChild(cite);
+    box.appendChild(foot);
     return box;
   }
 
@@ -3012,12 +3268,20 @@
       textP.className = 'literary-quote-card__text';
       appendFormattedInlineText(textP, block.quote);
 
+      const foot = document.createElement('div');
+      foot.className = 'quote-card-foot';
+
       const citeP = document.createElement('p');
       citeP.className = 'literary-quote-card__cite';
       appendFormattedInlineText(citeP, block.cite);
 
+      const plainQuote = String(block.quote || '').replace(/[*_]+/g, '').replace(/^[“"]|[”"]$/g, '').trim();
+      const plainCite = String(block.cite || '').replace(/[*_]+/g, '').trim();
+      foot.appendChild(citeP);
+      foot.appendChild(createQuoteExportButton(plainQuote, plainCite, 'Catatan Sastra · Diary 2026'));
+
       card.appendChild(textP);
-      card.appendChild(citeP);
+      card.appendChild(foot);
       return card;
     }
     if (block.type === 'quote') {
@@ -3203,11 +3467,14 @@
       maxHeight
     );
     const tocPageCount = tocPagesPlaceholder.length;
-    const timelinePlaceholderPageCount = 1;
+    const timelinePageCount = 1;
+    const moodArcPageCount = 1;
+    const galleryPages = buildGalleryPages(maxHeight);
 
     const entryStartPages = {};
     const entryPages = [];
-    let runningPageNumber = 1 + tocPageCount + timelinePlaceholderPageCount + 1;
+    let runningPageNumber =
+      1 + tocPageCount + timelinePageCount + moodArcPageCount + galleryPages.length + 1;
 
     for (const entry of state.book.entries) {
       entryStartPages[entry.id] = runningPageNumber;
@@ -3224,9 +3491,22 @@
       maxHeight
     );
     const timelinePage = buildTimelinePage(entryStartPages);
+    const moodArcPage = buildMoodArcPage(entryStartPages);
+    const poemPages = buildPoemPages(maxHeight);
     const capsulePage = buildTimeCapsulePage();
+    const replyPage = buildReaderReplyPage();
 
-    const allPages = [flyleafPage, ...tocPages, timelinePage, ...entryPages, capsulePage];
+    const allPages = [
+      flyleafPage,
+      ...tocPages,
+      timelinePage,
+      moodArcPage,
+      ...galleryPages,
+      ...entryPages,
+      ...poemPages,
+      capsulePage,
+      replyPage,
+    ];
 
     if (allPages.length % 2 === 1) {
       allPages.push(buildBlankInvitationPage());
@@ -3502,6 +3782,482 @@
     };
   }
 
+  function collectAllSketches() {
+    const items = [];
+    const seen = new Set();
+    for (const entry of state.book.entries || []) {
+      const blocks = parseEntryBlocks(entry);
+      for (const b of blocks) {
+        if ((b.type === 'sketch' || b.type === 'polaroid') && b.src && !seen.has(b.src)) {
+          seen.add(b.src);
+          items.push({
+            src: b.src,
+            caption: b.caption || b.alt || entry.title,
+            style: b.type === 'polaroid' ? b.style || 'warm' : 'sketch',
+            entryId: entry.id,
+            chapterTag: entry.chapterTag || 'Catatan',
+            entryTitle: entry.title,
+          });
+        }
+      }
+    }
+    return items;
+  }
+
+  function buildMoodArcPath(pts) {
+    if (!pts.length) return '';
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i += 1) {
+      const p0 = pts[i];
+      const p1 = pts[i + 1];
+      const cx = ((p0.x + p1.x) / 2).toFixed(1);
+      d += ` C ${cx} ${p0.y}, ${cx} ${p1.y}, ${p1.x} ${p1.y}`;
+    }
+    return d;
+  }
+
+  function buildMoodArcPage(entryStartPages = {}) {
+    const wrap = document.createElement('div');
+    wrap.className = 'mood-arc-page';
+
+    const kicker = document.createElement('p');
+    kicker.className = 'timeline-spread__kicker';
+    kicker.textContent = 'Peta Suasana Hati Sepanjang Tahun';
+
+    const heading = document.createElement('h2');
+    heading.className = 'timeline-spread__heading';
+    heading.textContent = 'Ritme Perasaan 2026';
+
+    const subtitle = document.createElement('p');
+    subtitle.className = 'mood-arc-sub';
+    subtitle.textContent =
+      'Ketuk titik bulan pada kurva di bawah untuk melompat langsung ke bab kenangannya.';
+
+    const lineD = buildMoodArcPath(MOOD_ARC_POINTS);
+    const lastPt = MOOD_ARC_POINTS[MOOD_ARC_POINTS.length - 1];
+    const firstPt = MOOD_ARC_POINTS[0];
+    const areaD = `${lineD} L ${lastPt.x} 142 L ${firstPt.x} 142 Z`;
+
+    const svgWrap = document.createElement('div');
+    svgWrap.className = 'mood-arc-chart';
+
+    const dotsMarkup = MOOD_ARC_POINTS.map((pt) => {
+      const pg = entryStartPages[pt.entryId] ? `Hal. ${entryStartPages[pt.entryId]}` : '';
+      const tip = `${pt.label}${pg ? ` (${pg})` : ''}`;
+      return `
+        <g class="mood-arc-node" data-jump-entry="${escapeHtml(pt.entryId)}" role="button" tabindex="0" aria-label="${escapeHtml(tip)}">
+          <title>${escapeHtml(tip)}</title>
+          <circle class="mood-arc-halo" cx="${pt.x}" cy="${pt.y}" r="9"></circle>
+          <circle class="mood-arc-dot" cx="${pt.x}" cy="${pt.y}" r="4.5"></circle>
+          <text class="mood-arc-month" x="${pt.x}" y="156" text-anchor="middle">${escapeHtml(pt.month)}</text>
+        </g>
+      `;
+    }).join('');
+
+    svgWrap.innerHTML = `
+      <svg class="mood-arc-svg" viewBox="0 0 360 166" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kurva ritme perasaan sepanjang 2026">
+        <defs>
+          <linearGradient id="moodArcFillGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="currentColor" stop-opacity="0.22"></stop>
+            <stop offset="100%" stop-color="currentColor" stop-opacity="0.01"></stop>
+          </linearGradient>
+        </defs>
+        <line class="mood-arc-grid" x1="16" y1="32" x2="344" y2="32"></line>
+        <line class="mood-arc-grid" x1="16" y1="78" x2="344" y2="78"></line>
+        <line class="mood-arc-grid" x1="16" y1="124" x2="344" y2="124"></line>
+        <text class="mood-arc-axis" x="16" y="26">Berbinar</text>
+        <text class="mood-arc-axis" x="16" y="72">Hangat</text>
+        <text class="mood-arc-axis" x="16" y="118">Sunyi</text>
+        <path class="mood-arc-area" d="${areaD}" fill="url(#moodArcFillGrad)"></path>
+        <path class="mood-arc-line" d="${lineD}"></path>
+        ${dotsMarkup}
+      </svg>
+    `;
+
+    const legend = document.createElement('div');
+    legend.className = 'mood-arc-legend';
+    for (const pt of MOOD_ARC_POINTS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mood-arc-chip';
+      btn.setAttribute('data-jump-entry', pt.entryId);
+      btn.innerHTML = `<span class="mood-arc-chip__m">${escapeHtml(pt.month)}</span><span class="mood-arc-chip__t">${escapeHtml(pt.mood)}</span>`;
+      legend.appendChild(btn);
+    }
+
+    const totalWords = (state.book.entries || []).reduce(
+      (sum, e) => sum + countWords(e.content),
+      0
+    );
+    const totalSketches = collectAllSketches().length;
+    const totalSongs =
+      state.localTracks.length ||
+      (Array.isArray(window.DIARY_MUSIC_CATALOG) ? window.DIARY_MUSIC_CATALOG.length : 56);
+
+    const colophon = document.createElement('div');
+    colophon.className = 'mood-colophon';
+    colophon.innerHTML = `
+      <div class="mood-stat"><strong>${state.book.entries.length}</strong><span>Bab Cerita</span></div>
+      <div class="mood-stat"><strong>${totalSketches}</strong><span>Sketsa Pensil</span></div>
+      <div class="mood-stat"><strong>${totalSongs}</strong><span>Lagu Pengiring</span></div>
+      <div class="mood-stat"><strong>${formatNumberId(totalWords)}</strong><span>Total Kata</span></div>
+    `;
+
+    wrap.appendChild(kicker);
+    wrap.appendChild(heading);
+    wrap.appendChild(subtitle);
+    wrap.appendChild(svgWrap);
+    wrap.appendChild(legend);
+    wrap.appendChild(colophon);
+
+    return {
+      kind: 'mood-arc',
+      headChapter: 'Ritme 2026',
+      headDate: 'Kurva Rasa',
+      entryId: null,
+      isEntryStart: false,
+      nodes: [wrap],
+    };
+  }
+
+  function buildGalleryPages(maxHeight) {
+    const sketches = collectAllSketches();
+    if (!sketches.length) return [];
+
+    const perPage = maxHeight < 410 ? 4 : 6;
+    const totalPages = Math.ceil(sketches.length / perPage);
+    const pages = [];
+
+    for (let pageIdx = 0; pageIdx < totalPages; pageIdx += 1) {
+      const slice = sketches.slice(pageIdx * perPage, (pageIdx + 1) * perPage);
+      const wrap = document.createElement('div');
+      wrap.className = 'sketch-gallery-page';
+
+      if (pageIdx === 0) {
+        const kicker = document.createElement('p');
+        kicker.className = 'timeline-spread__kicker';
+        kicker.textContent = `Koleksi ${sketches.length} Sketsa Pensil`;
+
+        const heading = document.createElement('h2');
+        heading.className = 'timeline-spread__heading';
+        heading.textContent = 'Album Sketsa 2026';
+
+        wrap.appendChild(kicker);
+        wrap.appendChild(heading);
+      } else {
+        const cont = document.createElement('p');
+        cont.className = 'gallery-cont-kicker';
+        cont.textContent = `Album Sketsa 2026 · Lembar ${pageIdx + 1} dari ${totalPages}`;
+        wrap.appendChild(cont);
+      }
+
+      const grid = document.createElement('div');
+      grid.className = 'gallery-grid';
+
+      for (const item of slice) {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'gallery-thumb';
+        card.setAttribute('data-lightbox-src', item.src);
+        card.setAttribute('data-lightbox-caption', item.caption);
+        card.setAttribute('data-lightbox-style', item.style);
+        card.setAttribute('data-lightbox-entry', item.entryId);
+        card.setAttribute('aria-label', `Lihat sketsa ${item.chapterTag}: ${item.caption}`);
+
+        const media = document.createElement('span');
+        media.className = 'gallery-thumb__media';
+
+        const img = document.createElement('img');
+        img.className = 'gallery-thumb__img';
+        img.src = resolveImageAssetUrl(item.src);
+        img.alt = item.caption;
+        img.loading = 'lazy';
+        img.draggable = false;
+
+        media.appendChild(img);
+
+        const tag = document.createElement('span');
+        tag.className = 'gallery-thumb__tag';
+        tag.textContent = item.chapterTag;
+
+        const cap = document.createElement('span');
+        cap.className = 'gallery-thumb__caption';
+        cap.textContent = item.caption;
+
+        card.appendChild(media);
+        card.appendChild(tag);
+        card.appendChild(cap);
+        grid.appendChild(card);
+      }
+
+      wrap.appendChild(grid);
+
+      pages.push({
+        kind: 'gallery',
+        headChapter: 'Album Sketsa',
+        headDate: `${pageIdx + 1} / ${totalPages}`,
+        entryId: null,
+        isEntryStart: false,
+        nodes: [wrap],
+      });
+    }
+
+    return pages;
+  }
+
+  function buildPoemPages(maxHeight) {
+    const header = document.createElement('div');
+    header.className = 'poem-header';
+    header.innerHTML = `
+      <p class="poem-kicker">${escapeHtml(EPILOGUE_POEM.kicker)}</p>
+      <h2 class="poem-title">${escapeHtml(EPILOGUE_POEM.title)}</h2>
+      <div class="poem-rule" aria-hidden="true"></div>
+    `;
+
+    const stanzaNodes = EPILOGUE_POEM.stanzas.map((stanzaText) => {
+      const p = document.createElement('p');
+      p.className = 'poem-stanza';
+      const lines = stanzaText.split('\n');
+      lines.forEach((line, idx) => {
+        if (idx > 0) p.appendChild(document.createElement('br'));
+        p.appendChild(document.createTextNode(line));
+      });
+      return p;
+    });
+
+    const footer = document.createElement('div');
+    footer.className = 'poem-footer';
+
+    const sig = document.createElement('p');
+    sig.className = 'poem-signature';
+    sig.textContent = EPILOGUE_POEM.signature;
+
+    const exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
+    exportBtn.className = 'quote-export-btn poem-export-btn';
+    exportBtn.setAttribute('data-export-card', 'poem');
+    exportBtn.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Simpan Kartu Puisi (PNG)</span>';
+
+    footer.appendChild(sig);
+    footer.appendChild(exportBtn);
+
+    const blocks = [header, ...stanzaNodes, footer];
+    const pages = [];
+    let currentNodes = [];
+
+    for (const node of blocks) {
+      const candidate = [
+        ...currentNodes.map((n) => n.cloneNode(true)),
+        node.cloneNode(true),
+      ];
+      if (measureContentOverflow(candidate, maxHeight) && currentNodes.length > 0) {
+        const box = document.createElement('article');
+        box.className = 'poem-page';
+        currentNodes.forEach((n) => box.appendChild(n));
+        pages.push({
+          kind: 'poem',
+          headChapter: 'Puisi Penutup',
+          headDate: 'Epilog 2026',
+          entryId: null,
+          isEntryStart: false,
+          nodes: [box],
+        });
+        currentNodes = [node];
+      } else {
+        currentNodes.push(node);
+      }
+    }
+
+    if (currentNodes.length > 0) {
+      const box = document.createElement('article');
+      box.className = 'poem-page';
+      currentNodes.forEach((n) => box.appendChild(n));
+      pages.push({
+        kind: 'poem',
+        headChapter: 'Puisi Penutup',
+        headDate: pages.length > 0 ? 'Epilog · Lanjutan' : 'Epilog 2026',
+        entryId: null,
+        isEntryStart: false,
+        nodes: [box],
+      });
+    }
+
+    return pages;
+  }
+
+  function buildReaderReplyPage() {
+    ensureBookHeirloomFields(state.book);
+    const rr = state.book.readerReply;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'reply-card';
+
+    const stamp = document.createElement('div');
+    stamp.className = 'reply-card__stamp';
+    stamp.setAttribute('aria-hidden', 'true');
+    stamp.textContent = 'POS · 2026';
+
+    const kicker = document.createElement('p');
+    kicker.className = 'capsule-kicker';
+    kicker.textContent = state.giftMode
+      ? 'Kartu Pos untuk Penulis'
+      : 'Ruang Balasan Pembaca Khusus';
+
+    const title = document.createElement('h2');
+    title.className = 'capsule-title';
+    title.textContent = 'Jika Kamu Sampai di Lembar Ini';
+
+    const desc = document.createElement('p');
+    desc.className = 'reply-card__desc';
+    desc.textContent = state.giftMode
+      ? 'Jika ada sepatah kata, doa, atau kesan yang ingin kautitipkan setelah membaca Diary 2026 ini, tuliskan di kartu pos di bawah lalu simpan sebagai gambar atau salin pesannya.'
+      : 'Saat buku dibuka dalam Mode Hadiah, pembaca khusus dapat menulis balasan singkat di sini lalu menyimpannya sebagai Kartu Pos PNG atau menyalinnya ke WhatsApp.';
+
+    const nameLabel = document.createElement('label');
+    nameLabel.className = 'capsule-compose-label';
+    nameLabel.textContent = 'Dari (opsional)';
+
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'reply-input';
+    nameInput.maxLength = 60;
+    nameInput.placeholder = 'Namamu atau inisial...';
+    nameInput.value = rr.senderName || '';
+    nameInput.setAttribute('data-reply-input', 'sender');
+
+    const msgLabel = document.createElement('label');
+    msgLabel.className = 'capsule-compose-label';
+    msgLabel.textContent = 'Sepatah pesan untuk Riski';
+
+    const ta = document.createElement('textarea');
+    ta.className = 'capsule-textarea reply-textarea';
+    ta.rows = 5;
+    ta.maxLength = 600;
+    ta.placeholder = 'Tulis kesan singkat atau pesan hangatmu di sini...';
+    ta.textContent = rr.message || '';
+    ta.setAttribute('data-reply-input', 'message');
+
+    const actions = document.createElement('div');
+    actions.className = 'reply-actions';
+
+    const pngBtn = document.createElement('button');
+    pngBtn.type = 'button';
+    pngBtn.className = 'btn-action btn-action--primary reply-btn';
+    pngBtn.setAttribute('data-reply-action', 'png');
+    pngBtn.textContent = 'Simpan Kartu Pos (PNG)';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'btn-secondary reply-btn';
+    copyBtn.setAttribute('data-reply-action', 'copy');
+    copyBtn.textContent = 'Salin Pesan';
+
+    actions.appendChild(pngBtn);
+    actions.appendChild(copyBtn);
+
+    wrap.appendChild(stamp);
+    wrap.appendChild(kicker);
+    wrap.appendChild(title);
+    wrap.appendChild(desc);
+    wrap.appendChild(nameLabel);
+    wrap.appendChild(nameInput);
+    wrap.appendChild(msgLabel);
+    wrap.appendChild(ta);
+    wrap.appendChild(actions);
+
+    return {
+      kind: 'reader-reply',
+      headChapter: 'Kartu Balasan',
+      headDate: 'Untuk Riski',
+      entryId: null,
+      isEntryStart: false,
+      nodes: [wrap],
+    };
+  }
+
+  function bindReaderReplyEvents(container) {
+    const card = container.querySelector('.reply-card');
+    if (!card) return;
+    ensureBookHeirloomFields(state.book);
+    const rr = state.book.readerReply;
+
+    card.querySelectorAll('textarea, input, button').forEach((ctrl) => {
+      ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((evt) => {
+        ctrl.addEventListener(evt, (ev) => ev.stopPropagation());
+      });
+    });
+
+    const senderInput = card.querySelector('[data-reply-input="sender"]');
+    const msgInput = card.querySelector('[data-reply-input="message"]');
+
+    if (senderInput) {
+      senderInput.value = rr.senderName || '';
+      senderInput.addEventListener('input', (ev) => {
+        rr.senderName = ev.target.value;
+        rr.updatedAt = todayIsoLocal();
+        saveLocalBook();
+      });
+    }
+
+    if (msgInput) {
+      msgInput.value = rr.message || '';
+      msgInput.addEventListener('input', (ev) => {
+        rr.message = ev.target.value;
+        rr.updatedAt = todayIsoLocal();
+        saveLocalBook();
+      });
+    }
+
+    const pngBtn = card.querySelector('[data-reply-action="png"]');
+    if (pngBtn) {
+      pngBtn.addEventListener('click', () => {
+        const text = (msgInput ? msgInput.value : rr.message || '').trim();
+        if (!text) {
+          showToast('Tuliskan dulu sepatah kata sebelum menyimpan kartu pos.');
+          return;
+        }
+        const from = (senderInput ? senderInput.value : rr.senderName || '').trim();
+        exportHeirloomCardPng({
+          kicker: 'KARTU POS BALASAN · DIARY 2026',
+          title: 'Untuk Riski',
+          body: text,
+          footer: from ? `— ${from} · ${formatIndonesianDate(todayIsoLocal())}` : `— Pembaca Khusus · ${formatIndonesianDate(todayIsoLocal())}`,
+          filename: 'kartu-balasan-diary-2026.png',
+          variant: 'postcard',
+        });
+      });
+    }
+
+    const copyBtn = card.querySelector('[data-reply-action="copy"]');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        const text = (msgInput ? msgInput.value : rr.message || '').trim();
+        if (!text) {
+          showToast('Belum ada pesan untuk disalin.');
+          return;
+        }
+        const from = (senderInput ? senderInput.value : rr.senderName || '').trim();
+        const payload = `Balasan untuk Diary 2026:\n\n"${text}"${from ? `\n\n— ${from}` : ''}`;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(payload);
+          } else {
+            const tmp = document.createElement('textarea');
+            tmp.value = payload;
+            document.body.appendChild(tmp);
+            tmp.select();
+            document.execCommand('copy');
+            tmp.remove();
+          }
+          showToast('Pesan balasan disalin — siap ditempel di WhatsApp.');
+        } catch {
+          showToast('Gagal menyalin otomatis. Kamu bisa menyalin teksnya langsung.');
+        }
+      });
+    }
+  }
+
   function computeCapsuleDaysLeft(unlockIso) {
     const todayStr = todayIsoLocal();
     const targetStr = /^\d{4}-\d{2}-\d{2}$/.test(unlockIso || '')
@@ -3767,6 +4523,33 @@
      Render Open Book & Curved Finger-Drag Fold-Line Geometry Engine
      ------------------------------------------------------------------------ */
 
+  function renderCoverResumeButton() {
+    if (!el.btnResumeReading || !el.resumeReadingLabel) return;
+    const valid =
+      state.lastReadPageIndex > 0 &&
+      state.pages.length > 0 &&
+      state.lastReadPageIndex < state.pages.length;
+    el.btnResumeReading.classList.toggle('is-hidden', !valid);
+    if (valid) {
+      const label = state.lastReadLabel || `Hal. ${state.lastReadPageIndex + 1}`;
+      el.resumeReadingLabel.textContent = `Lanjutkan: ${label}`;
+    }
+  }
+
+  function recordLastReadBookmark() {
+    if (!state.isOpen || !state.pages.length) return;
+    const idx = state.currentPageIndex;
+    const pg = state.pages[idx];
+    if (!pg) return;
+    if (idx > 0) {
+      state.lastReadPageIndex = idx;
+      const chap = pg.headChapter || 'Diary';
+      state.lastReadLabel = `Hal. ${idx + 1} · ${chap}`;
+      savePreferences();
+    }
+    renderCoverResumeButton();
+  }
+
   function renderCoverStats() {
     const totalWords = state.book.entries.reduce(
       (sum, e) => sum + countWords(e.content),
@@ -3776,27 +4559,35 @@
     el.coverStats.textContent = `${state.book.entries.length} bab · ${formatNumberId(
       totalWords
     )} kata`;
+    renderCoverResumeButton();
   }
 
   function renderRibbonTabs() {
     el.ribbonTabs.innerHTML = '';
 
-    const indexBtn = document.createElement('button');
-    indexBtn.type = 'button';
-    indexBtn.className = 'ribbon-tab';
-    indexBtn.textContent = 'Daftar Isi';
-    indexBtn.addEventListener('click', () => {
+    const curLeft = state.pages[state.currentPageIndex];
+    const curRight = isDesktopSpread() ? state.pages[state.currentPageIndex + 1] : null;
+    const isKindVisible = (kind) =>
+      (curLeft && curLeft.kind === kind) || (curRight && curRight.kind === kind);
+
+    const addSpecialTab = (label, kind, onClick, extraClass = '') => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `ribbon-tab${extraClass ? ` ${extraClass}` : ''}`;
+      if (kind && isKindVisible(kind)) btn.classList.add('is-active');
+      btn.textContent = label;
+      btn.addEventListener('click', onClick);
+      el.ribbonTabs.appendChild(btn);
+      return btn;
+    };
+
+    addSpecialTab('Daftar Isi', 'toc', () => {
       if (!state.isOpen) openBook(0);
       else goToPageAnimated(0);
     });
-    el.ribbonTabs.appendChild(indexBtn);
-
-    const timelineBtn = document.createElement('button');
-    timelineBtn.type = 'button';
-    timelineBtn.className = 'ribbon-tab';
-    timelineBtn.textContent = 'Jejak 2026';
-    timelineBtn.addEventListener('click', () => jumpToSpecialPage('timeline'));
-    el.ribbonTabs.appendChild(timelineBtn);
+    addSpecialTab('Jejak 2026', 'timeline', () => jumpToSpecialPage('timeline'));
+    addSpecialTab('Ritme', 'mood-arc', () => jumpToSpecialPage('mood-arc'));
+    addSpecialTab('Album Sketsa', 'gallery', () => jumpToSpecialPage('gallery'));
 
     const activeEntryId = getActiveEntryId();
 
@@ -3813,23 +4604,9 @@
       el.ribbonTabs.appendChild(btn);
     }
 
-    const capsuleBtn = document.createElement('button');
-    capsuleBtn.type = 'button';
-    capsuleBtn.className = 'ribbon-tab ribbon-tab--capsule';
-    const curLeft = state.pages[state.currentPageIndex];
-    const curRight = isDesktopSpread() ? state.pages[state.currentPageIndex + 1] : null;
-    if ((curLeft && curLeft.kind === 'timeline') || (curRight && curRight.kind === 'timeline')) {
-      timelineBtn.classList.add('is-active');
-    }
-    if (
-      (curLeft && curLeft.kind === 'time-capsule') ||
-      (curRight && curRight.kind === 'time-capsule')
-    ) {
-      capsuleBtn.classList.add('is-active');
-    }
-    capsuleBtn.textContent = 'Kapsul 31 Des';
-    capsuleBtn.addEventListener('click', () => jumpToSpecialPage('time-capsule'));
-    el.ribbonTabs.appendChild(capsuleBtn);
+    addSpecialTab('Puisi Penutup', 'poem', () => jumpToSpecialPage('poem'), 'ribbon-tab--poem');
+    addSpecialTab('Kapsul 31 Des', 'time-capsule', () => jumpToSpecialPage('time-capsule'), 'ribbon-tab--capsule');
+    addSpecialTab('Kartu Balasan', 'reader-reply', () => jumpToSpecialPage('reader-reply'), 'ribbon-tab--capsule');
   }
 
   function getSpreadEntryIdAt(pageIdx) {
@@ -3877,6 +4654,13 @@
           ev.stopPropagation();
           jumpToEntry(btn.getAttribute('data-jump-entry'));
         });
+        btn.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            ev.stopPropagation();
+            jumpToEntry(btn.getAttribute('data-jump-entry'));
+          }
+        });
       });
       const blankWriteBtn = cloned.querySelector('.blank-endpaper .btn-action');
       if (blankWriteBtn) {
@@ -3891,11 +4675,20 @@
           openPhotoLightbox(
             cardBtn.getAttribute('data-lightbox-src'),
             cardBtn.getAttribute('data-lightbox-caption') || '',
-            cardBtn.getAttribute('data-lightbox-style') || 'warm'
+            cardBtn.getAttribute('data-lightbox-style') || 'warm',
+            cardBtn.getAttribute('data-lightbox-entry') || ''
           );
         });
       });
+      cloned.querySelectorAll('[data-export-card]').forEach((expBtn) => {
+        expBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        expBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          handleCardExportTrigger(expBtn);
+        });
+      });
       bindTimeCapsuleEvents(cloned);
+      bindReaderReplyEvents(cloned);
       bodyEl.appendChild(cloned);
     }
 
@@ -4011,6 +4804,8 @@
     renderRibbonTabs();
     syncMusicWithActiveChapter();
     syncAtmosphereWithSpread();
+    syncDeskMoodBackdrop();
+    recordLastReadBookmark();
   }
 
   /* ------------------------------------------------------------------------
@@ -4503,6 +5298,9 @@
       const lbl = el.importMdInput.closest('label');
       if (lbl) lbl.classList.toggle('gift-hidden-el', Boolean(state.giftMode));
     }
+    if (el.privacyBackupSection) {
+      el.privacyBackupSection.classList.toggle('is-hidden', Boolean(state.giftMode));
+    }
     if (el.btnToggleGiftMode) {
       el.btnToggleGiftMode.textContent = state.giftMode
         ? 'Matikan Mode Hadiah'
@@ -4545,7 +5343,10 @@
   function resolveAtmosphereSeason() {
     const slot = resolveLocalSlotForPageIndex(state.currentPageIndex) || 'pembuka-2026';
     const leftPage = state.pages[state.currentPageIndex];
-    if (leftPage && leftPage.kind === 'time-capsule') return 'stars';
+    const rightPage = isDesktopSpread() ? state.pages[state.currentPageIndex + 1] : null;
+    const isStarKind = (pg) =>
+      pg && (pg.kind === 'time-capsule' || pg.kind === 'poem' || pg.kind === 'reader-reply');
+    if (isStarKind(leftPage) || isStarKind(rightPage)) return 'stars';
     if (slot === 'april-2026' || slot === 'untuk-kamu-2026' || slot === 'terima-kasih-oktober-2026') {
       return 'leaves';
     }
@@ -4556,6 +5357,51 @@
       return 'stars';
     }
     return 'dusk';
+  }
+
+  function resolveDeskMoodBackdrop() {
+    if (!state.isOpen || !state.pages.length) return 'prolog';
+    const leftPg = state.pages[state.currentPageIndex];
+    const rightPg = isDesktopSpread() ? state.pages[state.currentPageIndex + 1] : null;
+    const hasKind = (k) => (leftPg && leftPg.kind === k) || (rightPg && rightPg.kind === k);
+
+    if (hasKind('poem') || hasKind('time-capsule') || hasKind('reader-reply')) {
+      return 'magrib';
+    }
+    if (hasKind('gallery') || hasKind('mood-arc') || hasKind('timeline')) {
+      return 'agustus';
+    }
+
+    const slot = resolveLocalSlotForPageIndex(state.currentPageIndex);
+    if (slot === 'pembuka-2026') return 'prolog';
+    if (slot === 'april-2026') return 'april';
+    if (slot === 'agustus-2026') return 'agustus';
+    if (slot === 'oktober-awal') return 'oktober-awal';
+    if (slot === 'oktober-telepon') return 'oktober-telepon';
+    if (slot === 'oktober-jeda') return 'oktober-jeda';
+    if (slot === 'untuk-kamu-2026' || slot === 'terima-kasih-oktober-2026') return 'surat';
+    if (slot === 'desember-2026') return 'desember';
+    if (slot === 'desember-kesempatan-2026') return 'magrib';
+
+    const entryId = getActiveEntryId();
+    const entry = entryId ? state.book.entries.find((e) => e.id === entryId) : null;
+    const mood = entry ? entry.mood : '';
+    if (mood === 'Bahagia') return 'oktober-awal';
+    if (mood === 'Bersyukur') return 'agustus';
+    if (mood === 'Berharap') return 'magrib';
+    if (mood === 'Rindu') return 'surat';
+    if (mood === 'Sedih') return 'april';
+    if (mood === 'Tenang') return 'desember';
+    return 'prolog';
+  }
+
+  function syncDeskMoodBackdrop() {
+    if (!el.deskMoodBackdrop) return;
+    const nextMood = resolveDeskMoodBackdrop();
+    if (nextMood !== state.deskMoodBackdrop) {
+      state.deskMoodBackdrop = nextMood;
+    }
+    el.deskMoodBackdrop.setAttribute('data-mood-backdrop', nextMood);
   }
 
   function seedAtmosphereParticles(season, w, h) {
@@ -4726,11 +5572,15 @@
         state.isOpen = true;
         el.bookView.classList.remove('is-cover-animating');
         el.coverBookCard.classList.add('is-settled-open');
+        syncDeskMoodBackdrop();
+        recordLastReadBookmark();
       }, waitMs);
     } else {
       state.isOpen = true;
       el.bookView.classList.remove('is-closed', 'is-cover-animating');
       el.coverBookCard.classList.add('is-open-angle', 'is-settled-open');
+      syncDeskMoodBackdrop();
+      recordLastReadBookmark();
     }
   }
 
@@ -4770,6 +5620,7 @@
         el.bookView.classList.remove('is-cover-animating');
         state.currentPageIndex = 0;
         renderSpread();
+        renderCoverResumeButton();
       }, waitMs);
     } else {
       state.isOpen = false;
@@ -4778,6 +5629,7 @@
       el.coverBookCard.classList.remove('is-open-angle', 'is-settled-open');
       state.currentPageIndex = 0;
       renderSpread();
+      renderCoverResumeButton();
     }
   }
 
@@ -5009,7 +5861,7 @@
     );
   }
 
-  function openPhotoLightbox(src, caption, style) {
+  function openPhotoLightbox(src, caption, style, entryId = '') {
     if (!el.photoLightbox || !src) return;
     const resolved = resolveImageAssetUrl(src);
     el.lightboxImg.src = resolved;
@@ -5017,6 +5869,21 @@
     el.lightboxFrame.className = `lightbox-frame is-style-${style || 'warm'}`;
     el.lightboxCaption.textContent = caption || '';
     el.lightboxCaption.classList.toggle('is-hidden', !caption);
+
+    const activeId = getActiveEntryId();
+    state.lightboxEntryId = entryId && entryId !== activeId ? entryId : '';
+    if (el.lightboxActions && el.btnLightboxJump) {
+      if (state.lightboxEntryId) {
+        const targetEntry = state.book.entries.find((e) => e.id === state.lightboxEntryId);
+        el.btnLightboxJump.textContent = targetEntry
+          ? `Buka Bab: ${targetEntry.chapterTag || targetEntry.title.slice(0, 18)}`
+          : 'Buka Bab Terkait';
+        el.lightboxActions.classList.remove('is-hidden');
+      } else {
+        el.lightboxActions.classList.add('is-hidden');
+      }
+    }
+
     el.photoLightbox.classList.remove('is-hidden');
   }
 
@@ -5024,6 +5891,8 @@
     if (!el.photoLightbox) return;
     el.photoLightbox.classList.add('is-hidden');
     el.lightboxImg.src = '';
+    state.lightboxEntryId = null;
+    if (el.lightboxActions) el.lightboxActions.classList.add('is-hidden');
   }
 
   function insertPhotoPresetIntoEditor() {
@@ -5457,6 +6326,385 @@
   }
 
   /* ------------------------------------------------------------------------
+     Full JSON Backup & Restore (Laptop <-> Android Sync)
+     ------------------------------------------------------------------------ */
+
+  function exportFullBackupJson() {
+    ensureBookHeirloomFields(state.book);
+    const payload = {
+      format: 'diary-2026-backup',
+      version: 2,
+      exportedAt: new Date().toISOString(),
+      book: state.book,
+      prefs: {
+        theme: state.theme,
+        fontSize: state.fontSize,
+        soundEnabled: state.soundEnabled,
+        atmosphereEnabled: state.atmosphereEnabled,
+        localSlotOverrides: state.localSlotOverrides,
+      },
+    };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: 'application/json;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `diary-2026-backup-${todayIsoLocal()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('Backup lengkap (.json) berhasil diunduh.');
+  }
+
+  async function importFullBackupJson(file) {
+    if (!file) return;
+    try {
+      const raw = await file.text();
+      const parsed = JSON.parse(raw);
+      const bookObj =
+        parsed && parsed.book && Array.isArray(parsed.book.entries)
+          ? parsed.book
+          : parsed && Array.isArray(parsed.entries)
+          ? parsed
+          : null;
+
+      if (!bookObj || !bookObj.entries.length) {
+        showToast('File JSON tidak berisi data bab Diary 2026 yang valid.');
+        return;
+      }
+
+      state.book = ensureBookHeirloomFields(bookObj);
+
+      if (parsed && parsed.prefs && typeof parsed.prefs === 'object') {
+        if (THEME_PRESETS.some((t) => t.id === parsed.prefs.theme)) {
+          state.theme = parsed.prefs.theme;
+        }
+        if (FONT_SIZES.includes(parsed.prefs.fontSize)) {
+          state.fontSize = parsed.prefs.fontSize;
+        }
+        if (typeof parsed.prefs.atmosphereEnabled === 'boolean') {
+          state.atmosphereEnabled = parsed.prefs.atmosphereEnabled;
+        }
+        if (
+          parsed.prefs.localSlotOverrides &&
+          typeof parsed.prefs.localSlotOverrides === 'object'
+        ) {
+          state.localSlotOverrides = parsed.prefs.localSlotOverrides;
+        }
+        applyPreferences();
+        savePreferences();
+      }
+
+      await persistBook();
+      closePrivacyModal();
+      paginateAndRender();
+      showToast(
+        `Backup dipulihkan (${state.book.entries.length} bab, sketsa & kapsul waktu).`
+      );
+    } catch {
+      showToast('Gagal membaca file backup JSON. Pastikan formatnya valid.');
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Shareable Heirloom Quote / Poem / Postcard PNG Exporter (Canvas 2D)
+     ------------------------------------------------------------------------ */
+
+  function wrapCanvasParagraphs(ctx, text, maxWidth) {
+    const paragraphs = String(text || '').replace(/\r\n/g, '\n').split('\n');
+    const lines = [];
+    for (const para of paragraphs) {
+      const trimmed = para.trim();
+      if (!trimmed) {
+        lines.push('');
+        continue;
+      }
+      const words = trimmed.split(/\s+/);
+      let cur = '';
+      for (const word of words) {
+        const test = cur ? `${cur} ${word}` : word;
+        if (ctx.measureText(test).width > maxWidth && cur) {
+          lines.push(cur);
+          cur = word;
+        } else {
+          cur = test;
+        }
+      }
+      if (cur) lines.push(cur);
+    }
+    return lines;
+  }
+
+  function exportHeirloomCardPng({
+    kicker = 'DIARY 2026',
+    title = '',
+    body = '',
+    footer = '— Riski',
+    filename = 'kutipan-diary-2026.png',
+    variant = 'quote',
+  }) {
+    const W = 1080;
+    const H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
+      showToast('Browser tidak mendukung pembuatan kartu gambar.');
+      return;
+    }
+
+    // 1. Warm parchment background gradient
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    if (variant === 'poem') {
+      bg.addColorStop(0, '#f8efe2');
+      bg.addColorStop(0.5, '#f6eee0');
+      bg.addColorStop(1, '#ece0cb');
+    } else if (variant === 'postcard') {
+      bg.addColorStop(0, '#fbf6ec');
+      bg.addColorStop(1, '#efe4d0');
+    } else {
+      bg.addColorStop(0, '#faf5ea');
+      bg.addColorStop(1, '#eee2cc');
+    }
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    // Subtle sunset wash for poem card
+    if (variant === 'poem') {
+      const glow = ctx.createRadialGradient(W * 0.5, 190, 20, W * 0.5, 220, 620);
+      glow.addColorStop(0, 'rgba(218, 146, 86, 0.22)');
+      glow.addColorStop(1, 'rgba(218, 146, 86, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+    }
+
+    // Subtle tactile parchment paper speckles
+    ctx.fillStyle = 'rgba(108, 84, 58, 0.045)';
+    for (let i = 0; i < 620; i += 1) {
+      const sx = ((i * 197 + 43) % W);
+      const sy = ((i * 353 + 91) % H);
+      ctx.fillRect(sx, sy, 2, 2);
+    }
+
+    // 2. Double antique gold-bronze border frame
+    ctx.strokeStyle = 'rgba(154, 121, 78, 0.55)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(54, 54, W - 108, H - 108);
+
+    ctx.strokeStyle = 'rgba(154, 121, 78, 0.30)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(72, 72, W - 144, H - 144);
+
+    // Corner diamonds
+    ctx.fillStyle = '#9a794e';
+    [
+      [92, 92],
+      [W - 92, 92],
+      [92, H - 92],
+      [W - 92, H - 92],
+    ].forEach(([cx, cy]) => {
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - 6);
+      ctx.lineTo(cx + 6, cy);
+      ctx.lineTo(cx, cy + 6);
+      ctx.lineTo(cx - 6, cy);
+      ctx.closePath();
+      ctx.fill();
+    });
+
+    // Optional postcard stamp seal
+    if (variant === 'postcard') {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(156, 67, 56, 0.52)';
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.arc(W - 165, 165, 48, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(W - 165, 165, 39, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(156, 67, 56, 0.72)';
+      ctx.font = '600 18px "Plus Jakarta Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('POS', W - 165, 160);
+      ctx.fillText('2026', W - 165, 182);
+      ctx.restore();
+    }
+
+    const padX = 128;
+    const maxTextW = W - padX * 2;
+
+    // 3. Kicker & optional title
+    ctx.textAlign = variant === 'poem' ? 'center' : 'center';
+    ctx.fillStyle = '#8b6442';
+    ctx.font = '600 22px "Plus Jakarta Sans", sans-serif';
+    let curY = variant === 'poem' ? 148 : 220;
+    ctx.fillText(String(kicker).toUpperCase(), W / 2, curY);
+    curY += 34;
+
+    if (title) {
+      ctx.fillStyle = '#241b14';
+      ctx.font = variant === 'poem' ? '600 44px Georgia, serif' : '600 48px Georgia, serif';
+      const titleLines = wrapCanvasParagraphs(ctx, title, maxTextW);
+      curY += 24;
+      for (const tl of titleLines) {
+        ctx.fillText(tl, W / 2, curY);
+        curY += 54;
+      }
+      // Small ornament line under title
+      ctx.strokeStyle = 'rgba(154, 121, 78, 0.52)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(W / 2 - 70, curY - 12);
+      ctx.lineTo(W / 2 + 70, curY - 12);
+      ctx.stroke();
+      curY += 28;
+    } else {
+      // Opening decorative quote mark for quote cards
+      ctx.fillStyle = 'rgba(154, 121, 78, 0.36)';
+      ctx.font = 'italic 112px Georgia, serif';
+      ctx.fillText('“', W / 2, curY + 72);
+      curY += 98;
+    }
+
+    // 4. Body text with dynamic fit
+    const bottomReserve = 210;
+    const availableH = H - bottomReserve - curY;
+    let fontSize = variant === 'poem' ? 24 : 40;
+    const minFont = variant === 'poem' ? 17 : 26;
+    let lines = [];
+    let lineH = fontSize * 1.48;
+
+    while (fontSize >= minFont) {
+      ctx.font =
+        variant === 'poem'
+          ? `italic ${fontSize}px Georgia, serif`
+          : `italic ${fontSize}px Georgia, serif`;
+      lines = wrapCanvasParagraphs(ctx, body, maxTextW);
+      lineH = Math.round(fontSize * (variant === 'poem' ? 1.42 : 1.52));
+      const totalH = lines.reduce(
+        (acc, l) => acc + (l === '' ? Math.round(lineH * 0.56) : lineH),
+        0
+      );
+      if (totalH <= availableH) break;
+      fontSize -= 2;
+    }
+
+    const totalBodyH = lines.reduce(
+      (acc, l) => acc + (l === '' ? Math.round(lineH * 0.56) : lineH),
+      0
+    );
+    let textY =
+      variant === 'poem'
+        ? curY + Math.max(0, (availableH - totalBodyH) * 0.32)
+        : curY + Math.max(0, (availableH - totalBodyH) * 0.44);
+
+    ctx.fillStyle = '#251c15';
+    ctx.textAlign = variant === 'poem' ? 'left' : 'center';
+    const textX = variant === 'poem' ? padX : W / 2;
+
+    for (const line of lines) {
+      if (line === '') {
+        textY += Math.round(lineH * 0.56);
+      } else {
+        ctx.fillText(line, textX, textY);
+        textY += lineH;
+      }
+    }
+
+    // 5. Attribution & Heirloom footer
+    const footRuleY = H - 186;
+    ctx.strokeStyle = 'rgba(154, 121, 78, 0.38)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 120, footRuleY);
+    ctx.lineTo(W / 2 + 120, footRuleY);
+    ctx.stroke();
+
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#5c4632';
+    ctx.font = '600 25px Georgia, serif';
+    if (footer) {
+      ctx.fillText(footer, W / 2, footRuleY + 46);
+    }
+
+    ctx.fillStyle = 'rgba(116, 94, 70, 0.72)';
+    ctx.font = '500 18px "Plus Jakarta Sans", sans-serif';
+    ctx.fillText('DIARY 2026 · EDISI MEMOAR PRIBADI', W / 2, H - 96);
+
+    const downloadDataUrl = (dataUrl) => {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast(`Kartu disimpan sebagai ${filename}`);
+    };
+
+    try {
+      if (canvas.toBlob) {
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            downloadDataUrl(canvas.toDataURL('image/png'));
+            return;
+          }
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          showToast(`Kartu disimpan sebagai ${filename}`);
+        }, 'image/png');
+      } else {
+        downloadDataUrl(canvas.toDataURL('image/png'));
+      }
+    } catch {
+      showToast('Gagal menyimpan kartu gambar.');
+    }
+  }
+
+  function handleCardExportTrigger(btn) {
+    if (!btn) return;
+    const mode = btn.getAttribute('data-export-card');
+    if (mode === 'poem') {
+      exportHeirloomCardPng({
+        kicker: EPILOGUE_POEM.kicker,
+        title: EPILOGUE_POEM.title,
+        body: EPILOGUE_POEM.stanzas.join('\n\n'),
+        footer: EPILOGUE_POEM.signature,
+        filename: 'puisi-penutup-diary-2026.png',
+        variant: 'poem',
+      });
+      return;
+    }
+    const quote = btn.getAttribute('data-card-quote') || '';
+    const cite = btn.getAttribute('data-card-cite') || '— Diary 2026';
+    const kicker = btn.getAttribute('data-card-kicker') || 'KUTIPAN · DIARY 2026';
+    if (!quote) return;
+    exportHeirloomCardPng({
+      kicker,
+      title: '',
+      body: `“${quote}”`,
+      footer: cite,
+      filename: 'kutipan-diary-2026.png',
+      variant: 'quote',
+    });
+  }
+
+  function registerPwaServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (window.location.protocol !== 'https:' && !isLocalNodeHost()) return;
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  /* ------------------------------------------------------------------------
      Event Bindings (Live Pointer Drag Curl, Click-to-Turn, Corner Peel)
      ------------------------------------------------------------------------ */
 
@@ -5477,7 +6725,7 @@
       if (e.button !== 0 || !state.isOpen || state.isFlipping) return;
       if (
         e.target.closest(
-          'button, a, input, textarea, select, [data-lightbox-src], .diary-sketch, .diary-polaroid, .timeline-node, .time-capsule-card'
+          'button, a, input, textarea, select, [data-lightbox-src], [data-export-card], [data-jump-entry], .diary-sketch, .diary-polaroid, .gallery-thumb, .mood-arc-node, .timeline-node, .time-capsule-card, .reply-card, .quote-export-btn'
         )
       ) {
         return;
@@ -5673,6 +6921,15 @@
     });
 
     el.btnOpenBook.addEventListener('click', () => openBook(0, true));
+    if (el.btnResumeReading) {
+      el.btnResumeReading.addEventListener('click', () => {
+        const target = Math.max(
+          0,
+          Math.min(state.lastReadPageIndex || 0, Math.max(0, state.pages.length - 1))
+        );
+        openBook(target, true);
+      });
+    }
     el.btnCoverWrite.addEventListener('click', () => openEditorModal(null));
 
     el.btnCoverToggle.addEventListener('click', () => {
@@ -5754,6 +7011,30 @@
     // Music companion controls
     el.btnMusic.addEventListener('click', toggleMusicPanel);
     el.btnCloseMusic.addEventListener('click', closeMusicPanel);
+    if (el.sleepTimerSelect) {
+      el.sleepTimerSelect.addEventListener('change', (e) => {
+        setSleepTimer(e.target.value);
+      });
+    }
+    if (el.btnMiniPlay) {
+      el.btnMiniPlay.addEventListener('click', () => {
+        if (state.localPlaying) {
+          pauseLocalMp3({ userInitiated: true });
+        } else if (state.ambientPlaying) {
+          stopAmbientMusic();
+        } else if (state.musicTab === 'local' && state.localTracks.length > 0) {
+          toggleLocalPlay();
+        } else {
+          toggleAmbientMusic();
+        }
+      });
+    }
+    if (el.btnMiniNext) {
+      el.btnMiniNext.addEventListener('click', playNextLocalTrack);
+    }
+    if (el.btnMiniExpand) {
+      el.btnMiniExpand.addEventListener('click', openMusicPanel);
+    }
     el.tabMusicAmbient.addEventListener('click', () => switchMusicTab('ambient'));
     el.tabMusicLocal.addEventListener('click', () => switchMusicTab('local'));
     el.tabMusicEmbed.addEventListener('click', () => switchMusicTab('embed'));
@@ -5872,9 +7153,12 @@
     el.btnClearEmbed.addEventListener('click', clearMusicEmbed);
 
     el.btnTheme.addEventListener('click', () => {
-      state.theme = state.theme === 'linen' ? 'lamp' : 'linen';
+      const idx = THEME_PRESETS.findIndex((t) => t.id === state.theme);
+      const nextPreset = THEME_PRESETS[(idx + 1) % THEME_PRESETS.length] || THEME_PRESETS[0];
+      state.theme = nextPreset.id;
       applyPreferences();
       savePreferences();
+      showToast(`Tema kertas: ${nextPreset.label}`);
     });
 
     if (el.btnAtmosphere) {
@@ -6002,6 +7286,23 @@
       el.btnOpenGift.addEventListener('click', () => {
         el.giftWelcomeOverlay.classList.add('is-hidden');
         if (!state.isOpen) openBook(0, true);
+      });
+    }
+    if (el.btnBackupJson) {
+      el.btnBackupJson.addEventListener('click', exportFullBackupJson);
+    }
+    if (el.importJsonInput) {
+      el.importJsonInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) importFullBackupJson(file);
+        e.target.value = '';
+      });
+    }
+    if (el.btnLightboxJump) {
+      el.btnLightboxJump.addEventListener('click', () => {
+        const targetId = state.lightboxEntryId;
+        closePhotoLightbox();
+        if (targetId) jumpToEntry(targetId);
       });
     }
     if (el.btnPrintBook) {
@@ -6169,9 +7470,12 @@
     requestAnimationFrame(() => {
       paginateBook();
       renderSpread();
+      renderCoverResumeButton();
       syncAtmosphereWithSpread();
+      syncDeskMoodBackdrop();
       startAtmosphereLoop();
     });
+    registerPwaServiceWorker();
     syncWithServerOnBoot();
     scanServerMusicFolder({ quiet: true });
   }

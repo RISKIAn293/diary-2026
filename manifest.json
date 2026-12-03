@@ -1,0 +1,26 @@
+{
+  "name": "Diary 2026 — Memoar Pribadi Riski",
+  "short_name": "Diary 2026",
+  "description": "E-book diary pribadi interaktif milik Riski sepanjang 2026 dengan animasi balik halaman, sketsa pensil, musik per bab, dan ruang menulis.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#24332d",
+  "theme_color": "#f3ede2",
+  "lang": "id",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -39,6 +39,10 @@ const STATIC_ALLOWLIST = new Set([
   '/photo-assets.js',
   '/music-catalog.js',
   '/diary-2026-ebook.md',
+  '/manifest.json',
+  '/sw.js',
+  '/icon-192.png',
+  '/icon-512.png',
 ]);
 
 const ILLUSTRATION_ROUTE_RE = /^\/illustrations\/[a-zA-Z0-9._-]+$/;
