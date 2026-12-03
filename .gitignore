@@ -1,0 +1,7 @@
+# Lindungi foto asli berwarna & nama file CV pribadi agar tidak ikut ter-push ke GitHub
+Gambar/
+
+# File sementara sistem & penyimpanan lokal
+data/*.tmp
+.DS_Store
+Thumbs.db

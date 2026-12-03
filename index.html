@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="linen" data-font-size="md" data-sound="on">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta id="meta-theme-color" name="theme-color" content="#f3ede2" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Diary 2026 — Edisi Memoar Pribadi Riski</title>
+  <meta
+    name="description"
+    content="E-book buku diary digital HD milik Riski dengan efek balik halaman 3D realistis, sampul linen berbingkai emas, dan ruang mencatat cerita baru sepanjang 2026."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+  <!-- Quiet Desk Toolbar -->
+  <header class="desk-bar" aria-label="Bilah alat buku diary">
+    <div class="desk-bar__group desk-bar__left">
+      <button
+        type="button"
+        id="btn-cover-toggle"
+        class="tool-btn tool-btn--ghost"
+        aria-label="Lihat sampul buku"
+        title="Sampul Buku"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+        </svg>
+        <span class="tool-label">Sampul</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-toc"
+        class="tool-btn tool-btn--ghost"
+        aria-expanded="false"
+        aria-controls="toc-drawer"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+        </svg>
+        <span class="tool-label">Daftar Isi</span>
+      </button>
+
+      <span id="sync-status" class="sync-pill" aria-live="polite" title="Status penyimpanan">
+        <span class="sync-dot" aria-hidden="true"></span>
+        <span id="sync-label">Tersimpan di browser</span>
+      </span>
+    </div>
+
+    <div class="desk-bar__group desk-bar__right">
+      <div class="font-controls" role="group" aria-label="Ukuran huruf baca">
+        <button
+          type="button"
+          id="btn-font-dec"
+          class="tool-btn tool-btn--icon"
+          aria-label="Perkecil huruf"
+          title="Perkecil huruf"
+        >
+          A-
+        </button>
+        <button
+          type="button"
+          id="btn-font-inc"
+          class="tool-btn tool-btn--icon"
+          aria-label="Perbesar huruf"
+          title="Perbesar huruf"
+        >
+          A+
+        </button>
+      </div>
+
+      <button
+        type="button"
+        id="btn-sound"
+        class="tool-btn tool-btn--ghost"
+        aria-label="Aktifkan atau matikan suara balik kertas"
+        aria-pressed="true"
+        title="Suara Kertas (Aktif / Mati)"
+      >
+        <svg class="icon icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+        </svg>
+        <svg class="icon icon-sound-off" viewBox="0 0 24 24" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+          <line x1="22" y1="9" x2="16" y2="15" />
+          <line x1="16" y1="9" x2="22" y2="15" />
+        </svg>
+        <span class="tool-label" id="sound-label">Suara Kertas</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-music"
+        class="tool-btn tool-btn--ghost"
+        aria-label="Buka pengatur musik latar buku"
+        aria-expanded="false"
+        aria-controls="music-panel"
+        title="Musik Latar (Piano Offline &amp; Playlist Spotify/YouTube)"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 18V5l12-2v13" />
+          <circle cx="6" cy="18" r="3" />
+          <circle cx="18" cy="16" r="3" />
+        </svg>
+        <span class="music-eq" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="tool-label" id="music-label">Musik</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-theme"
+        class="tool-btn tool-btn--ghost"
+        aria-label="Ganti pencahayaan meja"
+        title="Lampu Meja (Terang / Malam)"
+      >
+        <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+        <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <span class="tool-label" id="theme-label">Lampu Malam</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-atmosphere"
+        class="tool-btn tool-btn--ghost"
+        aria-pressed="true"
+        title="Hujan, daun gugur &amp; bintang meja baca"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" />
+          <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" />
+        </svg>
+        <span class="tool-label" id="atmosphere-label">Atmosfer</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-privacy"
+        class="tool-btn tool-btn--ghost"
+        title="Gembok PIN Sampul &amp; Mode Hadiah"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="4" y="11" width="16" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+        <span class="tool-label">Kunci &amp; Hadiah</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-print-book"
+        class="tool-btn tool-btn--ghost"
+        title="Cetak atau Simpan sebagai PDF bergaya buku"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <polyline points="6 9 6 2 18 2 18 9" />
+          <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+          <rect x="6" y="14" width="12" height="8" />
+        </svg>
+        <span class="tool-label">Cetak PDF</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-exit-gift"
+        class="tool-btn tool-btn--ghost gift-only-exit is-hidden"
+        title="Kembali ke mode penulis penuh"
+      >
+        <span class="tool-label">Keluar Mode Hadiah</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-export-md"
+        class="tool-btn tool-btn--ghost"
+        title="Unduh semua isi buku sebagai file Markdown (.md)"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+        </svg>
+        <span class="tool-label">Ekspor .md</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-new-entry"
+        class="tool-btn tool-btn--primary"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+        <span>Tulis Catatan</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="desk-stage">
+    <!-- UNIFIED PHYSICAL 3D BOOK (Closed Cover + Open Two-Page Spread) -->
+    <section id="book-view" class="book-stage is-closed" aria-label="Buku Diary 2026">
+      <!-- Bookmark Ribbon Tabs along top of book (always occupies space for 0px jump) -->
+      <nav id="ribbon-tabs" class="ribbon-tabs" aria-label="Penanda bab buku"></nav>
+
+      <div class="book-shell" id="book-shell">
+        <!-- Split Hardcover Back Boards (left half reveals as book opens) -->
+        <div class="book-hardcover-half book-hardcover-left" aria-hidden="true">
+          <span class="brass-corner brass-corner--tl"></span>
+          <span class="brass-corner brass-corner--bl"></span>
+        </div>
+        <div class="book-hardcover-half book-hardcover-right" aria-hidden="true">
+          <span class="brass-corner brass-corner--tr"></span>
+          <span class="brass-corner brass-corner--br"></span>
+        </div>
+
+        <div class="book-stack-left" aria-hidden="true"></div>
+        <div class="book-stack-right" aria-hidden="true"></div>
+
+        <!-- Open Book Spread (always laid out at full dimensions beneath cover) -->
+        <div class="book-spread" id="book-spread">
+          <!-- Left Page -->
+          <article class="book-page book-page--left" id="page-left" aria-label="Halaman kiri">
+            <header class="page-running-head">
+              <span class="running-chapter" id="left-head-chapter"></span>
+              <span class="running-date" id="left-head-date"></span>
+            </header>
+            <div class="page-body" id="left-page-body"></div>
+            <footer class="page-running-foot">
+              <span class="page-number" id="left-foot-num"></span>
+              <div class="page-foot-actions" id="left-foot-actions"></div>
+            </footer>
+            <div
+              class="page-corner-curl page-corner-curl--left"
+              id="left-corner-curl"
+              aria-hidden="true"
+            ></div>
+          </article>
+
+          <!-- Right Page -->
+          <article class="book-page book-page--right" id="page-right" aria-label="Halaman kanan">
+            <header class="page-running-head">
+              <span class="running-chapter" id="right-head-chapter"></span>
+              <span class="running-date" id="right-head-date"></span>
+            </header>
+            <div class="page-body" id="right-page-body"></div>
+            <footer class="page-running-foot">
+              <div class="page-foot-actions" id="right-foot-actions"></div>
+              <span class="page-number" id="right-foot-num"></span>
+            </footer>
+            <div
+              class="page-corner-curl page-corner-curl--right"
+              id="right-corner-curl"
+              aria-hidden="true"
+            ></div>
+          </article>
+
+          <!-- Center Binding Gutter Overlay -->
+          <div class="book-spine-overlay" id="spine-overlay" aria-hidden="true"></div>
+
+          <!-- Realistic Curved Finger-Drag Page-Curl Stage -->
+          <div id="curl-stage" class="curl-stage is-hidden" aria-hidden="true">
+            <div id="curl-under-page" class="curl-under-page">
+              <div id="curl-under-content" class="leaf-page-content"></div>
+              <div id="curl-under-shadow" class="curl-under-shadow"></div>
+            </div>
+            <div id="curl-flap-wrap" class="curl-flap-wrap">
+              <div id="curl-flap" class="curl-flap">
+                <div id="curl-flap-content" class="leaf-page-content"></div>
+                <div id="curl-flap-cylinder" class="curl-flap-cylinder"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Unified 3D Double-Sided Front Hardcover Leaf (hinged at center spine) -->
+        <div
+          class="front-cover-leaf"
+          id="cover-book-card"
+          role="button"
+          tabindex="0"
+          aria-label="Klik untuk membuka buku Diary 2026"
+        >
+          <!-- Outer Buckram Linen Cover Face -->
+          <div class="cover-face cover-outer-face">
+            <div id="cover-padlock" class="cover-padlock is-hidden" aria-hidden="true" title="Terkunci dengan PIN">
+              <span class="cover-padlock__strap"></span>
+              <span class="cover-padlock__clasp">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                </svg>
+              </span>
+            </div>
+            <div class="cover-spine" aria-hidden="true">
+              <span class="spine-hub"></span>
+              <span class="spine-hub"></span>
+              <span class="spine-hub"></span>
+              <span class="spine-hub"></span>
+              <span class="spine-hub"></span>
+            </div>
+
+            <div class="cover-board">
+              <div class="cover-sheen" aria-hidden="true"></div>
+              <div class="cover-frame">
+                <svg class="corner-filigree corner-filigree--tl" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M2 26V8C2 4.7 4.7 2 8 2h18M6 20V10c0-2.2 1.8-4 4-4h10M11 11h5m-5 0v5" />
+                </svg>
+                <svg class="corner-filigree corner-filigree--tr" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M2 26V8C2 4.7 4.7 2 8 2h18M6 20V10c0-2.2 1.8-4 4-4h10M11 11h5m-5 0v5" />
+                </svg>
+                <svg class="corner-filigree corner-filigree--bl" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M2 26V8C2 4.7 4.7 2 8 2h18M6 20V10c0-2.2 1.8-4 4-4h10M11 11h5m-5 0v5" />
+                </svg>
+                <svg class="corner-filigree corner-filigree--br" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M2 26V8C2 4.7 4.7 2 8 2h18M6 20V10c0-2.2 1.8-4 4-4h10M11 11h5m-5 0v5" />
+                </svg>
+
+                <div class="cover-top">
+                  <span class="cover-edition">EDISI MEMOAR &amp; SASTRA</span>
+                  <span class="cover-year">MMXXVI</span>
+                  <span class="cover-ornament" aria-hidden="true">✦</span>
+                </div>
+
+                <div class="cover-center">
+                  <h1 class="cover-title">DIARY 2026</h1>
+                  <p class="cover-subtitle" id="cover-subtitle">
+                    Tentang tahun yang terasa hambar, perjalanan untuk menemukan diri sendiri, dan seseorang yang tanpa sengaja menjadi warna paling indah.
+                  </p>
+                </div>
+
+                <div class="cover-bottom">
+                  <div class="cover-rule" aria-hidden="true"></div>
+                  <p class="cover-author">RISKI · CATATAN PRIBADI</p>
+                  <p class="cover-stats" id="cover-stats">7 bab · 8.074 kata</p>
+                </div>
+              </div>
+              <div class="cover-ribbon" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <!-- Inner Face of Front Cover (carries Left Board + Page 1 smoothly as it swings 180deg) -->
+          <div class="cover-face cover-inner-face" aria-hidden="true">
+            <span class="brass-corner brass-corner--tl"></span>
+            <span class="brass-corner brass-corner--bl"></span>
+            <div class="cover-inner-stack"></div>
+            <div class="cover-inner-paper">
+              <div id="cover-inner-page-slot" class="book-page book-page--left"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unified Bottom Controls Bar (0px height jump between closed and open) -->
+      <div class="stage-bottom-bar">
+        <div id="cover-actions" class="cover-actions">
+          <button type="button" id="btn-open-book" class="btn-action btn-action--primary">
+            <span>Buka Buku Diary</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+          <button type="button" id="btn-cover-write" class="btn-action btn-action--secondary">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            <span>Catat Hari Ini</span>
+          </button>
+        </div>
+
+        <nav id="page-nav" class="page-nav is-hidden" aria-label="Navigasi halaman">
+          <button type="button" id="btn-prev-page" class="nav-flip-btn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+            <span>Sebelumnya</span>
+          </button>
+
+          <div class="page-progress">
+            <span id="page-indicator" class="page-indicator">Halaman 1–2 dari 2</span>
+            <span class="page-hint">Geser ujung halaman dengan jari/kursor atau klik untuk membalik</span>
+          </div>
+
+          <button type="button" id="btn-next-page" class="nav-flip-btn">
+            <span>Berikutnya</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Table of Contents & Search Drawer -->
+  <div id="toc-backdrop" class="drawer-backdrop is-hidden" aria-hidden="true"></div>
+  <aside
+    id="toc-drawer"
+    class="toc-drawer"
+    aria-label="Daftar Isi dan Pencarian Kenangan"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">Indeks Buku</p>
+        <h2 class="drawer-title">Daftar Isi Diary</h2>
+      </div>
+      <button type="button" id="btn-close-toc" class="tool-btn tool-btn--icon" aria-label="Tutup daftar isi">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-search-box">
+      <div class="search-input-wrap">
+        <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          type="search"
+          id="toc-search-input"
+          class="search-input"
+          placeholder="Cari kata, bulan, kutipan, atau cerita..."
+          aria-label="Cari catatan diary"
+        />
+      </div>
+      <div id="toc-mood-filters" class="filter-pills" role="group" aria-label="Filter suasana hati"></div>
+    </div>
+
+    <div id="toc-list" class="drawer-list"></div>
+
+    <div class="drawer-footer">
+      <label class="tool-btn tool-btn--ghost import-label" for="import-md-input">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+        </svg>
+        <span>Impor .md</span>
+        <input type="file" id="import-md-input" accept=".md,.txt" class="sr-only" />
+      </label>
+      <button type="button" id="btn-reset-seed" class="tool-btn tool-btn--ghost tool-btn--danger-text">
+        Pulihkan Asli
+      </button>
+    </div>
+  </aside>
+
+  <!-- Diary Writing & Editing Sheet Modal -->
+  <div
+    id="editor-modal"
+    class="modal-overlay is-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="editor-modal-title"
+  >
+    <div class="editor-sheet">
+      <header class="editor-header">
+        <div>
+          <p class="editor-kicker" id="editor-kicker">Lembar Catatan Baru</p>
+          <h2 class="editor-modal-title" id="editor-modal-title">Tulis di Buku Diary</h2>
+        </div>
+        <button type="button" id="btn-close-editor" class="tool-btn tool-btn--icon" aria-label="Tutup lembar catatan">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <form id="editor-form" class="editor-form">
+        <div class="editor-meta-grid">
+          <div class="field field--wide">
+            <label for="input-title" class="field-label">Judul Catatan</label>
+            <input
+              type="text"
+              id="input-title"
+              class="field-input field-input--title"
+              placeholder="Contoh: DESEMBER — MALAM YANG TENANG"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="input-date" class="field-label">Tanggal</label>
+            <input type="date" id="input-date" class="field-input" required />
+          </div>
+
+          <div class="field">
+            <label for="input-chapter" class="field-label">Bab / Bagian</label>
+            <input
+              type="text"
+              id="input-chapter"
+              class="field-input"
+              list="chapter-suggestions"
+              placeholder="Contoh: Desember"
+              required
+            />
+            <datalist id="chapter-suggestions">
+              <option value="Pembuka"></option>
+              <option value="April"></option>
+              <option value="Agustus"></option>
+              <option value="Oktober"></option>
+              <option value="Surat"></option>
+              <option value="Desember"></option>
+              <option value="Malam Tahun Baru"></option>
+              <option value="Januari 2027"></option>
+            </datalist>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Suasana Hati</span>
+          <div id="mood-picker" class="mood-pills" role="radiogroup" aria-label="Pilih suasana hati"></div>
+        </div>
+
+        <div class="field field--content">
+          <div class="content-label-row">
+            <label for="input-content" class="field-label">Isi Cerita</label>
+            <span class="format-tip">Baris kosong = paragraf baru · <code>### </code> = subjudul · <code>&gt; </code> = kutipan</span>
+          </div>
+
+          <!-- Literary Quote Insertion Helper Bar -->
+          <div class="quote-helper-bar">
+            <label for="quote-preset-select" class="sr-only">Pilih kutipan buku</label>
+            <select id="quote-preset-select" class="quote-preset-select">
+              <option value="0">Garis Waktu — Fiersa Besari (Rindu &amp; Doa)</option>
+              <option value="1">Perahu Kertas — Dee Lestari (Hati &amp; Berlabuh)</option>
+              <option value="2">Seporsi Mie Ayam Sebelum Mati — Brian Khrisna (Menerima)</option>
+              <option value="3">Daun yang Jatuh... — Tere Liye (Mengikhlaskan)</option>
+              <option value="4">Hujan Bulan Juni — Sapardi Djoko Damono (Tabah)</option>
+              <option value="5">Rumah Kaca — Pramoedya Ananta Toer (Menulis)</option>
+              <option value="6">Tenggelamnya Kapal Van Der Wijck — Buya Hamka (Harapan)</option>
+              <option value="7">Sang Alkemis — Paulo Coelho (Niat Baik &amp; Takdir)</option>
+            </select>
+            <button type="button" id="btn-insert-quote" class="tool-btn tool-btn--ghost quote-insert-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V20c0 1 0 1 1 1z" />
+                <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3c0 1 0 1 1 1z" />
+              </svg>
+              <span>Sisipkan Kutipan</span>
+            </button>
+          </div>
+
+          <!-- Pencil Sketch Insertion Helper Bar -->
+          <div class="quote-helper-bar">
+            <label for="sketch-preset-select" class="sr-only">Pilih sketsa pensil</label>
+            <select id="sketch-preset-select" class="quote-preset-select">
+              <option value="0">Sketsa — Kesepian di Tengah Keramaian</option>
+              <option value="1">Sketsa — Jalan Bercabang &amp; Daun Gugur (April)</option>
+              <option value="2">Sketsa — Beranda Kebersamaan KSE (Agustus)</option>
+              <option value="3">Sketsa — Senyum di Ruang Rapat (Oktober)</option>
+              <option value="4">Sketsa — Telepon Malam di Sisi Jendela</option>
+              <option value="5">Sketsa — Bioskop &amp; Warung Bakso Masa Sekolah</option>
+              <option value="6">Sketsa — Buku Diary &amp; Bunga Kering</option>
+              <option value="7">Sketsa — Menatap Senja &amp; Harapan (Desember)</option>
+              <option value="8">Sketsa — Sore Menjelang Magrib &amp; Harapan (1 Desember)</option>
+            </select>
+            <button type="button" id="btn-insert-sketch" class="tool-btn tool-btn--ghost quote-insert-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+              <span>Sisipkan Sketsa</span>
+            </button>
+          </div>
+
+          <!-- Personal Polaroid Photo & Custom Upload Helper Bar -->
+          <div class="quote-helper-bar photo-helper-bar">
+            <select id="photo-preset-select" class="quote-preset-select" aria-label="Pilih foto pribadi 2026">
+              <option value="0">Prolog — Riski di Jaket Navy</option>
+              <option value="1">Prolog — Tatapan Monokrom</option>
+              <option value="2">Agustus — Tangga Kampus KSE</option>
+              <option value="3">Agustus — Tiga Sahabat KSE</option>
+              <option value="4">Agustus — Kebersamaan Aula KSE</option>
+              <option value="5">Oktober — Upgrading &amp; Raker KSE</option>
+              <option value="6">Oktober — Keluarga Besar Raker</option>
+              <option value="7">Oktober — Layar Bioskop Mie Ayam</option>
+              <option value="8">Oktober — Hangat Lampu Malam</option>
+              <option value="9">Surat — Potret KSE Tersimpan</option>
+              <option value="10">Desember — Kucing Penjaga Malam</option>
+              <option value="11">1 Desember — Potret Sosok Spesial</option>
+            </select>
+            <select id="photo-style-select" class="photo-style-select" aria-label="Gaya sketsa foto">
+              <option value="sketch">Sketsa Pensil Klasik</option>
+              <option value="warm">Sketsa Pensil Hangat</option>
+              <option value="sepia">Sketsa Arang Sepia</option>
+            </select>
+            <button type="button" id="btn-insert-photo-preset" class="tool-btn tool-btn--ghost quote-insert-btn">
+              <span>Sisipkan Sketsa Foto</span>
+            </button>
+          </div>
+          <div class="quote-helper-bar photo-upload-row">
+            <input id="photo-caption-input" class="field-input photo-caption-input" type="text" maxlength="110" placeholder="Keterangan di bawah sketsa (opsional)..." />
+            <label class="tool-btn tool-btn--ghost photo-upload-btn" title="Unggah foto dari laptop/HP untuk otomatis diubah menjadi sketsa pensil">
+              <input id="photo-upload-input" type="file" accept="image/*" class="sr-only" />
+              <span>Unggah Foto → Sketsa</span>
+            </label>
+          </div>
+
+          <textarea
+            id="input-content"
+            class="field-textarea"
+            placeholder="Tuliskan apa yang kamu rasakan hari ini, Riski..."
+            required
+          ></textarea>
+        </div>
+
+        <footer class="editor-footer">
+          <div class="editor-footer-left">
+            <span id="editor-word-count" class="word-count">0 kata</span>
+            <div id="delete-confirm-group" class="delete-group is-hidden">
+              <button type="button" id="btn-delete-entry" class="tool-btn tool-btn--danger-outline">
+                Hapus Catatan
+              </button>
+              <div id="delete-confirm-step" class="delete-confirm-step is-hidden">
+                <span>Yakin hapus?</span>
+                <button type="button" id="btn-confirm-delete" class="tool-btn tool-btn--danger-solid">
+                  Ya, Hapus
+                </button>
+                <button type="button" id="btn-cancel-delete" class="tool-btn tool-btn--ghost">
+                  Batal
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="editor-footer-right">
+            <button type="button" id="btn-cancel-editor" class="tool-btn tool-btn--ghost">
+              Batal
+            </button>
+            <button type="submit" id="btn-save-entry" class="tool-btn tool-btn--primary">
+              Simpan ke Buku
+            </button>
+          </div>
+        </footer>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Collapsible Music Companion (Piano Offline & Spotify/YouTube Embed) -->
+  <aside
+    id="music-panel"
+    class="music-panel"
+    aria-label="Pengatur musik latar buku diary"
+    aria-hidden="true"
+  >
+    <header class="music-panel__header">
+      <div class="music-panel__heading">
+        <p class="drawer-kicker">Suasana Membaca</p>
+        <h2 class="music-panel__title">Musik Latar Diary</h2>
+        <span id="music-now-playing" class="music-now-playing">Hujan Sunyi · Prolog &amp; April</span>
+      </div>
+      <button
+        type="button"
+        id="btn-close-music"
+        class="tool-btn tool-btn--icon"
+        aria-label="Sembunyikan panel musik"
+        title="Sembunyikan panel (musik tetap berjalan)"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </header>
+
+    <div class="music-tabs" role="tablist" aria-label="Pilih sumber musik">
+      <button
+        type="button"
+        id="tab-music-ambient"
+        class="music-tab is-active"
+        role="tab"
+        aria-selected="true"
+        aria-controls="music-pane-ambient"
+      >
+        Piano Offline
+      </button>
+      <button
+        type="button"
+        id="tab-music-local"
+        class="music-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="music-pane-local"
+      >
+        MP3 Lokal
+      </button>
+      <button
+        type="button"
+        id="tab-music-embed"
+        class="music-tab"
+        role="tab"
+        aria-selected="false"
+        aria-controls="music-pane-embed"
+      >
+        Spotify / YT
+      </button>
+    </div>
+
+    <div class="music-panel__body">
+      <!-- Pane 1: Built-in Procedural Felt-Piano + Warm Pad + Optional Rain (100% Offline) -->
+      <section
+        id="music-pane-ambient"
+        class="music-pane"
+        role="tabpanel"
+        aria-labelledby="tab-music-ambient"
+      >
+        <div class="music-transport">
+          <button type="button" id="btn-ambient-toggle" class="btn-action btn-action--primary music-play-btn">
+            <svg class="icon music-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3" />
+            </svg>
+            <svg class="icon music-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" />
+              <rect x="14" y="4" width="4" height="16" />
+            </svg>
+            <span id="ambient-toggle-label">Putar Piano</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-rain-toggle"
+            class="tool-btn tool-btn--ghost music-rain-btn"
+            aria-pressed="false"
+            title="Tambahkan suara gerimis malam pelan"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+              <path d="M8 19v2M8 13v2M16 19v2M16 13v2M12 21v2M12 15v2" />
+            </svg>
+            <span>Gerimis</span>
+          </button>
+        </div>
+
+        <p id="ambient-status" class="ambient-status">Siap diputar · 100% offline tanpa MP3</p>
+
+        <div class="music-volume-row">
+          <label for="ambient-volume" class="music-volume-label">Volume</label>
+          <input
+            type="range"
+            id="ambient-volume"
+            class="music-volume-slider"
+            min="0"
+            max="100"
+            value="45"
+          />
+          <span id="ambient-volume-val" class="music-volume-val">45%</span>
+        </div>
+
+        <label class="music-switch">
+          <input type="checkbox" id="music-auto-follow" checked />
+          <span>Otomatis ikuti suasana bab yang dibaca</span>
+        </label>
+
+        <div class="music-section-label">Pilihan Nada Per Suasana Bab</div>
+        <div id="ambient-suite-list" class="ambient-suite-grid" role="group" aria-label="Pilih suasana piano"></div>
+      </section>
+
+      <!-- Pane 2: Spotify & YouTube Playlist / Track Embed -->
+      <section
+        id="music-pane-embed"
+        class="music-pane is-hidden"
+        role="tabpanel"
+        aria-labelledby="tab-music-embed"
+      >
+        <p class="embed-note">
+          Butuh koneksi internet. Pilih lagu kurasi di bawah atau tempel tautan Spotify/YouTube milikmu sendiri.
+        </p>
+
+        <form id="embed-form" class="embed-form">
+          <label for="embed-url-input" class="sr-only">Tautan Spotify atau YouTube</label>
+          <input
+            type="url"
+            id="embed-url-input"
+            class="field-input embed-url-input"
+            placeholder="Tempel tautan Spotify atau YouTube (lagu/playlist)..."
+          />
+          <button type="submit" id="btn-load-embed" class="tool-btn tool-btn--primary">Muat</button>
+          <button type="button" id="btn-clear-embed" class="tool-btn tool-btn--ghost is-hidden">Hapus</button>
+        </form>
+
+        <div id="music-embed-box" class="music-embed-box is-hidden">
+          <iframe
+            id="music-embed-frame"
+            title="Pemutar Playlist Spotify atau YouTube"
+            loading="lazy"
+            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+          ></iframe>
+        </div>
+
+        <div class="music-section-label">Soundtrack Kurasi Per Bab</div>
+        <div id="embed-preset-list" class="embed-preset-list" role="group" aria-label="Pilih lagu soundtrack bab"></div>
+      </section>
+
+      <!-- Pane 3: Local MP3 Auto-Filtered Per Chapter (100% Offline) -->
+      <section
+        id="music-pane-local"
+        class="music-pane is-hidden"
+        role="tabpanel"
+        aria-labelledby="tab-music-local"
+      >
+        <div class="local-source-row">
+          <label class="tool-btn tool-btn--ghost local-file-btn" for="local-mp3-input">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+            </svg>
+            <span>Pilih File MP3</span>
+            <input
+              type="file"
+              id="local-mp3-input"
+              accept=".mp3,.m4a,.ogg,.wav,.flac,.aac,audio/*"
+              multiple
+              class="sr-only"
+            />
+          </label>
+          <button
+            type="button"
+            id="btn-scan-music-folder"
+            class="tool-btn tool-btn--ghost"
+            title="Pindai ulang folder music/"
+          >
+            Pindai Folder
+          </button>
+        </div>
+
+        <div class="music-transport">
+          <button
+            type="button"
+            id="btn-local-play"
+            class="btn-action btn-action--primary music-play-btn"
+            disabled
+          >
+            <svg class="icon music-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="6 3 20 12 6 21 6 3" />
+            </svg>
+            <svg class="icon music-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" />
+              <rect x="14" y="4" width="4" height="16" />
+            </svg>
+            <span id="local-play-label">Putar MP3</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-local-next"
+            class="tool-btn tool-btn--ghost"
+            disabled
+            title="Putar lagu berikutnya di bab ini"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4" />
+              <line x1="19" y1="5" x2="19" y2="19" />
+            </svg>
+            <span>Lanjut</span>
+          </button>
+        </div>
+
+        <div id="local-player-bar" class="local-player-bar is-hidden">
+          <div class="local-player-bar__top">
+            <span id="local-track-title" class="local-track-title"></span>
+            <span id="local-track-time" class="local-track-time">0:00 / 0:00</span>
+          </div>
+          <input
+            type="range"
+            id="local-seek-bar"
+            class="music-volume-slider"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Posisi putar lagu"
+          />
+        </div>
+
+        <p id="local-mp3-status" class="ambient-status">
+          Lagu otomatis berputar saat kamu membuka halaman bab yang sesuai.
+        </p>
+
+        <div class="music-volume-row">
+          <label for="local-mp3-volume" class="music-volume-label">Volume</label>
+          <input
+            type="range"
+            id="local-mp3-volume"
+            class="music-volume-slider"
+            min="0"
+            max="100"
+            value="60"
+          />
+          <span id="local-mp3-volume-val" class="music-volume-val">60%</span>
+        </div>
+
+        <label class="music-switch">
+          <input type="checkbox" id="local-auto-follow" checked />
+          <span>Putar otomatis &amp; crossfade sesuai bab yang dibuka</span>
+        </label>
+
+        <div class="local-list-header">
+          <div class="music-section-label">Pemetaan Lagu Otomatis Per Bab</div>
+          <button type="button" id="btn-reset-mp3-map" class="local-reset-link is-hidden">
+            Reset Auto
+          </button>
+        </div>
+        <div class="local-filter-row">
+          <label for="local-slot-filter" class="sr-only">Filter daftar lagu berdasarkan bab</label>
+          <select id="local-slot-filter" class="local-track-select"></select>
+        </div>
+        <div id="local-track-list" class="local-track-list"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Quiet Toast Feedback -->
+  <div id="toast" class="toast is-hidden" role="status" aria-live="polite"></div>
+
+  <!-- Offscreen Paginator Measurement Box (exact page-body clone) -->
+  <div id="paginator-measure" class="paginator-measure page-body" aria-hidden="true"></div>
+
+  <canvas id="desk-atmosphere" class="desk-atmosphere" aria-hidden="true"></canvas>
+
+  <!-- Photo Polaroid & Sketch Lightbox -->
+  <div id="photo-lightbox" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="lightbox-card">
+      <button id="btn-close-lightbox" class="icon-btn lightbox-close" type="button" aria-label="Tutup pratinjau foto">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+      </button>
+      <div id="lightbox-frame" class="lightbox-frame">
+        <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      </div>
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- Optional Brass Cover PIN Unlock Modal -->
+  <div id="pin-unlock-overlay" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="pin-unlock-title">
+    <form id="pin-unlock-form" class="pin-card" novalidate>
+      <div class="pin-brass-seal" aria-hidden="true">
+        <svg class="icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" /></svg>
+      </div>
+      <p class="pin-kicker">Gembok Kuningan Sampul</p>
+      <h2 id="pin-unlock-title" class="pin-title">Masukkan PIN Diary 2026</h2>
+      <p class="pin-subtitle">Lembaran pribadi ini dilindungi PIN pilihanmu.</p>
+      <input id="pin-unlock-input" class="field-input pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" placeholder="••••" />
+      <p id="pin-unlock-error" class="pin-error is-hidden">PIN tidak cocok. Coba lagi.</p>
+      <div class="pin-actions">
+        <button id="btn-cancel-pin" class="btn-secondary" type="button">Batal</button>
+        <button id="btn-submit-pin" class="btn-primary" type="submit">Buka Gembok</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Special Reader / Gift Mode Wax Seal Welcome Overlay -->
+  <div id="gift-welcome-overlay" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="gift-welcome-heading">
+    <div class="gift-envelope-card">
+      <div class="wax-seal-badge" aria-hidden="true">2026</div>
+      <p class="gift-kicker">Edisi Kenangan Khusus</p>
+      <h2 id="gift-welcome-heading" class="gift-heading">Untuk Kamu, Tokoh di Balik Halaman Oktober</h2>
+      <p id="gift-welcome-body" class="gift-body"></p>
+      <p id="gift-welcome-sender" class="gift-sender">— Riski</p>
+      <button id="btn-open-gift" class="btn-primary gift-open-btn" type="button">Buka Segel &amp; Baca Diary</button>
+    </div>
+  </div>
+
+  <!-- Privacy, Padlock & Gift Mode Configuration Modal -->
+  <div id="privacy-modal" class="modal-overlay is-hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title">
+    <div class="editor-sheet privacy-sheet">
+      <div class="editor-header">
+        <div>
+          <p class="editor-kicker">Privasi &amp; Persembahan</p>
+          <h2 id="privacy-modal-title" class="editor-modal-title">Kunci Sampul &amp; Mode Hadiah</h2>
+        </div>
+        <button id="btn-close-privacy" class="icon-btn" type="button" aria-label="Tutup pengaturan privasi">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+        </button>
+      </div>
+      <div class="editor-form privacy-body">
+        <section class="privacy-section">
+          <h3 class="privacy-sec-title">1. Gembok PIN Kuningan di Sampul</h3>
+          <p class="privacy-sec-desc">Lindungi isi buku sebelum sampul dibuka. Kosongkan atau klik Hapus PIN jika ingin dibuka bebas tanpa sandi.</p>
+          <p id="pin-status-text" class="privacy-status-pill">Status: Tidak terkunci</p>
+          <div class="privacy-row">
+            <input id="pin-setup-input" class="field-input" type="password" inputmode="numeric" maxlength="6" placeholder="PIN baru (4–6 angka)" />
+            <button id="btn-save-pin" class="btn-primary" type="button">Pasang PIN</button>
+            <button id="btn-remove-pin" class="btn-secondary is-hidden" type="button">Hapus PIN</button>
+          </div>
+        </section>
+
+        <section class="privacy-section">
+          <h3 class="privacy-sec-title">2. Mode Hadiah / Pembaca Khusus</h3>
+          <p class="privacy-sec-desc">Tampilkan amplop segel lilin pembuka &amp; sembunyikan tombol Sunting, Hapus, Impor, dan Reset agar buku tampil bersih layaknya hadiah.</p>
+          <div class="field">
+            <label class="field-label" for="gift-heading-input">Judul Amplop Pembuka</label>
+            <input id="gift-heading-input" class="field-input" type="text" maxlength="100" />
+          </div>
+          <div class="field">
+            <label class="field-label" for="gift-greeting-input">Pesan Pengantar Singkat</label>
+            <textarea id="gift-greeting-input" class="field-input gift-greeting-textarea" rows="3" maxlength="400"></textarea>
+          </div>
+          <div class="privacy-row">
+            <button id="btn-save-gift-config" class="btn-secondary" type="button">Simpan Pesan Hadiah</button>
+            <button id="btn-toggle-gift-mode" class="btn-primary" type="button">Pratinjau Mode Hadiah</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offscreen Full Book Container for @media print / Save PDF -->
+  <section id="print-book-root" class="print-book-root" aria-hidden="true"></section>
+
+  <script src="seed-data.js?v=11"></script>
+  <script src="music-catalog.js?v=11"></script>
+  <script src="app.js?v=11"></script>
+</body>
+</html>

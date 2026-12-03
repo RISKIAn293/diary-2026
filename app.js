@@ -1,0 +1,6180 @@
+/* ==========================================================================
+   DIARY 2026 — Interactive Curved-Curl E-Book Engine, Sketches, Audio & Sync
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'diary_2026_ebook_v7';
+  const LEGACY_KEYS = [
+    'diary_2026_ebook_v6',
+    'diary_2026_ebook_v5',
+    'diary_2026_ebook_v4',
+    'diary_2026_ebook_v3',
+    'diary_2026_ebook_v2',
+    'diary_2026_book_v1',
+  ];
+  const PREFS_KEY = 'diary_2026_prefs_v1';
+  const DRAFT_KEY = 'diary_2026_editor_draft_v1';
+
+  const MOODS = [
+    'Reflektif',
+    'Tenang',
+    'Bahagia',
+    'Bersyukur',
+    'Rindu',
+    'Sedih',
+    'Berharap',
+  ];
+
+  const FONT_SIZES = ['sm', 'md', 'lg', 'xl'];
+
+  const MONTHS_ID = [
+    'Januari',
+    'Februari',
+    'Maret',
+    'April',
+    'Mei',
+    'Juni',
+    'Juli',
+    'Agustus',
+    'September',
+    'Oktober',
+    'November',
+    'Desember',
+  ];
+
+  const QUOTE_PRESETS = [
+    {
+      quote:
+        'Beberapa rindu memang harus sembunyi-sembunyi. Bukan untuk disampaikan, hanya untuk dikirimkan lewat doa.',
+      author: 'Fiersa Besari',
+      book: 'Garis Waktu',
+    },
+    {
+      quote:
+        'Karena hati tak perlu memilih, ia selalu tahu ke mana harus berlabuh.',
+      author: 'Dee Lestari',
+      book: 'Perahu Kertas',
+    },
+    {
+      quote:
+        'Aku belajar bahwa kunci untuk bertahan hidup bukanlah selalu berpikir positif, tetapi mempunyai kemampuan untuk menerima.',
+      author: 'Brian Khrisna',
+      book: 'Seporsi Mie Ayam Sebelum Mati',
+    },
+    {
+      quote:
+        'Daun yang jatuh tak pernah membenci angin, dia membiarkan dirinya jatuh begitu saja. Tak melawan, mengikhlaskan semuanya.',
+      author: 'Tere Liye',
+      book: 'Daun yang Jatuh Tak Pernah Membenci Angin',
+    },
+    {
+      quote:
+        'Tak ada yang lebih tabah dari hujan bulan Juni, dirahasiakannya rintik rindunya kepada pohon berbunga itu.',
+      author: 'Sapardi Djoko Damono',
+      book: 'Hujan Bulan Juni',
+    },
+    {
+      quote:
+        'Orang boleh pandai setinggi langit, tapi selama ia tidak menulis, ia akan hilang di dalam masyarakat dan dari sejarah. Menulis adalah bekerja untuk keabadian.',
+      author: 'Pramoedya Ananta Toer',
+      book: 'Rumah Kaca',
+    },
+    {
+      quote:
+        'Cinta bukan melemahkan hati, bukan membawa putus asa, bukan menimbulkan tangis sedu sedan. Tetapi cinta menghidupkan pengharapan, menguatkan hati dalam perjuangan menempuh onak dan duri penghidupan.',
+      author: 'Buya Hamka',
+      book: 'Tenggelamnya Kapal Van Der Wijck',
+    },
+    {
+      quote:
+        'Saat kamu menginginkan sesuatu, seluruh alam semesta akan bersatu membantumu meraihnya.',
+      author: 'Paulo Coelho',
+      book: 'Sang Alkemis',
+    },
+  ];
+
+  const SKETCH_PRESETS = [
+    {
+      alt: 'Sketsa duduk sendiri di tengah keramaian',
+      src: 'illustrations/prolog-kesepian.jpg',
+    },
+    {
+      alt: 'Sketsa jalan setapak bercabang dan daun gugur',
+      src: 'illustrations/april-melepaskan.jpg',
+    },
+    {
+      alt: 'Sketsa beranda kebersamaan rumah kedua KSE',
+      src: 'illustrations/agustus-rumah-kse.jpg',
+    },
+    {
+      alt: 'Sketsa senyum di ruang rapat PKSE',
+      src: 'illustrations/oktober-pandangan-pertama.jpg',
+    },
+    {
+      alt: 'Sketsa meja belajar dan panggilan telepon malam hujan',
+      src: 'illustrations/oktober-telepon-malam.jpg',
+    },
+    {
+      alt: 'Sketsa meja Bakso Masa Sekolah dan tiket bioskop',
+      src: 'illustrations/oktober-bioskop-bakso.svg',
+    },
+    {
+      alt: 'Sketsa buku diary terbuka dengan bunga kering dan pensil',
+      src: 'illustrations/untuk-kamu-surat.jpg',
+    },
+    {
+      alt: 'Sketsa menatap senja dan bintang penuh harapan di Desember',
+      src: 'illustrations/desember-harapan.jpg',
+    },
+    {
+      alt: 'Sketsa sore menjelang magrib dan pesan yang menghidupkan kembali harapan',
+      src: 'illustrations/desember-kesempatan-kembali.jpg',
+    },
+  ];
+
+  const AMBIENT_SUITES = [
+    {
+      id: 'sunyi',
+      title: 'Hujan Sunyi',
+      subtitle: 'Prolog & April · Reflektif (Dm)',
+      bpm: 62,
+      bars: [
+        {
+          pad: [50, 57, 64],
+          arp: [38, 45, 50, 53, 57, 64, 57, 53],
+          melody: [69, null, null, 65, null, 64, null, null],
+        },
+        {
+          pad: [46, 53, 62],
+          arp: [46, 53, 58, 62, 65, 62, 58, 53],
+          melody: [62, null, 65, null, 69, null, 65, null],
+        },
+        {
+          pad: [43, 50, 58],
+          arp: [43, 50, 55, 58, 62, 58, 55, 50],
+          melody: [67, null, null, 65, null, 62, null, null],
+        },
+        {
+          pad: [45, 52, 57],
+          arp: [45, 52, 57, 62, 61, 57, 52, 45],
+          melody: [64, null, null, 62, null, 61, null, null],
+        },
+      ],
+    },
+    {
+      id: 'hangat',
+      title: 'Pulang ke Rumah',
+      subtitle: 'Agustus · Rumah KSE (G)',
+      bpm: 70,
+      bars: [
+        {
+          pad: [43, 50, 59],
+          arp: [43, 50, 55, 57, 59, 62, 59, 55],
+          melody: [71, null, 69, null, 67, null, 62, null],
+        },
+        {
+          pad: [40, 47, 55],
+          arp: [40, 47, 52, 55, 59, 62, 59, 55],
+          melody: [67, null, null, 69, null, 71, null, null],
+        },
+        {
+          pad: [48, 55, 62],
+          arp: [48, 55, 60, 62, 64, 67, 64, 60],
+          melody: [74, null, 71, null, 69, null, 67, null],
+        },
+        {
+          pad: [50, 57, 62],
+          arp: [50, 57, 62, 66, 69, 66, 62, 57],
+          melody: [69, null, null, 66, null, 67, null, null],
+        },
+      ],
+    },
+    {
+      id: 'senyum',
+      title: 'Warna Oktober',
+      subtitle: 'Oktober · Jatuh Cinta & Bakso (C)',
+      bpm: 74,
+      bars: [
+        {
+          pad: [48, 55, 64],
+          arp: [48, 55, 60, 64, 67, 64, 60, 55],
+          melody: [72, null, 71, null, 67, null, 64, null],
+        },
+        {
+          pad: [47, 55, 62],
+          arp: [47, 55, 59, 62, 67, 62, 59, 55],
+          melody: [67, null, 69, null, 71, null, 67, null],
+        },
+        {
+          pad: [45, 52, 60],
+          arp: [45, 52, 57, 60, 64, 60, 57, 52],
+          melody: [72, null, null, 74, null, 76, null, null],
+        },
+        {
+          pad: [41, 48, 57],
+          arp: [41, 48, 53, 57, 60, 55, 60, 62],
+          melody: [74, null, 72, null, 71, null, 67, null],
+        },
+      ],
+    },
+    {
+      id: 'rindu',
+      title: 'Doa di Malam Desember',
+      subtitle: 'Surat, Terima Kasih & Desember (Em)',
+      bpm: 60,
+      bars: [
+        {
+          pad: [40, 47, 54],
+          arp: [40, 47, 52, 54, 55, 59, 55, 52],
+          melody: [71, null, null, 67, null, 66, null, null],
+        },
+        {
+          pad: [48, 55, 59],
+          arp: [48, 55, 59, 60, 64, 60, 59, 55],
+          melody: [64, null, 67, null, 71, null, 67, null],
+        },
+        {
+          pad: [43, 50, 59],
+          arp: [43, 50, 55, 59, 62, 66, 62, 59],
+          melody: [74, null, null, 71, null, 69, null, null],
+        },
+        {
+          pad: [42, 50, 57],
+          arp: [42, 50, 54, 57, 62, 64, 62, 57],
+          melody: [66, null, 67, null, 69, null, 66, null],
+        },
+      ],
+    },
+    {
+      id: 'harapan',
+      title: 'Cahaya Sore Magrib',
+      subtitle: '1 Desember · Kesempatan Baru (F)',
+      bpm: 76,
+      bars: [
+        {
+          pad: [41, 48, 57],
+          arp: [41, 48, 53, 55, 57, 60, 64, 60],
+          melody: [72, null, 74, null, 76, null, 72, null],
+        },
+        {
+          pad: [40, 48, 55],
+          arp: [40, 48, 52, 55, 60, 64, 60, 55],
+          melody: [79, null, 76, null, 74, null, 72, null],
+        },
+        {
+          pad: [50, 57, 64],
+          arp: [50, 57, 60, 64, 65, 69, 65, 60],
+          melody: [77, null, null, 76, null, 74, null, 72],
+        },
+        {
+          pad: [46, 53, 62],
+          arp: [46, 53, 58, 62, 48, 55, 58, 60],
+          melody: [74, null, 72, null, 70, null, 69, null],
+        },
+      ],
+    },
+  ];
+
+  const CHAPTER_SUITE_MAP = {
+    'pembuka-2026': 'sunyi',
+    'april-2026': 'sunyi',
+    'agustus-2026': 'hangat',
+    'oktober-2026': 'senyum',
+    'untuk-kamu-2026': 'rindu',
+    'terima-kasih-oktober-2026': 'rindu',
+    'desember-2026': 'rindu',
+    'desember-kesempatan-2026': 'harapan',
+  };
+
+  const CURATED_EMBED_TRACKS = [
+    {
+      chapter: 'Prolog',
+      title: 'Runtuh',
+      artist: 'Feby Putri & Fiersa Besari',
+      url: 'https://open.spotify.com/track/6Hii26x3qDErVitnGW8QtO',
+    },
+    {
+      chapter: 'Prolog · Refleksi',
+      title: 'Evaluasi',
+      artist: 'Hindia',
+      url: 'https://open.spotify.com/track/2dIBMHByUGcNPzmYBJ6OAj',
+    },
+    {
+      chapter: 'April',
+      title: 'April',
+      artist: 'Fiersa Besari',
+      url: 'https://open.spotify.com/track/7EKVLdKEBOhOzSJ2VXQenv',
+    },
+    {
+      chapter: 'Agustus · KSE',
+      title: 'Yang Patah Tumbuh, Yang Hilang Berganti',
+      artist: 'Banda Neira',
+      url: 'https://open.spotify.com/track/6Rd4ep779v8CjlFVhaHrNX',
+    },
+    {
+      chapter: 'Oktober · Surat',
+      title: 'Hati-Hati di Jalan',
+      artist: 'Tulus',
+      url: 'https://open.spotify.com/track/2hHeGD57S0BcopfVcmehdl',
+    },
+    {
+      chapter: 'Piano · Oktober & Des',
+      title: 'River Flows in You',
+      artist: 'Yiruma (Piano)',
+      url: 'https://open.spotify.com/track/64rL48E6xWMIXdpcFDEiB8',
+    },
+    {
+      chapter: 'Bab 8 · Kesempatan',
+      title: 'Nuvole Bianche',
+      artist: 'Ludovico Einaudi (Piano)',
+      url: 'https://open.spotify.com/track/3weNRklvdqb4Rr5MhKBR3D',
+    },
+  ];
+
+  const LOCAL_CHAPTER_SLOTS = [
+    { id: 'pembuka-2026', label: 'Bab 1 · Prolog' },
+    { id: 'april-2026', label: 'Bab 2 · April' },
+    { id: 'agustus-2026', label: 'Bab 3 · Agustus (KSE)' },
+    { id: 'oktober-awal', label: 'Bab 4 · Oktober (Awal & Kencan)' },
+    { id: 'oktober-telepon', label: 'Bab 4 · Oktober (Telepon Malam)' },
+    { id: 'oktober-jeda', label: 'Bab 4 · Oktober (Kisah Singkat)' },
+    { id: 'untuk-kamu-2026', label: 'Bab 5 · Surat Untuk Kamu' },
+    { id: 'terima-kasih-oktober-2026', label: 'Bab 6 · Terima Kasih, Oktober' },
+    { id: 'desember-2026', label: 'Bab 7 · Desember' },
+    { id: 'desember-kesempatan-2026', label: 'Bab 8 · 1 Des Kesempatan' },
+    { id: 'umum', label: 'Semua Bab (Cadangan)' },
+  ];
+
+  const LOCAL_TRACK_RULES = [
+    {
+      slot: 'pembuka-2026',
+      titles: [
+        'runtuh',
+        'evaluasi',
+        'secukupnya',
+        'pilu membiru',
+        'satu satu',
+        'aku tenang',
+        'kiss the rain',
+        'berdistraksi',
+        'sparks',
+        'what was i made for',
+        'anchor',
+        'stop this train',
+      ],
+      artists: [
+        'feby putri',
+        'hindia',
+        'idgitaf',
+        'danilla',
+        'billie eilish',
+        'novo amor',
+      ],
+    },
+    {
+      slot: 'april-2026',
+      titles: [
+        'april',
+        'pamit',
+        'hati hati di jalan',
+        'sorai',
+        'sisa rasa',
+        'mesin waktu',
+        'let it go',
+        'happier',
+        'let her go',
+        'easy on me',
+      ],
+      artists: ['mahalini', 'budi doremi', 'james bay', 'passenger', 'adele'],
+    },
+    {
+      slot: 'agustus-2026',
+      titles: [
+        'yang patah tumbuh',
+        'patah tumbuh',
+        'hilang berganti',
+        'diri',
+        'zona nyaman',
+        'bertaut',
+        'manusia kuat',
+        'kota',
+        'one summer',
+        'home',
+        'somewhere only we know',
+        'castle on the hill',
+      ],
+      artists: ['fourtwnty', 'dere', 'phillip phillips', 'keane'],
+    },
+    {
+      slot: 'oktober-awal',
+      titles: [
+        'jatuh suka',
+        'siapkah kau',
+        'menuju senja',
+        'penantian berharga',
+        'summer',
+        'until i found you',
+        'golden hour',
+        'from the start',
+      ],
+      artists: ['hivi', 'stephen sanchez', 'jvke', 'laufey'],
+    },
+    {
+      slot: 'oktober-telepon',
+      titles: [
+        'untuk perempuan',
+        'dalam pelukan',
+        'adelaide sky',
+        'best part',
+        'nothing',
+      ],
+      artists: ['payung teduh', 'daniel caesar', 'bruno major'],
+    },
+    {
+      slot: 'oktober-jeda',
+      titles: [
+        'waktu yang salah',
+        'celengan rindu',
+        'taruh',
+        'the night we met',
+        'all i want',
+        'mr loverman',
+      ],
+      artists: ['lord huron', 'kodaline', 'ricky montgomery'],
+    },
+    {
+      slot: 'untuk-kamu-2026',
+      titles: [
+        'monokrom',
+        'tenang',
+        'sesuatu di jogja',
+        'senja di jakarta',
+        'river flows in you',
+        'pluto projector',
+      ],
+      artists: ['yura yunita', 'adhitia sofyan', 'yiruma', 'rex orange county'],
+    },
+    {
+      slot: 'terima-kasih-oktober-2026',
+      titles: [
+        'kenangan manis',
+        'anugerah terindah',
+        'everglow',
+        'photograph',
+        'merry christmas mr lawrence',
+      ],
+      artists: ['pamungkas', 'sakamoto'],
+    },
+    {
+      slot: 'desember-2026',
+      titles: [
+        'desember',
+        'december',
+        'back to december',
+        'rehat',
+        'sampai jadi debu',
+        'pelukku untuk pelikmu',
+        'terbuang dalam waktu',
+        'berdua saja',
+        'the scientist',
+        'gonna live forever in me',
+      ],
+      artists: [
+        'efek rumah kaca',
+        'kunto aji',
+        'barasuara',
+        'banda neira',
+        'neck deep',
+      ],
+    },
+    {
+      slot: 'desember-kesempatan-2026',
+      titles: [
+        'amin paling serius',
+        'interaksi',
+        'semua aku dirayakan',
+        'cahaya',
+        'pelangi',
+        'seberapa pantas',
+        'pilihanku',
+        'kesempurnaan cinta',
+        'nuvole bianche',
+        'una mattina',
+        'teman hidup',
+        'you are the reason',
+        'seasons',
+        'understand',
+        'daylight',
+      ],
+      artists: [
+        'sal priadi',
+        'nadin amizah',
+        'sheila on 7',
+        'maliq',
+        'einaudi',
+        'rizky febian',
+        'calum scott',
+        'wave to earth',
+        'keshi',
+      ],
+    },
+  ];
+
+  const seedBook = window.DIARY_SEED_DATA || {
+    bookTitle: 'DIARY 2026',
+    edition: 'Edisi Memoar Pribadi',
+    subtitle:
+      'Tentang tahun yang terasa hambar, perjalanan untuk menemukan diri sendiri, dan seseorang yang tanpa sengaja menjadi warna paling indah.',
+    author: 'Riski',
+    entries: [],
+  };
+
+  const state = {
+    book: cloneData(seedBook),
+    isOpen: false,
+    isCoverAnimating: false,
+    isFlipping: false,
+    animRafId: null,
+    pages: [],
+    entryStartPages: {},
+    currentPageIndex: 0,
+    activeMoodFilter: 'Semua',
+    searchQuery: '',
+    editingId: null,
+    serverAvailable: false,
+    theme: 'linen',
+    fontSize: 'md',
+    soundEnabled: true,
+    audioCtx: null,
+    musicPanelOpen: false,
+    musicTab: 'ambient',
+    hasSavedMusicTabPref: false,
+    ambientPlaying: false,
+    ambientSuiteId: 'sunyi',
+    ambientAutoFollow: true,
+    ambientVolume: 0.45,
+    rainEnabled: false,
+    embedUrl: '',
+    embedLabel: '',
+    ambientEngine: null,
+    localTracks: [],
+    localSource: '',
+    localPlaying: false,
+    localCurrentTrackId: null,
+    localMp3Volume: 0.6,
+    localAutoFollow: true,
+    localSlotFilter: 'current',
+    localSlotOverrides: {},
+    localUserPaused: false,
+    localErrorToastShown: false,
+    localServerBlocked: false,
+    localObjectUrls: [],
+    localDecks: null,
+    localActiveDeck: 0,
+    localCrossfadeRaf: null,
+    resetArmed: false,
+    toastTimer: null,
+    atmosphereEnabled: true,
+    atmosphereSeason: 'sunyi',
+    atmosphereRafId: null,
+    giftMode: false,
+    giftUrlForced: false,
+    pinHash: '',
+    coverUnlockedThisSession: false,
+    pendingUnlockAction: null,
+  };
+
+  // DOM References
+  const el = {
+    html: document.documentElement,
+    coverBookCard: document.getElementById('cover-book-card'),
+    coverStats: document.getElementById('cover-stats'),
+    coverSubtitle: document.getElementById('cover-subtitle'),
+    coverInnerPageSlot: document.getElementById('cover-inner-page-slot'),
+    coverActions: document.getElementById('cover-actions'),
+    pageNav: document.getElementById('page-nav'),
+    bookView: document.getElementById('book-view'),
+    bookShell: document.getElementById('book-shell'),
+    bookSpread: document.getElementById('book-spread'),
+    ribbonTabs: document.getElementById('ribbon-tabs'),
+
+    pageLeft: document.getElementById('page-left'),
+    leftHeadChapter: document.getElementById('left-head-chapter'),
+    leftHeadDate: document.getElementById('left-head-date'),
+    leftBody: document.getElementById('left-page-body'),
+    leftFootNum: document.getElementById('left-foot-num'),
+    leftFootActions: document.getElementById('left-foot-actions'),
+    leftCornerCurl: document.getElementById('left-corner-curl'),
+
+    pageRight: document.getElementById('page-right'),
+    rightHeadChapter: document.getElementById('right-head-chapter'),
+    rightHeadDate: document.getElementById('right-head-date'),
+    rightBody: document.getElementById('right-page-body'),
+    rightFootNum: document.getElementById('right-foot-num'),
+    rightFootActions: document.getElementById('right-foot-actions'),
+    rightCornerCurl: document.getElementById('right-corner-curl'),
+
+    spineOverlay: document.getElementById('spine-overlay'),
+    curlStage: document.getElementById('curl-stage'),
+    curlUnderPage: document.getElementById('curl-under-page'),
+    curlUnderContent: document.getElementById('curl-under-content'),
+    curlUnderShadow: document.getElementById('curl-under-shadow'),
+    curlFlapWrap: document.getElementById('curl-flap-wrap'),
+    curlFlap: document.getElementById('curl-flap'),
+    curlFlapContent: document.getElementById('curl-flap-content'),
+    curlFlapCylinder: document.getElementById('curl-flap-cylinder'),
+
+    pageIndicator: document.getElementById('page-indicator'),
+    btnPrevPage: document.getElementById('btn-prev-page'),
+    btnNextPage: document.getElementById('btn-next-page'),
+
+    btnCoverToggle: document.getElementById('btn-cover-toggle'),
+    btnOpenBook: document.getElementById('btn-open-book'),
+    btnCoverWrite: document.getElementById('btn-cover-write'),
+    btnToc: document.getElementById('btn-toc'),
+    btnCloseToc: document.getElementById('btn-close-toc'),
+    tocDrawer: document.getElementById('toc-drawer'),
+    tocBackdrop: document.getElementById('toc-backdrop'),
+    tocSearchInput: document.getElementById('toc-search-input'),
+    tocMoodFilters: document.getElementById('toc-mood-filters'),
+    tocList: document.getElementById('toc-list'),
+
+    btnFontDec: document.getElementById('btn-font-dec'),
+    btnFontInc: document.getElementById('btn-font-inc'),
+    btnSound: document.getElementById('btn-sound'),
+    soundLabel: document.getElementById('sound-label'),
+    btnTheme: document.getElementById('btn-theme'),
+    themeLabel: document.getElementById('theme-label'),
+    btnExportMd: document.getElementById('btn-export-md'),
+    importMdInput: document.getElementById('import-md-input'),
+    btnResetSeed: document.getElementById('btn-reset-seed'),
+    btnNewEntry: document.getElementById('btn-new-entry'),
+
+    syncStatus: document.getElementById('sync-status'),
+    syncLabel: document.getElementById('sync-label'),
+
+    editorModal: document.getElementById('editor-modal'),
+    editorForm: document.getElementById('editor-form'),
+    editorKicker: document.getElementById('editor-kicker'),
+    editorModalTitle: document.getElementById('editor-modal-title'),
+    inputTitle: document.getElementById('input-title'),
+    inputDate: document.getElementById('input-date'),
+    inputChapter: document.getElementById('input-chapter'),
+    moodPicker: document.getElementById('mood-picker'),
+    quotePresetSelect: document.getElementById('quote-preset-select'),
+    btnInsertQuote: document.getElementById('btn-insert-quote'),
+    sketchPresetSelect: document.getElementById('sketch-preset-select'),
+    btnInsertSketch: document.getElementById('btn-insert-sketch'),
+    photoPresetSelect: document.getElementById('photo-preset-select'),
+    photoStyleSelect: document.getElementById('photo-style-select'),
+    photoCaptionInput: document.getElementById('photo-caption-input'),
+    btnInsertPhotoPreset: document.getElementById('btn-insert-photo-preset'),
+    photoUploadInput: document.getElementById('photo-upload-input'),
+    inputContent: document.getElementById('input-content'),
+    editorWordCount: document.getElementById('editor-word-count'),
+    btnCloseEditor: document.getElementById('btn-close-editor'),
+    btnCancelEditor: document.getElementById('btn-cancel-editor'),
+    deleteConfirmGroup: document.getElementById('delete-confirm-group'),
+    btnDeleteEntry: document.getElementById('btn-delete-entry'),
+    deleteConfirmStep: document.getElementById('delete-confirm-step'),
+    btnConfirmDelete: document.getElementById('btn-confirm-delete'),
+    btnCancelDelete: document.getElementById('btn-cancel-delete'),
+    btnSaveEntry: document.getElementById('btn-save-entry'),
+
+    measureBox: document.getElementById('paginator-measure'),
+    toast: document.getElementById('toast'),
+
+    btnMusic: document.getElementById('btn-music'),
+    musicLabel: document.getElementById('music-label'),
+    musicPanel: document.getElementById('music-panel'),
+    musicNowPlaying: document.getElementById('music-now-playing'),
+    btnCloseMusic: document.getElementById('btn-close-music'),
+    tabMusicAmbient: document.getElementById('tab-music-ambient'),
+    tabMusicLocal: document.getElementById('tab-music-local'),
+    tabMusicEmbed: document.getElementById('tab-music-embed'),
+    musicPaneAmbient: document.getElementById('music-pane-ambient'),
+    musicPaneLocal: document.getElementById('music-pane-local'),
+    musicPaneEmbed: document.getElementById('music-pane-embed'),
+    btnAmbientToggle: document.getElementById('btn-ambient-toggle'),
+    ambientToggleLabel: document.getElementById('ambient-toggle-label'),
+    btnRainToggle: document.getElementById('btn-rain-toggle'),
+    ambientStatus: document.getElementById('ambient-status'),
+    ambientVolume: document.getElementById('ambient-volume'),
+    ambientVolumeVal: document.getElementById('ambient-volume-val'),
+    musicAutoFollow: document.getElementById('music-auto-follow'),
+    ambientSuiteList: document.getElementById('ambient-suite-list'),
+    localMp3Input: document.getElementById('local-mp3-input'),
+    btnScanMusicFolder: document.getElementById('btn-scan-music-folder'),
+    btnLocalPlay: document.getElementById('btn-local-play'),
+    localPlayLabel: document.getElementById('local-play-label'),
+    btnLocalNext: document.getElementById('btn-local-next'),
+    localPlayerBar: document.getElementById('local-player-bar'),
+    localTrackTitle: document.getElementById('local-track-title'),
+    localTrackTime: document.getElementById('local-track-time'),
+    localSeekBar: document.getElementById('local-seek-bar'),
+    localMp3Status: document.getElementById('local-mp3-status'),
+    localMp3Volume: document.getElementById('local-mp3-volume'),
+    localMp3VolumeVal: document.getElementById('local-mp3-volume-val'),
+    localAutoFollow: document.getElementById('local-auto-follow'),
+    localSlotFilter: document.getElementById('local-slot-filter'),
+    btnResetMp3Map: document.getElementById('btn-reset-mp3-map'),
+    localTrackList: document.getElementById('local-track-list'),
+    embedForm: document.getElementById('embed-form'),
+    embedUrlInput: document.getElementById('embed-url-input'),
+    btnLoadEmbed: document.getElementById('btn-load-embed'),
+    btnClearEmbed: document.getElementById('btn-clear-embed'),
+    musicEmbedBox: document.getElementById('music-embed-box'),
+    musicEmbedFrame: document.getElementById('music-embed-frame'),
+    embedPresetList: document.getElementById('embed-preset-list'),
+
+    deskAtmosphereCanvas: document.getElementById('desk-atmosphere'),
+    btnAtmosphere: document.getElementById('btn-atmosphere'),
+    atmosphereLabel: document.getElementById('atmosphere-label'),
+    btnPrivacy: document.getElementById('btn-privacy'),
+    btnPrintBook: document.getElementById('btn-print-book'),
+    btnExitGift: document.getElementById('btn-exit-gift'),
+    coverPadlock: document.getElementById('cover-padlock'),
+    photoLightbox: document.getElementById('photo-lightbox'),
+    btnCloseLightbox: document.getElementById('btn-close-lightbox'),
+    lightboxFrame: document.getElementById('lightbox-frame'),
+    lightboxImg: document.getElementById('lightbox-img'),
+    lightboxCaption: document.getElementById('lightbox-caption'),
+    pinUnlockOverlay: document.getElementById('pin-unlock-overlay'),
+    pinUnlockForm: document.getElementById('pin-unlock-form'),
+    pinUnlockInput: document.getElementById('pin-unlock-input'),
+    pinUnlockError: document.getElementById('pin-unlock-error'),
+    btnCancelPin: document.getElementById('btn-cancel-pin'),
+    giftWelcomeOverlay: document.getElementById('gift-welcome-overlay'),
+    giftWelcomeHeading: document.getElementById('gift-welcome-heading'),
+    giftWelcomeBody: document.getElementById('gift-welcome-body'),
+    giftWelcomeSender: document.getElementById('gift-welcome-sender'),
+    btnOpenGift: document.getElementById('btn-open-gift'),
+    privacyModal: document.getElementById('privacy-modal'),
+    btnClosePrivacy: document.getElementById('btn-close-privacy'),
+    pinStatusText: document.getElementById('pin-status-text'),
+    pinSetupInput: document.getElementById('pin-setup-input'),
+    btnSavePin: document.getElementById('btn-save-pin'),
+    btnRemovePin: document.getElementById('btn-remove-pin'),
+    giftHeadingInput: document.getElementById('gift-heading-input'),
+    giftGreetingInput: document.getElementById('gift-greeting-input'),
+    btnSaveGiftConfig: document.getElementById('btn-save-gift-config'),
+    btnToggleGiftMode: document.getElementById('btn-toggle-gift-mode'),
+    printBookRoot: document.getElementById('print-book-root'),
+  };
+
+  /* ------------------------------------------------------------------------
+     Utilities
+     ------------------------------------------------------------------------ */
+
+  function cloneData(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function isDesktopSpread() {
+    return window.innerWidth > 920;
+  }
+
+  function prefersReducedMotion() {
+    return (
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
+  }
+
+  function countWords(text) {
+    const trimmed = String(text || '')
+      .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+      .trim();
+    if (!trimmed) return 0;
+    return trimmed.split(/\s+/).length;
+  }
+
+  function formatNumberId(num) {
+    return new Intl.NumberFormat('id-ID').format(num);
+  }
+
+  function formatIndonesianDate(isoDate) {
+    if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return isoDate || '';
+    const [year, monthStr, dayStr] = isoDate.split('-');
+    const monthIndex = parseInt(monthStr, 10) - 1;
+    const day = parseInt(dayStr, 10);
+    return `${day} ${MONTHS_ID[monthIndex] || monthStr} ${year}`;
+  }
+
+  function todayIsoLocal() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function slugifyId(title) {
+    const base = String(title || 'catatan')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/(^-|-$)/g, '')
+      .slice(0, 32);
+    return `${base || 'catatan'}-${Date.now().toString(36)}`;
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function showToast(message) {
+    el.toast.textContent = message;
+    el.toast.classList.remove('is-hidden');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => {
+      el.toast.classList.add('is-hidden');
+    }, 2800);
+  }
+
+  /* ------------------------------------------------------------------------
+     Web Audio Paper-Turn Synthesizer
+     ------------------------------------------------------------------------ */
+
+  function playPaperTurnSound() {
+    if (!state.soundEnabled) return;
+    try {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return;
+      if (!state.audioCtx) {
+        state.audioCtx = new AudioCtor();
+      }
+      const ctx = state.audioCtx;
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(() => {});
+      }
+
+      const duration = 0.14;
+      const sampleRate = ctx.sampleRate;
+      const frameCount = Math.floor(sampleRate * duration);
+      const buffer = ctx.createBuffer(1, frameCount, sampleRate);
+      const data = buffer.getChannelData(0);
+
+      for (let i = 0; i < frameCount; i++) {
+        const t = i / frameCount;
+        const env = Math.sin(Math.PI * t) * (1 - t * 0.35);
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+
+      const source = ctx.createBufferSource();
+      source.buffer = buffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(920, ctx.currentTime);
+      filter.frequency.exponentialRampToValueAtTime(1480, ctx.currentTime + duration);
+      filter.Q.value = 1.25;
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.linearRampToValueAtTime(0.032, ctx.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+
+      source.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      source.start();
+    } catch {
+      // Ignore if audio context is unavailable or blocked
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Offline Felt-Piano Ambient Synthesizer & Spotify/YouTube Embed Player
+     ------------------------------------------------------------------------ */
+
+  function ensureAudioContext() {
+    const AudioCtor = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtor) return null;
+    if (!state.audioCtx) {
+      state.audioCtx = new AudioCtor();
+    }
+    if (state.audioCtx.state === 'suspended') {
+      state.audioCtx.resume().catch(() => {});
+    }
+    return state.audioCtx;
+  }
+
+  function midiToFreq(midi) {
+    return 440 * Math.pow(2, (midi - 69) / 12);
+  }
+
+  function createHallReverbImpulse(ctx, seconds = 2.6, decay = 2.7) {
+    const length = Math.max(1, Math.floor(ctx.sampleRate * seconds));
+    const impulse = ctx.createBuffer(2, length, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const data = impulse.getChannelData(ch);
+      let lp = 0;
+      for (let i = 0; i < length; i++) {
+        const raw = Math.random() * 2 - 1;
+        lp = lp * 0.64 + raw * 0.36;
+        const env = Math.pow(1 - i / length, decay) * 0.55;
+        data[i] = lp * env;
+      }
+    }
+    return impulse;
+  }
+
+  function createRainNoiseBuffer(ctx, seconds = 3.2) {
+    const sr = ctx.sampleRate;
+    const length = Math.max(1, Math.floor(sr * seconds));
+    const buffer = ctx.createBuffer(2, length, sr);
+    const fadeSamples = Math.min(4096, Math.floor(length * 0.1));
+
+    for (let ch = 0; ch < 2; ch++) {
+      const data = buffer.getChannelData(ch);
+      let lastOut = 0;
+      for (let i = 0; i < length; i++) {
+        const white = Math.random() * 2 - 1;
+        lastOut = (lastOut + 0.03 * white) / 1.03;
+        data[i] = lastOut * 2.2;
+      }
+      // Crossfade loop seam cleanly to prevent clicks
+      for (let j = 0; j < fadeSamples; j++) {
+        const mix = j / fadeSamples;
+        const tailIdx = length - fadeSamples + j;
+        const blended = data[j] * mix + data[tailIdx] * (1 - mix);
+        data[j] = blended;
+      }
+    }
+    return buffer;
+  }
+
+  function ensureAmbientEngine() {
+    const ctx = ensureAudioContext();
+    if (!ctx) return null;
+    if (state.ambientEngine) return state.ambientEngine;
+
+    const compressor = ctx.createDynamicsCompressor();
+    compressor.threshold.value = -14;
+    compressor.knee.value = 18;
+    compressor.ratio.value = 3.5;
+    compressor.attack.value = 0.015;
+    compressor.release.value = 0.25;
+    compressor.connect(ctx.destination);
+
+    const masterGain = ctx.createGain();
+    masterGain.gain.value = 0.0001;
+    masterGain.connect(compressor);
+
+    const warmFilter = ctx.createBiquadFilter();
+    warmFilter.type = 'lowpass';
+    warmFilter.frequency.value = 1950;
+    warmFilter.Q.value = 0.65;
+
+    const dryGain = ctx.createGain();
+    dryGain.gain.value = 0.72;
+    warmFilter.connect(dryGain);
+    dryGain.connect(masterGain);
+
+    const reverbNode = ctx.createConvolver();
+    reverbNode.buffer = createHallReverbImpulse(ctx, 2.6, 2.7);
+    const wetGain = ctx.createGain();
+    wetGain.gain.value = 0.38;
+    warmFilter.connect(reverbNode);
+    reverbNode.connect(wetGain);
+    wetGain.connect(masterGain);
+
+    const suiteBus = ctx.createGain();
+    suiteBus.gain.value = 1.0;
+    suiteBus.connect(warmFilter);
+
+    const rainFilter = ctx.createBiquadFilter();
+    rainFilter.type = 'lowpass';
+    rainFilter.frequency.value = 580;
+    rainFilter.Q.value = 0.5;
+    const rainGain = ctx.createGain();
+    rainGain.gain.value = 0.0001;
+    rainFilter.connect(rainGain);
+    rainGain.connect(masterGain);
+    rainGain.connect(reverbNode);
+
+    state.ambientEngine = {
+      ctx,
+      masterGain,
+      warmFilter,
+      reverbNode,
+      suiteBus,
+      rainFilter,
+      rainGain,
+      rainSource: null,
+      schedulerId: null,
+      barIndex: 0,
+      stepIndex: 0,
+      nextNoteTime: 0,
+      crossfadeTimer: null,
+    };
+
+    return state.ambientEngine;
+  }
+
+  function playFeltPianoNote(midi, velocity, durationSec, when, targetBus) {
+    const eng = state.ambientEngine;
+    if (!eng || !targetBus) return;
+    const { ctx } = eng;
+    const freq = midiToFreq(midi);
+
+    const noteGain = ctx.createGain();
+    noteGain.gain.setValueAtTime(0.0001, when);
+    noteGain.gain.linearRampToValueAtTime(velocity, when + 0.022);
+    noteGain.gain.exponentialRampToValueAtTime(
+      Math.max(0.0002, velocity * 0.42),
+      when + Math.min(0.36, durationSec * 0.35)
+    );
+    noteGain.gain.exponentialRampToValueAtTime(0.0001, when + durationSec);
+
+    const noteFilter = ctx.createBiquadFilter();
+    noteFilter.type = 'lowpass';
+    noteFilter.Q.value = 0.7;
+    noteFilter.frequency.setValueAtTime(Math.min(4600, freq * 3.1), when);
+    noteFilter.frequency.exponentialRampToValueAtTime(
+      Math.max(240, freq * 1.12),
+      when + durationSec * 0.85
+    );
+
+    noteGain.connect(noteFilter);
+    noteFilter.connect(targetBus);
+
+    const osc1 = ctx.createOscillator();
+    osc1.type = 'triangle';
+    osc1.frequency.setValueAtTime(freq, when);
+    osc1.connect(noteGain);
+
+    const osc2 = ctx.createOscillator();
+    osc2.type = 'sine';
+    osc2.frequency.setValueAtTime(freq * 2, when);
+    osc2.detune.setValueAtTime(3.5, when);
+    const overtoneGain = ctx.createGain();
+    overtoneGain.gain.value = 0.15;
+    osc2.connect(overtoneGain);
+    overtoneGain.connect(noteGain);
+
+    let osc3 = null;
+    let subGain = null;
+    if (midi < 55) {
+      osc3 = ctx.createOscillator();
+      osc3.type = 'sine';
+      osc3.frequency.setValueAtTime(freq * 0.5, when);
+      subGain = ctx.createGain();
+      subGain.gain.value = 0.24;
+      osc3.connect(subGain);
+      subGain.connect(noteGain);
+    }
+
+    const stopAt = when + durationSec + 0.05;
+    osc1.start(when);
+    osc1.stop(stopAt);
+    osc2.start(when);
+    osc2.stop(stopAt);
+    if (osc3) {
+      osc3.start(when);
+      osc3.stop(stopAt);
+    }
+
+    osc1.onended = () => {
+      try {
+        osc1.disconnect();
+        osc2.disconnect();
+        overtoneGain.disconnect();
+        if (osc3) osc3.disconnect();
+        if (subGain) subGain.disconnect();
+        noteGain.disconnect();
+        noteFilter.disconnect();
+      } catch {
+        // Ignore already disconnected nodes
+      }
+    };
+  }
+
+  function playWarmPadChord(midis, durationSec, when, targetBus) {
+    const eng = state.ambientEngine;
+    if (!eng || !targetBus || !midis || !midis.length) return;
+    const { ctx } = eng;
+
+    const padFilter = ctx.createBiquadFilter();
+    padFilter.type = 'lowpass';
+    padFilter.frequency.setValueAtTime(580, when);
+    padFilter.Q.value = 0.5;
+
+    const padGain = ctx.createGain();
+    padGain.gain.setValueAtTime(0.0001, when);
+    padGain.gain.linearRampToValueAtTime(0.022, when + durationSec * 0.34);
+    padGain.gain.setValueAtTime(0.022, when + durationSec * 0.65);
+    padGain.gain.exponentialRampToValueAtTime(0.0001, when + durationSec);
+
+    padGain.connect(padFilter);
+    padFilter.connect(targetBus);
+
+    const oscs = [];
+    for (const midi of midis) {
+      const f = midiToFreq(midi);
+      for (const detuneCents of [-4, 4]) {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, when);
+        osc.detune.setValueAtTime(detuneCents, when);
+        osc.connect(padGain);
+        osc.start(when);
+        osc.stop(when + durationSec + 0.06);
+        oscs.push(osc);
+      }
+    }
+
+    const lastOsc = oscs[oscs.length - 1];
+    if (lastOsc) {
+      lastOsc.onended = () => {
+        try {
+          for (const o of oscs) o.disconnect();
+          padGain.disconnect();
+          padFilter.disconnect();
+        } catch {
+          // Ignore cleanup errors
+        }
+      };
+    }
+  }
+
+  function startRainLayer() {
+    const eng = ensureAmbientEngine();
+    if (!eng) return;
+    const { ctx, rainFilter, rainGain } = eng;
+
+    if (!eng.rainSource) {
+      const src = ctx.createBufferSource();
+      src.buffer = createRainNoiseBuffer(ctx, 3.2);
+      src.loop = true;
+      src.connect(rainFilter);
+      src.start();
+      eng.rainSource = src;
+    }
+
+    const now = ctx.currentTime;
+    rainGain.gain.cancelScheduledValues(now);
+    rainGain.gain.setValueAtTime(Math.max(0.0001, rainGain.gain.value), now);
+    rainGain.gain.linearRampToValueAtTime(0.055, now + 0.8);
+  }
+
+  function stopRainLayer() {
+    const eng = state.ambientEngine;
+    if (!eng) return;
+    const { ctx, rainGain } = eng;
+    const now = ctx.currentTime;
+    rainGain.gain.cancelScheduledValues(now);
+    rainGain.gain.setValueAtTime(Math.max(0.0001, rainGain.gain.value), now);
+    rainGain.gain.linearRampToValueAtTime(0.0001, now + 0.45);
+  }
+
+  function getActiveAmbientSuite() {
+    return (
+      AMBIENT_SUITES.find((s) => s.id === state.ambientSuiteId) || AMBIENT_SUITES[0]
+    );
+  }
+
+  function scheduleAmbientStep() {
+    const eng = state.ambientEngine;
+    if (!eng || !state.ambientPlaying) return;
+    const { ctx } = eng;
+    const suite = getActiveAmbientSuite();
+    const stepSec = 60 / suite.bpm / 2;
+
+    while (eng.nextNoteTime < ctx.currentTime + 0.28) {
+      const bar = suite.bars[eng.barIndex % suite.bars.length];
+      const step = eng.stepIndex;
+      const microOffset = (Math.random() - 0.5) * 0.008;
+      const noteTime = Math.max(ctx.currentTime + 0.015, eng.nextNoteTime + microOffset);
+
+      if (step === 0) {
+        playWarmPadChord(bar.pad, stepSec * 8.4, noteTime, eng.suiteBus);
+      }
+
+      const arpMidi = bar.arp[step];
+      if (typeof arpMidi === 'number') {
+        const arpVel = 0.062 + (Math.random() - 0.5) * 0.014;
+        const arpDur = step === 0 ? stepSec * 4.4 : stepSec * 2.8;
+        playFeltPianoNote(arpMidi, arpVel, arpDur, noteTime, eng.suiteBus);
+      }
+
+      const melMidi = bar.melody[step];
+      if (typeof melMidi === 'number') {
+        const melVel = 0.115 + (Math.random() - 0.5) * 0.02;
+        playFeltPianoNote(melMidi, melVel, stepSec * 4.6, noteTime, eng.suiteBus);
+      }
+
+      eng.nextNoteTime += stepSec;
+      eng.stepIndex += 1;
+      if (eng.stepIndex >= bar.arp.length) {
+        eng.stepIndex = 0;
+        eng.barIndex = (eng.barIndex + 1) % suite.bars.length;
+      }
+    }
+  }
+
+  function startAmbientMusic() {
+    if (state.localPlaying) {
+      pauseLocalMp3({ userInitiated: true });
+    }
+    const eng = ensureAmbientEngine();
+    if (!eng) {
+      showToast('Browser tidak mendukung pemutar Web Audio.');
+      return;
+    }
+
+    const { ctx, masterGain } = eng;
+    if (ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
+    }
+
+    clearInterval(eng.schedulerId);
+    eng.barIndex = 0;
+    eng.stepIndex = 0;
+    eng.nextNoteTime = ctx.currentTime + 0.06;
+
+    const now = ctx.currentTime;
+    const targetMaster = Math.max(0.0001, state.ambientVolume * 0.52);
+    masterGain.gain.cancelScheduledValues(now);
+    masterGain.gain.setValueAtTime(Math.max(0.0001, masterGain.gain.value), now);
+    masterGain.gain.linearRampToValueAtTime(targetMaster, now + 0.6);
+
+    state.ambientPlaying = true;
+    if (state.rainEnabled) {
+      startRainLayer();
+    }
+
+    scheduleAmbientStep();
+    eng.schedulerId = setInterval(scheduleAmbientStep, 120);
+    renderMusicPanelUI();
+  }
+
+  function stopAmbientMusic() {
+    const eng = state.ambientEngine;
+    state.ambientPlaying = false;
+    if (eng) {
+      clearInterval(eng.schedulerId);
+      eng.schedulerId = null;
+      const now = eng.ctx.currentTime;
+      eng.masterGain.gain.cancelScheduledValues(now);
+      eng.masterGain.gain.setValueAtTime(Math.max(0.0001, eng.masterGain.gain.value), now);
+      eng.masterGain.gain.linearRampToValueAtTime(0.0001, now + 0.3);
+      stopRainLayer();
+    }
+    renderMusicPanelUI();
+  }
+
+  function toggleAmbientMusic() {
+    if (state.ambientPlaying) {
+      stopAmbientMusic();
+    } else {
+      startAmbientMusic();
+    }
+  }
+
+  function toggleRainLayer() {
+    state.rainEnabled = !state.rainEnabled;
+    if (state.ambientPlaying) {
+      if (state.rainEnabled) startRainLayer();
+      else stopRainLayer();
+    }
+    savePreferences();
+    renderMusicPanelUI();
+  }
+
+  function switchAmbientSuite(suiteId, fromAuto = false) {
+    const targetSuite = AMBIENT_SUITES.find((s) => s.id === suiteId);
+    if (!targetSuite) return;
+    if (state.ambientSuiteId === suiteId && fromAuto) {
+      renderMusicPanelUI();
+      return;
+    }
+
+    if (!fromAuto) {
+      state.ambientAutoFollow = false;
+      savePreferences();
+    }
+
+    state.ambientSuiteId = suiteId;
+
+    const eng = state.ambientEngine;
+    if (eng && state.ambientPlaying) {
+      const { ctx, warmFilter } = eng;
+      const now = ctx.currentTime;
+      const oldBus = eng.suiteBus;
+      const nextBus = ctx.createGain();
+      nextBus.gain.setValueAtTime(0.0001, now);
+      nextBus.connect(warmFilter);
+      nextBus.gain.linearRampToValueAtTime(1.0, now + 0.55);
+
+      oldBus.gain.cancelScheduledValues(now);
+      oldBus.gain.setValueAtTime(Math.max(0.0001, oldBus.gain.value), now);
+      oldBus.gain.linearRampToValueAtTime(0.0001, now + 0.5);
+
+      clearTimeout(eng.crossfadeTimer);
+      eng.crossfadeTimer = setTimeout(() => {
+        try {
+          oldBus.disconnect();
+        } catch {
+          // Ignore old bus cleanup errors
+        }
+      }, 650);
+
+      eng.suiteBus = nextBus;
+      eng.barIndex = 0;
+      eng.stepIndex = 0;
+      eng.nextNoteTime = now + 0.08;
+      scheduleAmbientStep();
+    }
+
+    renderMusicPanelUI();
+  }
+
+  function resolveSuiteForActiveChapter() {
+    const entryId = getActiveEntryId();
+    if (!entryId) return state.ambientSuiteId || 'sunyi';
+    if (CHAPTER_SUITE_MAP[entryId]) return CHAPTER_SUITE_MAP[entryId];
+
+    const entry = state.book.entries.find((e) => e.id === entryId);
+    const mood = entry ? entry.mood : '';
+    if (mood === 'Bahagia') return 'harapan';
+    if (mood === 'Bersyukur') return 'hangat';
+    if (mood === 'Reflektif' || mood === 'Sedih' || mood === 'Tenang') return 'sunyi';
+    if (mood === 'Rindu' || mood === 'Berharap') return 'rindu';
+    return 'rindu';
+  }
+
+  function syncMusicWithActiveChapter() {
+    const targetSuiteId = resolveSuiteForActiveChapter();
+    if (state.ambientAutoFollow && targetSuiteId !== state.ambientSuiteId) {
+      switchAmbientSuite(targetSuiteId, true);
+    } else {
+      renderMusicNowPlaying();
+    }
+    syncLocalMp3WithActiveChapter();
+  }
+
+  function renderMusicNowPlaying() {
+    if (!el.musicNowPlaying) return;
+    if (state.localPlaying && state.localCurrentTrackId) {
+      const current = state.localTracks.find((t) => t.id === state.localCurrentTrackId);
+      if (current) {
+        const slot = getChapterSlotLabel(getEffectiveTrackSlot(current));
+        el.musicNowPlaying.textContent = `${current.displayTitle} · ${slot}`;
+        return;
+      }
+    }
+    if (state.musicTab === 'embed' && state.embedUrl && state.embedLabel) {
+      el.musicNowPlaying.textContent = state.embedLabel;
+      return;
+    }
+    const suite = getActiveAmbientSuite();
+    el.musicNowPlaying.textContent = `${suite.title} · ${suite.subtitle}`;
+  }
+
+  function parseMusicEmbedUrl(raw) {
+    const trimmed = String(raw || '').trim();
+    if (!trimmed) return null;
+    const candidate = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    let parsed;
+    try {
+      parsed = new URL(candidate);
+    } catch {
+      return null;
+    }
+
+    if (parsed.protocol !== 'https:') return null;
+    const host = parsed.hostname.toLowerCase();
+
+    if (host === 'open.spotify.com') {
+      const m = parsed.pathname.match(
+        /^\/(?:intl-[a-z-]+\/)?(track|playlist|album)\/([a-zA-Z0-9]{22})/
+      );
+      if (!m) return null;
+      const kind = m[1];
+      const id = m[2];
+      return {
+        provider: 'spotify',
+        kind,
+        embedSrc: `https://open.spotify.com/embed/${kind}/${id}?utm_source=generator&theme=0`,
+        tall: kind !== 'track',
+      };
+    }
+
+    if (
+      host === 'youtu.be' ||
+      host === 'youtube.com' ||
+      host === 'www.youtube.com' ||
+      host === 'm.youtube.com' ||
+      host === 'music.youtube.com'
+    ) {
+      let videoId = '';
+      if (host === 'youtu.be') {
+        const seg = parsed.pathname.replace(/^\/+/, '').split('/')[0];
+        if (/^[a-zA-Z0-9_-]{11}$/.test(seg)) videoId = seg;
+      } else if (parsed.pathname === '/watch') {
+        const v = parsed.searchParams.get('v') || '';
+        if (/^[a-zA-Z0-9_-]{11}$/.test(v)) videoId = v;
+      } else {
+        const sm = parsed.pathname.match(/^\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+        if (sm) videoId = sm[1];
+      }
+
+      const listId = parsed.searchParams.get('list') || '';
+      const validList = /^[a-zA-Z0-9_-]{12,}$/.test(listId) ? listId : '';
+
+      if (videoId) {
+        const q = validList ? `?list=${encodeURIComponent(validList)}&rel=0` : '?rel=0';
+        return {
+          provider: 'youtube',
+          kind: validList ? 'playlist' : 'video',
+          embedSrc: `https://www.youtube.com/embed/${videoId}${q}`,
+          tall: true,
+        };
+      }
+      if (validList) {
+        return {
+          provider: 'youtube',
+          kind: 'playlist',
+          embedSrc: `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(
+            validList
+          )}&rel=0`,
+          tall: true,
+        };
+      }
+    }
+
+    return null;
+  }
+
+  function applyLoadedEmbed(rawUrl, label, { quiet = false } = {}) {
+    const info = parseMusicEmbedUrl(rawUrl);
+    if (!info) return false;
+
+    if (!quiet && state.ambientPlaying) {
+      stopAmbientMusic();
+    }
+    if (!quiet && state.localPlaying) {
+      pauseLocalMp3({ userInitiated: true });
+    }
+
+    state.embedUrl = rawUrl;
+    state.embedLabel =
+      label ||
+      (info.provider === 'spotify'
+        ? `Spotify · ${info.kind === 'track' ? 'Lagu' : 'Playlist'}`
+        : 'YouTube · Pemutar Musik');
+
+    el.embedUrlInput.value = rawUrl;
+    el.musicEmbedFrame.src = info.embedSrc;
+    el.musicEmbedBox.classList.toggle('is-tall', Boolean(info.tall));
+    el.musicEmbedBox.classList.remove('is-hidden');
+    el.btnClearEmbed.classList.remove('is-hidden');
+
+    if (!quiet) {
+      savePreferences();
+      showToast(`Memuat ${state.embedLabel}`);
+    }
+    renderMusicPanelUI();
+    return true;
+  }
+
+  function clearMusicEmbed() {
+    state.embedUrl = '';
+    state.embedLabel = '';
+    el.embedUrlInput.value = '';
+    el.musicEmbedFrame.src = 'about:blank';
+    el.musicEmbedBox.classList.remove('is-tall');
+    el.musicEmbedBox.classList.add('is-hidden');
+    el.btnClearEmbed.classList.add('is-hidden');
+    savePreferences();
+    renderMusicPanelUI();
+  }
+
+  function switchMusicTab(tabName) {
+    if (tabName === 'embed' || tabName === 'local') {
+      state.musicTab = tabName;
+    } else {
+      state.musicTab = 'ambient';
+    }
+    savePreferences();
+    renderMusicPanelUI();
+  }
+
+  function openMusicPanel() {
+    state.musicPanelOpen = true;
+    el.musicPanel.classList.add('is-open');
+    el.musicPanel.setAttribute('aria-hidden', 'false');
+    el.btnMusic.setAttribute('aria-expanded', 'true');
+  }
+
+  function closeMusicPanel() {
+    state.musicPanelOpen = false;
+    el.musicPanel.classList.remove('is-open');
+    el.musicPanel.setAttribute('aria-hidden', 'true');
+    el.btnMusic.setAttribute('aria-expanded', 'false');
+  }
+
+  function toggleMusicPanel() {
+    if (state.musicPanelOpen) closeMusicPanel();
+    else openMusicPanel();
+  }
+
+  function renderAmbientSuites() {
+    if (!el.ambientSuiteList) return;
+    el.ambientSuiteList.innerHTML = '';
+    for (const suite of AMBIENT_SUITES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'suite-card';
+      btn.dataset.suiteId = suite.id;
+      if (suite.id === state.ambientSuiteId) btn.classList.add('is-active');
+
+      const textWrap = document.createElement('div');
+      textWrap.className = 'suite-card__text';
+      const titleEl = document.createElement('span');
+      titleEl.className = 'suite-card__title';
+      titleEl.textContent = suite.title;
+      const metaEl = document.createElement('span');
+      metaEl.className = 'suite-card__meta';
+      metaEl.textContent = suite.subtitle;
+      textWrap.appendChild(titleEl);
+      textWrap.appendChild(metaEl);
+
+      btn.appendChild(textWrap);
+
+      if (suite.id === state.ambientSuiteId) {
+        const badge = document.createElement('span');
+        badge.className = 'suite-card__badge';
+        badge.textContent = state.ambientPlaying ? 'Aktif' : 'Terpilih';
+        btn.appendChild(badge);
+      }
+
+      btn.addEventListener('click', () => {
+        switchAmbientSuite(suite.id, false);
+        if (!state.ambientPlaying) {
+          startAmbientMusic();
+        }
+      });
+      el.ambientSuiteList.appendChild(btn);
+    }
+  }
+
+  function renderCuratedEmbeds() {
+    if (!el.embedPresetList) return;
+    el.embedPresetList.innerHTML = '';
+    for (const item of CURATED_EMBED_TRACKS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'embed-preset-btn';
+      btn.dataset.embedUrl = item.url;
+      if (state.embedUrl === item.url) btn.classList.add('is-active');
+
+      const top = document.createElement('div');
+      top.className = 'embed-preset__top';
+      const chap = document.createElement('span');
+      chap.className = 'embed-preset__chapter';
+      chap.textContent = item.chapter;
+      top.appendChild(chap);
+
+      const titleEl = document.createElement('span');
+      titleEl.className = 'embed-preset__title';
+      titleEl.textContent = item.title;
+
+      const artistEl = document.createElement('span');
+      artistEl.className = 'embed-preset__artist';
+      artistEl.textContent = item.artist;
+
+      btn.appendChild(top);
+      btn.appendChild(titleEl);
+      btn.appendChild(artistEl);
+
+      btn.addEventListener('click', () => {
+        applyLoadedEmbed(item.url, `${item.title} — ${item.artist}`);
+      });
+      el.embedPresetList.appendChild(btn);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Local MP3 Auto-Filter Classifier & Dual-Deck Crossfade Engine
+     ------------------------------------------------------------------------ */
+
+  function normalizeTrackFilename(name) {
+    const withoutExt = String(name || '').replace(/\.[^/.]+$/, '');
+    return withoutExt
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim();
+  }
+
+  function classifyTrackToSlot(filename) {
+    const norm = normalizeTrackFilename(filename);
+    if (!norm) return { slot: 'umum', matchedKeyword: '' };
+    const padded = ` ${norm} `;
+
+    const scores = {};
+    const hitWord = {};
+    let hasOktoberSubTitle = false;
+
+    const addScore = (slot, pts, kw) => {
+      scores[slot] = (scores[slot] || 0) + pts;
+      if (!hitWord[slot] || kw.length > hitWord[slot].length) {
+        hitWord[slot] = kw;
+      }
+    };
+
+    for (const rule of LOCAL_TRACK_RULES) {
+      for (const titleKw of rule.titles) {
+        if (padded.includes(` ${titleKw} `)) {
+          addScore(rule.slot, 40 + titleKw.length, titleKw);
+          if (rule.slot === 'oktober-telepon' || rule.slot === 'oktober-jeda') {
+            hasOktoberSubTitle = true;
+          }
+        }
+      }
+      for (const artistKw of rule.artists) {
+        if (padded.includes(` ${artistKw} `)) {
+          addScore(rule.slot, 12, artistKw);
+        }
+      }
+    }
+
+    const prefixChecks = [
+      { slot: 'oktober-telepon', re: /\b(?:oktober\s+telepon|telepon\s+malam)\b/, kw: 'oktober telepon', pts: 100 },
+      { slot: 'oktober-jeda', re: /\b(?:oktober\s+jeda|kisah\s+singkat)\b/, kw: 'oktober jeda', pts: 100 },
+      { slot: 'pembuka-2026', re: /\b(?:prolog|pembuka|bab\s*1)\b/, kw: 'prolog', pts: 100 },
+      { slot: 'april-2026', re: /\bbab\s*2\b/, kw: 'bab 2', pts: 100 },
+      { slot: 'agustus-2026', re: /\b(?:agustus|kse|bab\s*3)\b/, kw: 'agustus', pts: 100 },
+      { slot: 'untuk-kamu-2026', re: /\b(?:untuk\s+kamu|surat|bab\s*5)\b/, kw: 'surat', pts: 100 },
+      { slot: 'terima-kasih-oktober-2026', re: /\b(?:terima\s+kasih\s+oktober|bab\s*6)\b/, kw: 'terima kasih oktober', pts: 100 },
+      { slot: 'desember-2026', re: /\bbab\s*7\b/, kw: 'bab 7', pts: 100 },
+      { slot: 'desember-kesempatan-2026', re: /\b(?:kesempatan|magrib|bab\s*8)\b/, kw: 'bab 8', pts: 100 },
+      { slot: 'pembuka-2026', re: /^01\b/, kw: '01', pts: 25 },
+      { slot: 'april-2026', re: /^02\b/, kw: '02', pts: 25 },
+      { slot: 'agustus-2026', re: /^03\b/, kw: '03', pts: 25 },
+      { slot: 'untuk-kamu-2026', re: /^05\b/, kw: '05', pts: 25 },
+      { slot: 'terima-kasih-oktober-2026', re: /^06\b/, kw: '06', pts: 25 },
+      { slot: 'desember-2026', re: /^07\b/, kw: '07', pts: 25 },
+      { slot: 'desember-kesempatan-2026', re: /^08\b/, kw: '08', pts: 25 },
+    ];
+
+    for (const p of prefixChecks) {
+      if (p.re.test(norm)) {
+        addScore(p.slot, p.pts, p.kw);
+      }
+    }
+
+    if (!hasOktoberSubTitle) {
+      if (/\bbab\s*4\b/.test(norm)) addScore('oktober-awal', 100, 'bab 4');
+      else if (/^04\b/.test(norm)) addScore('oktober-awal', 25, '04');
+    }
+
+    let bestSlot = 'umum';
+    let bestScore = 0;
+    for (const [slotId, sc] of Object.entries(scores)) {
+      if (sc > bestScore) {
+        bestScore = sc;
+        bestSlot = slotId;
+      }
+    }
+
+    return {
+      slot: bestSlot,
+      matchedKeyword: bestSlot === 'umum' ? '' : hitWord[bestSlot] || '',
+    };
+  }
+
+  function cleanTrackDisplayTitle(filename) {
+    const raw = String(filename || '').replace(/\.[^/.]+$/, '');
+    let cleaned = raw
+      .replace(/_/g, ' ')
+      .replace(/^\d{2}\s+/, '')
+      .replace(/\s*\(mp3\.pm\)/gi, '')
+      .replace(
+        /\s*\((?:official\s+(?:music\s+|lyric\s+|live\s+)?video|official\s+audio|lyric\s*(?:&|and)?\s*chord\s+video|lyric\s+video|lyrics|lirik\s*lagu|lirik|audio)\)/gi,
+        ''
+      )
+      .replace(/\s*\([^)]*ost[^)]*\)/gi, '')
+      .replace(/\s*ost\.?[^()]*$/gi, '')
+      .replace(
+        /\s*\b(?:official\s+(?:music\s+|lyric\s+|live\s+)?video|official\s+audio|lirik\s+terjemahan|lirik\s+lagu|in\s+dope|s\s+a\s+o\s+l\s+a|lisandro\s+polo\s+edit|instrumentalnyj|from\s+the\s+motion\s+picture\s+barbie)\b/gi,
+        ''
+      )
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
+      .replace(/\s*\(\s*\)/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/^[\s\-–—]+|[\s\-–—]+$/g, '')
+      .trim();
+
+    return cleaned || raw.trim();
+  }
+
+  function getChapterSlotLabel(slotId) {
+    const found = LOCAL_CHAPTER_SLOTS.find((s) => s.id === slotId);
+    return found ? found.label : 'Semua Bab (Cadangan)';
+  }
+
+  function getEffectiveTrackSlot(track) {
+    return (track && state.localSlotOverrides[track.name]) || (track && track.autoSlot) || 'umum';
+  }
+
+  function formatAudioTime(sec) {
+    if (!Number.isFinite(sec) || sec < 0) return '0:00';
+    const total = Math.floor(sec);
+    const m = Math.floor(total / 60);
+    const s = total % 60;
+    return `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  function resolveLocalSlotForPageIndex(pageIdx) {
+    const entryId = getSpreadEntryIdAt(pageIdx);
+    if (!entryId) {
+      const leftPg = state.pages[pageIdx];
+      const rightPg = isDesktopSpread() ? state.pages[pageIdx + 1] : null;
+      if (
+        (leftPg && leftPg.kind === 'time-capsule') ||
+        (rightPg && rightPg.kind === 'time-capsule')
+      ) {
+        return 'desember-kesempatan-2026';
+      }
+      return null;
+    }
+
+    if (entryId === 'oktober-2026') {
+      const startPageOneBased = state.entryStartPages['oktober-2026'] || 1;
+      const startIdx = Math.max(0, startPageOneBased - 1);
+      const maxVisibleIdx = Math.min(
+        state.pages.length - 1,
+        pageIdx + (isDesktopSpread() ? 1 : 0)
+      );
+
+      let seenTelepon = false;
+      let seenKencan = false;
+      let seenKisahSingkat = false;
+
+      for (let i = startIdx; i <= maxVisibleIdx; i++) {
+        const pg = state.pages[i];
+        if (!pg || pg.entryId !== 'oktober-2026' || !pg.nodes) continue;
+        for (const node of pg.nodes) {
+          if (
+            node.tagName === 'H3' ||
+            (node.classList && node.classList.contains('page-subheading'))
+          ) {
+            const txt = String(node.textContent || '').toUpperCase();
+            if (txt.includes('TENTANG SUARANYA')) seenTelepon = true;
+            if (txt.includes('KENCAN PERTAMA')) seenKencan = true;
+            if (txt.includes('KISAH YANG SINGKAT')) seenKisahSingkat = true;
+          }
+        }
+      }
+
+      if (seenKisahSingkat) return 'oktober-jeda';
+      if (seenTelepon && !seenKencan) return 'oktober-telepon';
+      return 'oktober-awal';
+    }
+
+    if (LOCAL_CHAPTER_SLOTS.some((s) => s.id === entryId)) {
+      return entryId;
+    }
+
+    const entry = state.book.entries.find((e) => e.id === entryId);
+    const mood = entry ? entry.mood : '';
+    if (mood === 'Bahagia') return 'desember-kesempatan-2026';
+    if (mood === 'Bersyukur') return 'agustus-2026';
+    if (mood === 'Reflektif' || mood === 'Sedih' || mood === 'Tenang') return 'pembuka-2026';
+    if (mood === 'Rindu' || mood === 'Berharap') return 'desember-2026';
+    return 'umum';
+  }
+
+  function resolveLocalSlotForCurrentSpread() {
+    return resolveLocalSlotForPageIndex(state.currentPageIndex) || 'pembuka-2026';
+  }
+
+  function pickTracksForSlot(slotId) {
+    let chain;
+    if (slotId === 'oktober-telepon') {
+      chain = ['oktober-telepon', 'oktober-awal', 'oktober-jeda', 'umum'];
+    } else if (slotId === 'oktober-jeda') {
+      chain = ['oktober-jeda', 'oktober-awal', 'untuk-kamu-2026', 'umum'];
+    } else if (slotId === 'terima-kasih-oktober-2026') {
+      chain = ['terima-kasih-oktober-2026', 'untuk-kamu-2026', 'umum'];
+    } else {
+      chain = [slotId, 'umum'];
+    }
+
+    for (const candidateSlot of chain) {
+      const matched = state.localTracks.filter(
+        (t) => getEffectiveTrackSlot(t) === candidateSlot
+      );
+      if (matched.length > 0) return matched;
+    }
+    return state.localTracks;
+  }
+
+  function ensureLocalDecks() {
+    if (state.localDecks) return state.localDecks;
+    const decks = [new Audio(), new Audio()];
+
+    decks.forEach((deck, idx) => {
+      deck.preload = 'auto';
+      deck.volume = 0;
+
+      deck.addEventListener('timeupdate', () => {
+        if (idx !== state.localActiveDeck) return;
+        updateLocalSeekBarUI(deck);
+      });
+
+      deck.addEventListener('loadedmetadata', () => {
+        if (idx !== state.localActiveDeck) return;
+        updateLocalSeekBarUI(deck);
+      });
+
+      deck.addEventListener('ended', () => {
+        if (idx !== state.localActiveDeck || !state.localPlaying) return;
+        const queue = pickTracksForSlot(resolveLocalSlotForCurrentSpread());
+        if (!queue.length) {
+          pauseLocalMp3();
+          return;
+        }
+        if (queue.length === 1) {
+          deck.currentTime = 0;
+          deck.play().catch(() => {});
+          return;
+        }
+        const curPos = queue.findIndex((t) => t.id === state.localCurrentTrackId);
+        const nextTrack = queue[(curPos + 1) % queue.length];
+        playLocalTrack(nextTrack, { crossfade: false });
+      });
+
+      deck.addEventListener('error', () => {
+        if (idx !== state.localActiveDeck || !state.localPlaying) return;
+        state.localPlaying = false;
+        if (isLocalNodeHost() && state.localSource !== 'picker') {
+          state.localServerBlocked = true;
+          if (!state.localErrorToastShown) {
+            state.localErrorToastShown = true;
+            showToast(
+              'Server lama masih aktif — tutup lalu buka ulang buka-diary.bat, atau klik Pilih File MP3.'
+            );
+          }
+        } else if (!isLocalNodeHost() && state.localSource === 'catalog') {
+          state.localServerBlocked = true;
+          if (!state.localErrorToastShown) {
+            state.localErrorToastShown = true;
+            showToast(
+              'File MP3 tidak tersedia di link ini — pakai Piano Ambient, Spotify, atau Pilih File MP3.'
+            );
+          }
+        } else {
+          showToast('File audio gagal diputar. Pastikan format MP3/M4A/AAC valid.');
+        }
+        renderMusicPanelUI();
+      });
+    });
+
+    state.localDecks = decks;
+    return decks;
+  }
+
+  function updateLocalSeekBarUI(deck) {
+    if (!el.localSeekBar || !el.localTrackTime) return;
+    const activeDeck =
+      deck || (state.localDecks && state.localDecks[state.localActiveDeck]);
+    if (!activeDeck || !Number.isFinite(activeDeck.duration) || activeDeck.duration <= 0) {
+      el.localSeekBar.value = '0';
+      el.localTrackTime.textContent = '0:00 / 0:00';
+      return;
+    }
+    const pct = Math.min(100, Math.max(0, (activeDeck.currentTime / activeDeck.duration) * 100));
+    el.localSeekBar.value = String(Math.round(pct));
+    el.localTrackTime.textContent = `${formatAudioTime(activeDeck.currentTime)} / ${formatAudioTime(
+      activeDeck.duration
+    )}`;
+  }
+
+  function cancelLocalCrossfade() {
+    if (state.localCrossfadeRaf) {
+      cancelAnimationFrame(state.localCrossfadeRaf);
+      state.localCrossfadeRaf = null;
+    }
+  }
+
+  function playLocalTrack(track, { crossfade = true, fadeInMs = 460 } = {}) {
+    if (!track || !track.url) return;
+    if (state.ambientPlaying) {
+      stopAmbientMusic();
+    }
+
+    state.localUserPaused = false;
+    state.localServerBlocked = false;
+    const decks = ensureLocalDecks();
+    const oldIdx = state.localActiveDeck;
+    const oldDeck = decks[oldIdx];
+
+    if (track.id === state.localCurrentTrackId && oldDeck.src) {
+      if (!oldDeck.paused) {
+        state.localPlaying = true;
+        renderMusicPanelUI();
+        return;
+      }
+      oldDeck.volume = state.localMp3Volume;
+      state.localPlaying = true;
+      oldDeck.play().catch(() => {
+        state.localPlaying = false;
+        showToast('Klik Putar MP3 untuk mengizinkan audio di browser.');
+        renderMusicPanelUI();
+      });
+      renderMusicPanelUI();
+      return;
+    }
+
+    cancelLocalCrossfade();
+    const newIdx = 1 - oldIdx;
+    const newDeck = decks[newIdx];
+    const shouldFade = crossfade && !oldDeck.paused && oldDeck.currentTime > 0;
+    const shouldSwellIn = !shouldFade && fadeInMs > 0;
+    const oldStartVol = oldDeck.volume;
+
+    state.localActiveDeck = newIdx;
+    state.localCurrentTrackId = track.id;
+    state.localPlaying = true;
+
+    newDeck.src = track.url;
+    newDeck.currentTime = 0;
+    newDeck.volume = shouldFade || shouldSwellIn ? 0 : state.localMp3Volume;
+
+    const playPromise = newDeck.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        if (state.localActiveDeck === newIdx) {
+          state.localPlaying = false;
+          showToast('Klik halaman atau tombol Putar MP3 untuk memutar lagu.');
+          renderMusicPanelUI();
+        }
+      });
+    }
+
+    if (shouldFade || shouldSwellIn) {
+      const startTime = performance.now();
+      const durationMs = shouldFade ? 1100 : fadeInMs;
+      const step = (now) => {
+        const t = Math.min(1, (now - startTime) / durationMs);
+        newDeck.volume = state.localMp3Volume * t;
+        if (shouldFade) {
+          oldDeck.volume = Math.max(0, oldStartVol * (1 - t));
+        }
+        if (t < 1 && state.localActiveDeck === newIdx) {
+          state.localCrossfadeRaf = requestAnimationFrame(step);
+        } else {
+          state.localCrossfadeRaf = null;
+          if (shouldFade) {
+            oldDeck.pause();
+            oldDeck.currentTime = 0;
+            oldDeck.volume = 0;
+          }
+          if (state.localActiveDeck === newIdx) {
+            newDeck.volume = state.localMp3Volume;
+          }
+        }
+      };
+      if (!shouldFade) {
+        oldDeck.pause();
+        oldDeck.currentTime = 0;
+        oldDeck.volume = 0;
+      }
+      state.localCrossfadeRaf = requestAnimationFrame(step);
+    } else {
+      oldDeck.pause();
+      oldDeck.currentTime = 0;
+      oldDeck.volume = 0;
+    }
+
+    renderMusicPanelUI();
+  }
+
+  function pauseLocalMp3({ userInitiated = false } = {}) {
+    cancelLocalCrossfade();
+    state.localPlaying = false;
+    if (userInitiated) {
+      state.localUserPaused = true;
+    }
+    if (state.localDecks) {
+      for (const deck of state.localDecks) {
+        if (!deck.paused) deck.pause();
+      }
+    }
+    renderMusicPanelUI();
+  }
+
+  function toggleLocalPlay() {
+    if (!state.localTracks.length) {
+      showToast('Tambahkan file MP3 di folder music/ atau klik Pilih File MP3.');
+      return;
+    }
+    if (state.localPlaying) {
+      pauseLocalMp3({ userInitiated: true });
+      return;
+    }
+    state.localUserPaused = false;
+    state.localServerBlocked = false;
+    state.localErrorToastShown = false;
+    const queue = pickTracksForSlot(resolveLocalSlotForCurrentSpread());
+    const cur = state.localTracks.find((t) => t.id === state.localCurrentTrackId);
+    if (cur && (!state.localAutoFollow || queue.some((t) => t.id === cur.id))) {
+      playLocalTrack(cur, { crossfade: false });
+      return;
+    }
+    const chosen = queue[0] || state.localTracks[0];
+    playLocalTrack(chosen, { crossfade: false });
+  }
+
+  function playNextLocalTrack() {
+    if (!state.localTracks.length) return;
+    state.localUserPaused = false;
+    const queue = pickTracksForSlot(resolveLocalSlotForCurrentSpread());
+    const list = queue.length > 1 ? queue : state.localTracks;
+    const curPos = list.findIndex((t) => t.id === state.localCurrentTrackId);
+    const nextTrack = list[(curPos + 1) % list.length];
+    playLocalTrack(nextTrack, { crossfade: true });
+  }
+
+  function syncLocalMp3ForPageIndex(pageIdx, { isBookOpen = state.isOpen } = {}) {
+    if (!isBookOpen) {
+      if (state.localPlaying) {
+        pauseLocalMp3({ userInitiated: false });
+      }
+      return;
+    }
+
+    if (!state.localTracks.length) {
+      if (state.musicPanelOpen && state.musicTab === 'local') {
+        renderMusicPanelUI();
+      }
+      return;
+    }
+
+    if (state.ambientPlaying || (state.musicTab === 'embed' && state.embedUrl)) {
+      return;
+    }
+
+    const slotId = resolveLocalSlotForPageIndex(pageIdx);
+    if (!slotId) {
+      if (state.localPlaying && state.localAutoFollow) {
+        pauseLocalMp3({ userInitiated: false });
+      } else if (state.musicPanelOpen && state.musicTab === 'local') {
+        renderMusicPanelUI();
+      }
+      return;
+    }
+
+    if (!state.localAutoFollow || state.localUserPaused || state.localServerBlocked) {
+      if (state.musicPanelOpen && state.musicTab === 'local') {
+        renderMusicPanelUI();
+      }
+      return;
+    }
+
+    const candidates = pickTracksForSlot(slotId);
+    if (!candidates.length) return;
+
+    state.musicTab = 'local';
+    const stillMatches = candidates.some((t) => t.id === state.localCurrentTrackId);
+    if (state.localPlaying && stillMatches) {
+      renderMusicPanelUI();
+      return;
+    }
+
+    const chosen =
+      !state.localPlaying && stillMatches
+        ? candidates.find((t) => t.id === state.localCurrentTrackId) || candidates[0]
+        : candidates[0];
+    playLocalTrack(chosen, { crossfade: state.localPlaying, fadeInMs: 480 });
+  }
+
+  function syncLocalMp3WithActiveChapter() {
+    syncLocalMp3ForPageIndex(state.currentPageIndex, { isBookOpen: state.isOpen });
+  }
+
+  function revokeLocalObjectUrls() {
+    for (const url of state.localObjectUrls) {
+      try {
+        URL.revokeObjectURL(url);
+      } catch {
+        // Ignore revoke errors
+      }
+    }
+    state.localObjectUrls = [];
+  }
+
+  function applyLocalTrackList(rawTracks, sourceLabel) {
+    pauseLocalMp3();
+    state.localCurrentTrackId = null;
+    state.localTracks = rawTracks.map((item, idx) => {
+      const res = classifyTrackToSlot(item.name);
+      return {
+        id: `local-${idx}-${item.name}`,
+        name: item.name,
+        displayTitle: cleanTrackDisplayTitle(item.name),
+        url: item.url,
+        autoSlot: res.slot,
+        matchedKeyword: res.matchedKeyword,
+      };
+    });
+    state.localSource = sourceLabel;
+    updateLocalSeekBarUI(null);
+    renderMusicPanelUI();
+  }
+
+  function isLocalNodeHost() {
+    if (window.location.protocol === 'file:') return false;
+    const h = String(window.location.hostname || '').toLowerCase();
+    return h === '127.0.0.1' || h === 'localhost' || h === '::1';
+  }
+
+  function loadCatalogFallbackTracks() {
+    if (
+      state.localTracks.length > 0 ||
+      !Array.isArray(window.DIARY_MUSIC_CATALOG) ||
+      window.DIARY_MUSIC_CATALOG.length === 0
+    ) {
+      return false;
+    }
+    const mapped = window.DIARY_MUSIC_CATALOG.map((item) => ({
+      name: item.name,
+      url: String(item.url || '').replace(/^\/+/, ''),
+    }));
+    applyLocalTrackList(mapped, 'catalog');
+    if (!state.hasSavedMusicTabPref) {
+      state.musicTab = 'local';
+      renderMusicPanelUI();
+    }
+    return true;
+  }
+
+  function loadLocalTracksFromFiles(fileList) {
+    const files = Array.from(fileList || []).filter((f) =>
+      /\.(mp3|m4a|ogg|wav|flac|aac)$/i.test(f.name) || (f.type && f.type.startsWith('audio/'))
+    );
+    if (!files.length) {
+      showToast('Tidak ada file audio (.mp3/.m4a/.ogg/.wav) yang dipilih.');
+      return;
+    }
+    files.sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
+    revokeLocalObjectUrls();
+    const mapped = files.map((file) => {
+      const objUrl = URL.createObjectURL(file);
+      state.localObjectUrls.push(objUrl);
+      return { name: file.name, url: objUrl };
+    });
+    applyLocalTrackList(mapped, 'picker');
+    switchMusicTab('local');
+    const matchedCount = state.localTracks.filter((t) => t.autoSlot !== 'umum').length;
+    showToast(`${state.localTracks.length} lagu dimuat (${matchedCount} otomatis cocok ke bab).`);
+  }
+
+  async function scanServerMusicFolder({ quiet = false } = {}) {
+    if (!isLocalNodeHost()) {
+      loadCatalogFallbackTracks();
+      if (!quiet) {
+        if (state.localTracks.length > 0) {
+          showToast(`${state.localTracks.length} lagu dari katalog music/ siap diputar.`);
+        } else {
+          showToast('Gunakan tombol Pilih File MP3 di panel musik untuk memutar lagu dari perangkat.');
+        }
+      }
+      renderMusicPanelUI();
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/music', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Music API unavailable');
+      const data = await res.json();
+      const files = Array.isArray(data.files) ? data.files : [];
+      if (!files.length) {
+        loadCatalogFallbackTracks();
+        if (!quiet) {
+          showToast('Folder music/ masih kosong. Taruh file MP3 atau klik Pilih File MP3.');
+        }
+        renderMusicPanelUI();
+        return;
+      }
+      revokeLocalObjectUrls();
+      state.localServerBlocked = false;
+      state.localErrorToastShown = false;
+      const sameNames =
+        state.localTracks.length === files.length &&
+        files.every((f, idx) => state.localTracks[idx]?.name === f.name);
+      if (sameNames && state.localSource === 'catalog') {
+        state.localSource = 'server';
+        files.forEach((f, idx) => {
+          state.localTracks[idx].url = f.url;
+        });
+      } else {
+        applyLocalTrackList(files, 'server');
+        if (state.isOpen) {
+          syncLocalMp3ForPageIndex(state.currentPageIndex, { isBookOpen: true });
+        }
+      }
+      if (!state.hasSavedMusicTabPref && !state.ambientPlaying) {
+        state.musicTab = 'local';
+        renderMusicPanelUI();
+      }
+      if (!quiet) {
+        const matchedCount = state.localTracks.filter((t) => t.autoSlot !== 'umum').length;
+        showToast(
+          `Ditemukan ${state.localTracks.length} lagu di folder music/ (${matchedCount} cocok ke bab).`
+        );
+      }
+    } catch {
+      loadCatalogFallbackTracks();
+      if (!quiet) {
+        showToast('Folder music/ belum terbaca server. Restart buka-diary.bat atau klik Pilih File MP3.');
+      }
+      renderMusicPanelUI();
+    }
+  }
+
+  function renderLocalTrackList() {
+    if (!el.localTrackList || !el.localSlotFilter) return;
+    el.localTrackList.innerHTML = '';
+
+    const hasOverrides = Object.keys(state.localSlotOverrides).length > 0;
+    el.btnResetMp3Map.classList.toggle('is-hidden', !hasOverrides || !state.localTracks.length);
+
+    if (!state.localTracks.length) {
+      el.localSlotFilter.innerHTML = '';
+      el.localSlotFilter.classList.add('is-hidden');
+      return;
+    }
+
+    el.localSlotFilter.classList.remove('is-hidden');
+
+    const counts = {};
+    for (const t of state.localTracks) {
+      const s = getEffectiveTrackSlot(t);
+      counts[s] = (counts[s] || 0) + 1;
+    }
+
+    const activeSlot = resolveLocalSlotForCurrentSpread();
+    const activeSlotLabel = getChapterSlotLabel(activeSlot);
+    const activeSlotCount = counts[activeSlot] || 0;
+
+    el.localSlotFilter.innerHTML = '';
+    const optCurrent = document.createElement('option');
+    optCurrent.value = 'current';
+    optCurrent.textContent = `Bab Aktif: ${activeSlotLabel} (${activeSlotCount} lagu)`;
+    el.localSlotFilter.appendChild(optCurrent);
+
+    const optAll = document.createElement('option');
+    optAll.value = 'all';
+    optAll.textContent = `Semua Lagu (${state.localTracks.length} lagu)`;
+    el.localSlotFilter.appendChild(optAll);
+
+    for (const slot of LOCAL_CHAPTER_SLOTS) {
+      const c = counts[slot.id] || 0;
+      if (c > 0) {
+        const opt = document.createElement('option');
+        opt.value = slot.id;
+        opt.textContent = `${slot.label} (${c} lagu)`;
+        el.localSlotFilter.appendChild(opt);
+      }
+    }
+
+    const validFilter =
+      state.localSlotFilter === 'current' ||
+      state.localSlotFilter === 'all' ||
+      Boolean(counts[state.localSlotFilter]);
+    if (!validFilter) {
+      state.localSlotFilter = 'current';
+    }
+    el.localSlotFilter.value = state.localSlotFilter;
+
+    let visibleTracks;
+    if (state.localSlotFilter === 'all') {
+      visibleTracks = state.localTracks;
+    } else if (state.localSlotFilter === 'current') {
+      const exact = state.localTracks.filter((t) => getEffectiveTrackSlot(t) === activeSlot);
+      visibleTracks = exact.length > 0 ? exact : pickTracksForSlot(activeSlot);
+    } else {
+      visibleTracks = state.localTracks.filter(
+        (t) => getEffectiveTrackSlot(t) === state.localSlotFilter
+      );
+    }
+
+    if (!visibleTracks.length) {
+      const emptyNote = document.createElement('p');
+      emptyNote.className = 'local-empty-note';
+      emptyNote.textContent = 'Belum ada lagu di kategori bab ini.';
+      el.localTrackList.appendChild(emptyNote);
+      return;
+    }
+
+    for (const track of visibleTracks) {
+      const item = document.createElement('div');
+      item.className = 'local-track-item';
+      const isCurrent = track.id === state.localCurrentTrackId;
+      if (isCurrent) item.classList.add('is-active');
+
+      const top = document.createElement('div');
+      top.className = 'local-track-item__top';
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'local-track-play-trigger';
+      const titleSpan = document.createElement('span');
+      titleSpan.className = 'local-track-name';
+      titleSpan.textContent = track.displayTitle;
+      playBtn.appendChild(titleSpan);
+      playBtn.addEventListener('click', () => {
+        playLocalTrack(track, { crossfade: true });
+      });
+      top.appendChild(playBtn);
+
+      if (isCurrent || state.localSlotOverrides[track.name]) {
+        const badge = document.createElement('span');
+        badge.className = 'local-track-badge';
+        badge.textContent = isCurrent && state.localPlaying
+          ? 'Berputar'
+          : state.localSlotOverrides[track.name]
+          ? 'Manual'
+          : 'Siap';
+        top.appendChild(badge);
+      }
+
+      const select = document.createElement('select');
+      select.className = 'local-track-select';
+      select.setAttribute('aria-label', `Bab untuk ${track.displayTitle}`);
+      const effSlot = getEffectiveTrackSlot(track);
+      for (const slot of LOCAL_CHAPTER_SLOTS) {
+        const opt = document.createElement('option');
+        opt.value = slot.id;
+        opt.textContent =
+          slot.id === track.autoSlot && !state.localSlotOverrides[track.name]
+            ? `Auto · ${slot.label}`
+            : slot.label;
+        if (slot.id === effSlot) opt.selected = true;
+        select.appendChild(opt);
+      }
+      select.addEventListener('change', (e) => {
+        const nextSlot = e.target.value;
+        if (nextSlot === track.autoSlot) {
+          delete state.localSlotOverrides[track.name];
+        } else {
+          state.localSlotOverrides[track.name] = nextSlot;
+        }
+        savePreferences();
+        renderLocalTrackList();
+        if (state.localPlaying && state.localAutoFollow) {
+          syncLocalMp3WithActiveChapter();
+        }
+      });
+
+      item.appendChild(top);
+      item.appendChild(select);
+      el.localTrackList.appendChild(item);
+    }
+  }
+
+  function renderMusicPanelUI() {
+    const isEmbedTab = state.musicTab === 'embed';
+    const isLocalTab = state.musicTab === 'local';
+    const isAmbientTab = !isEmbedTab && !isLocalTab;
+
+    el.tabMusicAmbient.classList.toggle('is-active', isAmbientTab);
+    el.tabMusicAmbient.setAttribute('aria-selected', isAmbientTab ? 'true' : 'false');
+    el.tabMusicLocal.classList.toggle('is-active', isLocalTab);
+    el.tabMusicLocal.setAttribute('aria-selected', isLocalTab ? 'true' : 'false');
+    el.tabMusicEmbed.classList.toggle('is-active', isEmbedTab);
+    el.tabMusicEmbed.setAttribute('aria-selected', isEmbedTab ? 'true' : 'false');
+
+    el.musicPaneAmbient.classList.toggle('is-hidden', !isAmbientTab);
+    el.musicPaneLocal.classList.toggle('is-hidden', !isLocalTab);
+    el.musicPaneEmbed.classList.toggle('is-hidden', !isEmbedTab);
+
+    el.btnAmbientToggle.classList.toggle('is-playing', state.ambientPlaying);
+    el.ambientToggleLabel.textContent = state.ambientPlaying
+      ? 'Jeda Piano'
+      : 'Putar Piano';
+
+    el.btnRainToggle.classList.toggle('is-active', state.rainEnabled);
+    el.btnRainToggle.setAttribute('aria-pressed', state.rainEnabled ? 'true' : 'false');
+
+    const activeAudio = state.ambientPlaying || state.localPlaying || Boolean(state.embedUrl);
+    el.btnMusic.classList.toggle('is-playing', activeAudio);
+
+    const volPct = Math.round(state.ambientVolume * 100);
+    el.ambientVolume.value = String(volPct);
+    el.ambientVolumeVal.textContent = `${volPct}%`;
+    el.musicAutoFollow.checked = state.ambientAutoFollow;
+
+    const suite = getActiveAmbientSuite();
+    if (state.ambientPlaying) {
+      el.ambientStatus.textContent = state.rainEnabled
+        ? `Sedang mengalun: ${suite.title} + Gerimis malam`
+        : `Sedang mengalun: ${suite.title}`;
+    } else {
+      el.ambientStatus.textContent = 'Siap diputar · 100% offline tanpa MP3';
+    }
+
+    // Local MP3 pane state
+    const hasLocalTracks = state.localTracks.length > 0;
+    el.btnLocalPlay.disabled = !hasLocalTracks;
+    el.btnLocalNext.disabled = !hasLocalTracks;
+    el.btnLocalPlay.classList.toggle('is-playing', state.localPlaying);
+    el.localPlayLabel.textContent = state.localPlaying ? 'Jeda MP3' : 'Putar MP3';
+
+    const localPct = Math.round(state.localMp3Volume * 100);
+    el.localMp3Volume.value = String(localPct);
+    el.localMp3VolumeVal.textContent = `${localPct}%`;
+    el.localAutoFollow.checked = state.localAutoFollow;
+
+    const curLocal = state.localTracks.find((t) => t.id === state.localCurrentTrackId);
+    if (curLocal) {
+      el.localTrackTitle.textContent = curLocal.displayTitle;
+      el.localPlayerBar.classList.remove('is-hidden');
+    } else {
+      el.localPlayerBar.classList.add('is-hidden');
+    }
+
+    if (!hasLocalTracks) {
+      el.localMp3Status.textContent =
+        window.location.protocol === 'file:'
+          ? 'Belum ada MP3 dimuat. Klik Pilih File MP3 di atas untuk memuat lagumu.'
+          : 'Belum ada MP3 terdeteksi. Taruh file di folder music/ lalu klik Pindai Folder, atau klik Pilih File MP3.';
+    } else {
+      const activeSlotLabel = getChapterSlotLabel(resolveLocalSlotForCurrentSpread());
+      el.localMp3Status.textContent = state.localPlaying && curLocal
+        ? `Diputar untuk ${activeSlotLabel}: ${curLocal.displayTitle}`
+        : `${state.localTracks.length} MP3 siap · Target bab aktif: ${activeSlotLabel}`;
+    }
+
+    renderMusicNowPlaying();
+    renderAmbientSuites();
+    renderLocalTrackList();
+    renderCuratedEmbeds();
+  }
+
+  /* ------------------------------------------------------------------------
+     Storage & Local Server Sync (with v1/v2/v3 -> v4 Migration)
+     ------------------------------------------------------------------------ */
+
+  function loadPreferences() {
+    try {
+      const raw = localStorage.getItem(PREFS_KEY);
+      if (raw) {
+        const prefs = JSON.parse(raw);
+        if (prefs.theme === 'linen' || prefs.theme === 'lamp') {
+          state.theme = prefs.theme;
+        }
+        if (FONT_SIZES.includes(prefs.fontSize)) {
+          state.fontSize = prefs.fontSize;
+        }
+        if (typeof prefs.soundEnabled === 'boolean') {
+          state.soundEnabled = prefs.soundEnabled;
+        }
+        if (typeof prefs.ambientVolume === 'number' && prefs.ambientVolume >= 0 && prefs.ambientVolume <= 1) {
+          state.ambientVolume = prefs.ambientVolume;
+        }
+        if (typeof prefs.ambientAutoFollow === 'boolean') {
+          state.ambientAutoFollow = prefs.ambientAutoFollow;
+        }
+        if (typeof prefs.rainEnabled === 'boolean') {
+          state.rainEnabled = prefs.rainEnabled;
+        }
+        if (prefs.musicTab === 'ambient' || prefs.musicTab === 'embed' || prefs.musicTab === 'local') {
+          state.musicTab = prefs.musicTab;
+          state.hasSavedMusicTabPref = true;
+        }
+        if (typeof prefs.localMp3Volume === 'number' && prefs.localMp3Volume >= 0 && prefs.localMp3Volume <= 1) {
+          state.localMp3Volume = prefs.localMp3Volume;
+        }
+        if (typeof prefs.localAutoFollow === 'boolean') {
+          state.localAutoFollow = prefs.localAutoFollow;
+        }
+        if (prefs.localSlotOverrides && typeof prefs.localSlotOverrides === 'object') {
+          state.localSlotOverrides = prefs.localSlotOverrides;
+        }
+        if (typeof prefs.embedUrl === 'string' && prefs.embedUrl) {
+          state.embedUrl = prefs.embedUrl;
+          state.embedLabel = typeof prefs.embedLabel === 'string' ? prefs.embedLabel : '';
+        }
+        if (typeof prefs.atmosphereEnabled === 'boolean') {
+          state.atmosphereEnabled = prefs.atmosphereEnabled;
+        }
+        if (typeof prefs.pinHash === 'string') {
+          state.pinHash = prefs.pinHash;
+        }
+        if (typeof prefs.giftMode === 'boolean') {
+          state.giftMode = prefs.giftMode;
+        }
+      }
+    } catch {
+      // Ignore malformed prefs
+    }
+    try {
+      const searchParams = new URLSearchParams(window.location.search || '');
+      if (searchParams.get('mode') === 'hadiah') {
+        state.giftMode = true;
+        state.giftUrlForced = true;
+      }
+    } catch {
+      // Ignore URL parse error
+    }
+    applyPreferences();
+  }
+
+  function savePreferences() {
+    try {
+      localStorage.setItem(
+        PREFS_KEY,
+        JSON.stringify({
+          theme: state.theme,
+          fontSize: state.fontSize,
+          soundEnabled: state.soundEnabled,
+          ambientVolume: state.ambientVolume,
+          ambientAutoFollow: state.ambientAutoFollow,
+          rainEnabled: state.rainEnabled,
+          musicTab: state.musicTab,
+          localMp3Volume: state.localMp3Volume,
+          localAutoFollow: state.localAutoFollow,
+          localSlotOverrides: state.localSlotOverrides,
+          embedUrl: state.embedUrl,
+          embedLabel: state.embedLabel,
+          atmosphereEnabled: state.atmosphereEnabled,
+          pinHash: state.pinHash,
+          giftMode: state.giftUrlForced ? false : state.giftMode,
+        })
+      );
+    } catch {
+      // Ignore storage failure
+    }
+  }
+
+  function applyPreferences() {
+    el.html.setAttribute('data-theme', state.theme);
+    el.html.setAttribute('data-font-size', state.fontSize);
+    el.html.setAttribute('data-sound', state.soundEnabled ? 'on' : 'off');
+    const metaTheme = document.getElementById('meta-theme-color');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', state.theme === 'lamp' ? '#1a1511' : '#f3ede2');
+    }
+    el.themeLabel.textContent =
+      state.theme === 'linen' ? 'Lampu Malam' : 'Cahaya Siang';
+    el.btnSound.setAttribute('aria-pressed', state.soundEnabled ? 'true' : 'false');
+    el.soundLabel.textContent = state.soundEnabled ? 'Suara Kertas' : 'Senyap';
+    if (el.btnAtmosphere && el.atmosphereLabel) {
+      el.btnAtmosphere.setAttribute('aria-pressed', state.atmosphereEnabled ? 'true' : 'false');
+      el.atmosphereLabel.textContent = state.atmosphereEnabled ? 'Atmosfer' : 'Atmosfer Mati';
+    }
+    if (el.deskAtmosphereCanvas) {
+      el.deskAtmosphereCanvas.classList.toggle('is-hidden', !state.atmosphereEnabled);
+    }
+  }
+
+  function ensureBookHeirloomFields(book) {
+    if (!book || typeof book !== 'object') return book;
+    if (!book.uploadedPhotos || typeof book.uploadedPhotos !== 'object') {
+      book.uploadedPhotos = {};
+    }
+    if (!book.timeCapsule || typeof book.timeCapsule !== 'object') {
+      book.timeCapsule = {
+        title: 'Surat untuk Aku di Malam 31 Desember 2026',
+        message:
+          'Semoga di penghujung tahun nanti, semua luka lama sudah berdamai, langkah kuliah & KSE berjalan lancar, dan siapa pun yang tertulis di halaman Oktober tetap membawa kebahagiaan dalam doa terbaikmu.',
+        unlockDate: '2026-12-31',
+        sealedAt: '',
+        isSealed: false,
+      };
+    }
+    if (!book.giftConfig || typeof book.giftConfig !== 'object') {
+      book.giftConfig = {
+        heading: 'Untuk Kamu, Tokoh di Balik Halaman Oktober',
+        greeting:
+          'Buku kecil ini ditulis diam-diam sepanjang 2026 — tentang jatuh bangun, rumah kedua di KSE, dan rasa syukur karena pernah mengenalmu.',
+        sender: '— Riski',
+      };
+    }
+    return book;
+  }
+
+  function loadLocalBook() {
+    try {
+      const rawV4 = localStorage.getItem(STORAGE_KEY);
+      if (rawV4) {
+        const parsed = JSON.parse(rawV4);
+        if (parsed && Array.isArray(parsed.entries) && parsed.entries.length > 0) {
+          state.book = ensureBookHeirloomFields(parsed);
+          return;
+        }
+      }
+
+      const upgraded = ensureBookHeirloomFields(cloneData(seedBook));
+      const seenIds = new Set(upgraded.entries.map((e) => e.id));
+
+      for (const legacyKey of LEGACY_KEYS) {
+        const rawOld = localStorage.getItem(legacyKey);
+        if (!rawOld) continue;
+        try {
+          const oldParsed = JSON.parse(rawOld);
+          if (oldParsed && oldParsed.uploadedPhotos) {
+            Object.assign(upgraded.uploadedPhotos, oldParsed.uploadedPhotos);
+          }
+          if (oldParsed && oldParsed.timeCapsule && oldParsed.timeCapsule.sealedAt) {
+            upgraded.timeCapsule = oldParsed.timeCapsule;
+          }
+          if (oldParsed && Array.isArray(oldParsed.entries)) {
+            for (const entry of oldParsed.entries) {
+              if (entry && !entry.isSeed && entry.id && !seenIds.has(entry.id)) {
+                seenIds.add(entry.id);
+                upgraded.entries.push(entry);
+              }
+            }
+          }
+        } catch {
+          // Ignore malformed legacy storage entry
+        }
+      }
+
+      state.book = upgraded;
+      saveLocalBook();
+      return;
+    } catch {
+      // Fallback to seed
+    }
+    state.book = ensureBookHeirloomFields(cloneData(seedBook));
+  }
+
+  function saveLocalBook() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.book));
+    } catch {
+      // Ignore quota errors
+    }
+  }
+
+  async function syncWithServerOnBoot() {
+    if (!isLocalNodeHost()) {
+      updateSyncBadge(false);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/entries', { cache: 'no-store' });
+      if (!res.ok) throw new Error('Server unavailable');
+      const data = await res.json();
+      if (data && Array.isArray(data.entries)) {
+        state.serverAvailable = true;
+        updateSyncBadge(true);
+        if (data.entries.length > 0) {
+          state.book = ensureBookHeirloomFields(data);
+          saveLocalBook();
+          renderCoverStats();
+          renderRibbonTabs();
+          paginateAndRender({ preserveEntry: true });
+        }
+      }
+    } catch {
+      state.serverAvailable = false;
+      updateSyncBadge(false);
+    }
+  }
+
+  async function persistBook() {
+    saveLocalBook();
+    renderCoverStats();
+    renderRibbonTabs();
+
+    if (!isLocalNodeHost()) {
+      updateSyncBadge(false);
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/entries', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state.book),
+      });
+      if (res.ok) {
+        state.serverAvailable = true;
+        updateSyncBadge(true);
+      } else {
+        updateSyncBadge(false);
+      }
+    } catch {
+      state.serverAvailable = false;
+      updateSyncBadge(false);
+    }
+  }
+
+  function updateSyncBadge(onDisk) {
+    if (onDisk) {
+      el.syncStatus.classList.add('is-local-disk');
+      el.syncLabel.textContent = 'Tersimpan di folder';
+    } else {
+      el.syncStatus.classList.remove('is-local-disk');
+      el.syncLabel.textContent = 'Tersimpan di browser';
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Safe Inline Rich Text Builder (supports *italic* & **bold**)
+     ------------------------------------------------------------------------ */
+
+  function appendFormattedInlineText(parent, text) {
+    const tokenRegex = /(\*\*[^*]+\*\*|\*[^*]+\*)/g;
+    let lastIndex = 0;
+    let match;
+
+    while ((match = tokenRegex.exec(text)) !== null) {
+      if (match.index > lastIndex) {
+        parent.appendChild(document.createTextNode(text.slice(lastIndex, match.index)));
+      }
+      const token = match[0];
+      if (token.startsWith('**') && token.endsWith('**')) {
+        const strong = document.createElement('strong');
+        strong.textContent = token.slice(2, -2);
+        parent.appendChild(strong);
+      } else if (token.startsWith('*') && token.endsWith('*')) {
+        const em = document.createElement('em');
+        em.textContent = token.slice(1, -1);
+        parent.appendChild(em);
+      }
+      lastIndex = tokenRegex.lastIndex;
+    }
+
+    if (lastIndex < text.length) {
+      parent.appendChild(document.createTextNode(text.slice(lastIndex)));
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Dynamic Book Paginator (Epigraphs, Literary Quotes, Pencil Sketches)
+     ------------------------------------------------------------------------ */
+
+  function createEntryHeaderElement(entry) {
+    const header = document.createElement('div');
+    header.className = 'entry-header';
+
+    const badges = document.createElement('div');
+    badges.className = 'entry-badges';
+
+    const chap = document.createElement('span');
+    chap.className = 'badge-chapter';
+    chap.textContent = entry.chapterTag || 'Catatan';
+    badges.appendChild(chap);
+
+    if (entry.mood) {
+      const mood = document.createElement('span');
+      mood.className = 'badge-mood';
+      mood.textContent = entry.mood;
+      badges.appendChild(mood);
+    }
+
+    const title = document.createElement('h2');
+    title.className = 'entry-title';
+    title.textContent = entry.title;
+
+    const dateLine = document.createElement('p');
+    dateLine.className = 'entry-date-line';
+    dateLine.textContent = entry.dateDisplay || formatIndonesianDate(entry.date);
+
+    header.appendChild(badges);
+    header.appendChild(title);
+    header.appendChild(dateLine);
+    return header;
+  }
+
+  function createEpigraphElement(epigraph) {
+    const box = document.createElement('aside');
+    box.className = 'chapter-epigraph';
+
+    const q = document.createElement('p');
+    q.className = 'chapter-epigraph__quote';
+    q.textContent = `“${epigraph.quote}”`;
+
+    const cite = document.createElement('p');
+    cite.className = 'chapter-epigraph__cite';
+    const citeParts = [epigraph.author];
+    if (epigraph.book) citeParts.push(epigraph.book);
+    cite.textContent = `— ${citeParts.join(', ')}`;
+
+    box.appendChild(q);
+    box.appendChild(cite);
+    return box;
+  }
+
+  function parseEntryBlocks(entry) {
+    const blocks = [];
+
+    if (entry.epigraph && entry.epigraph.quote) {
+      blocks.push({ type: 'epigraph', epigraph: entry.epigraph });
+    }
+
+    const rawLines = String(entry.content || '')
+      .replace(/\r\n/g, '\n')
+      .split(/\n+/);
+
+    let i = 0;
+    while (i < rawLines.length) {
+      const line = rawLines[i].trim();
+      if (!line) {
+        i += 1;
+        continue;
+      }
+
+      const imgMatch = line.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+      if (imgMatch) {
+        const rawAlt = imgMatch[1].trim();
+        const rawSrc = imgMatch[2].trim();
+        const polaroidMatch = rawAlt.match(/^polaroid(?::([a-z]+))?\|(.*)$/i);
+        const isPersonalPhoto =
+          Boolean(polaroidMatch) ||
+          rawSrc.startsWith('photos/') ||
+          rawSrc.startsWith('upload://') ||
+          rawSrc.startsWith('data:image/');
+        if (isPersonalPhoto && !rawSrc.startsWith('illustrations/')) {
+          const styleKey = polaroidMatch && polaroidMatch[1] ? polaroidMatch[1].toLowerCase() : 'warm';
+          const captionText = polaroidMatch ? polaroidMatch[2].trim() : rawAlt;
+          blocks.push({
+            type: 'polaroid',
+            style: ['natural', 'sepia', 'sketch', 'warm'].includes(styleKey) ? styleKey : 'warm',
+            alt: captionText || 'Potret kenangan',
+            caption: captionText,
+            src: rawSrc,
+          });
+        } else {
+          blocks.push({
+            type: 'sketch',
+            alt: rawAlt || 'Sketsa pensil kenangan',
+            src: rawSrc,
+          });
+        }
+        i += 1;
+      } else if (line === '---' || line === '***') {
+        blocks.push({ type: 'hr', text: '' });
+        i += 1;
+      } else if (line.startsWith('### ')) {
+        blocks.push({ type: 'subheading', text: line.slice(4).trim() });
+        i += 1;
+      } else if (line.startsWith('> ')) {
+        const quoteLines = [];
+        while (i < rawLines.length && rawLines[i].trim().startsWith('> ')) {
+          quoteLines.push(rawLines[i].trim().slice(2).trim());
+          i += 1;
+        }
+        const citeLineIdx = quoteLines.findIndex(
+          (ql) => ql.startsWith('—') || ql.startsWith('--')
+        );
+        if (citeLineIdx > 0) {
+          const quoteBody = quoteLines.slice(0, citeLineIdx).join(' ');
+          const citeText = quoteLines.slice(citeLineIdx).join(' ');
+          blocks.push({
+            type: 'literary-quote',
+            quote: quoteBody,
+            cite: citeText,
+          });
+        } else {
+          blocks.push({ type: 'quote', text: quoteLines.join(' ') });
+        }
+      } else if (/^\*[^*]+\*$/.test(line) && line.length < 48) {
+        blocks.push({ type: 'signature', text: line.slice(1, -1).trim() });
+        i += 1;
+      } else {
+        blocks.push({ type: 'paragraph', text: line });
+        i += 1;
+      }
+    }
+    return blocks;
+  }
+
+  function buildBlockNode(block) {
+    if (block.type === 'epigraph') {
+      return createEpigraphElement(block.epigraph);
+    }
+    if (block.type === 'polaroid') {
+      const fig = document.createElement('figure');
+      let srcHash = 0;
+      for (let idx = 0; idx < block.src.length; idx += 1) {
+        srcHash = (srcHash + block.src.charCodeAt(idx)) % 17;
+      }
+      fig.className = `diary-polaroid is-style-${block.style || 'warm'}${
+        srcHash % 2 === 1 ? ' is-tilt-alt' : ''
+      }`;
+
+      const photoMeta =
+        (window.DIARY_PHOTO_META && window.DIARY_PHOTO_META[block.src]) || null;
+      const isLandscape = photoMeta ? photoMeta.w >= photoMeta.h * 1.05 : false;
+      fig.classList.add(isLandscape ? 'is-landscape' : 'is-portrait');
+
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'diary-polaroid__card';
+      card.setAttribute('data-lightbox-src', block.src);
+      card.setAttribute('data-lightbox-caption', block.caption || block.alt || '');
+      card.setAttribute('data-lightbox-style', block.style || 'warm');
+      card.setAttribute(
+        'aria-label',
+        `Perbesar foto kenangan: ${block.caption || block.alt || 'Potret'}`
+      );
+
+      const frame = document.createElement('span');
+      frame.className = 'diary-polaroid__media';
+      const targetH = isLandscape ? 144 : 160;
+      const ratio =
+        photoMeta && photoMeta.w && photoMeta.h
+          ? photoMeta.w / photoMeta.h
+          : isLandscape
+          ? 16 / 9
+          : 3 / 4;
+      const calcW = Math.max(104, Math.min(268, Math.round(targetH * ratio)));
+      frame.style.setProperty('--photo-w', `${calcW}px`);
+      frame.style.setProperty('--photo-h', `${targetH}px`);
+      frame.style.setProperty(
+        '--photo-ar',
+        photoMeta ? `${photoMeta.w} / ${photoMeta.h}` : isLandscape ? '16 / 9' : '3 / 4'
+      );
+
+      const resolvedSrc = resolveImageAssetUrl(block.src);
+
+      const img = document.createElement('img');
+      img.className = 'diary-polaroid__img';
+      img.src = resolvedSrc;
+      img.alt = block.alt || block.caption || 'Foto kenangan';
+      if (photoMeta) {
+        img.width = photoMeta.w;
+        img.height = photoMeta.h;
+      }
+      img.loading = 'eager';
+      img.draggable = false;
+
+      frame.appendChild(img);
+      card.appendChild(frame);
+
+      if (block.caption) {
+        const cap = document.createElement('span');
+        cap.className = 'diary-polaroid__caption';
+        cap.textContent = block.caption;
+        card.appendChild(cap);
+      }
+
+      fig.appendChild(card);
+      return fig;
+    }
+    if (block.type === 'sketch') {
+      const fig = document.createElement('figure');
+      fig.className = 'diary-sketch';
+      fig.setAttribute('data-lightbox-src', block.src);
+      fig.setAttribute('data-lightbox-caption', block.alt || '');
+      fig.setAttribute('data-lightbox-style', 'sketch');
+
+      const frame = document.createElement('div');
+      frame.className = 'diary-sketch__frame';
+
+      const img = document.createElement('img');
+      img.className = 'diary-sketch__img';
+      const resolvedSrc =
+        (window.DIARY_SKETCH_ASSETS && window.DIARY_SKETCH_ASSETS[block.src]) ||
+        block.src;
+      img.src = resolvedSrc;
+      img.alt = block.alt;
+      img.loading = 'eager';
+      img.draggable = false;
+
+      frame.appendChild(img);
+      fig.appendChild(frame);
+      return fig;
+    }
+    if (block.type === 'hr') {
+      const hr = document.createElement('hr');
+      hr.className = 'page-hr';
+      return hr;
+    }
+    if (block.type === 'subheading') {
+      const h3 = document.createElement('h3');
+      h3.className = 'page-subheading';
+      h3.textContent = block.text;
+      return h3;
+    }
+    if (block.type === 'literary-quote') {
+      const card = document.createElement('blockquote');
+      card.className = 'literary-quote-card';
+
+      const textP = document.createElement('p');
+      textP.className = 'literary-quote-card__text';
+      appendFormattedInlineText(textP, block.quote);
+
+      const citeP = document.createElement('p');
+      citeP.className = 'literary-quote-card__cite';
+      appendFormattedInlineText(citeP, block.cite);
+
+      card.appendChild(textP);
+      card.appendChild(citeP);
+      return card;
+    }
+    if (block.type === 'quote') {
+      const bq = document.createElement('blockquote');
+      bq.className = 'page-blockquote';
+      appendFormattedInlineText(bq, block.text);
+      return bq;
+    }
+    if (block.type === 'signature') {
+      const p = document.createElement('p');
+      p.className = 'page-paragraph is-signature';
+      p.textContent = block.text;
+      return p;
+    }
+    const p = document.createElement('p');
+    p.className = 'page-paragraph';
+    appendFormattedInlineText(p, block.text);
+    return p;
+  }
+
+  function measureContentOverflow(nodes, maxHeight) {
+    el.measureBox.innerHTML = '';
+    for (const n of nodes) {
+      el.measureBox.appendChild(n);
+    }
+    return el.measureBox.scrollHeight > maxHeight;
+  }
+
+  function splitParagraphToFit(text, currentBlocks, maxHeight, makeNode) {
+    const words = text.split(/\s+/);
+    if (words.length <= 1) {
+      return { fitText: '', restText: text };
+    }
+
+    let low = 1;
+    let high = words.length;
+    let best = 0;
+
+    while (low <= high) {
+      const mid = Math.floor((low + high) / 2);
+      const candidateText = words.slice(0, mid).join(' ');
+      const testNodes = [
+        ...currentBlocks.map((b) => b.cloneNode(true)),
+        makeNode(candidateText),
+      ];
+      if (!measureContentOverflow(testNodes, maxHeight)) {
+        best = mid;
+        low = mid + 1;
+      } else {
+        high = mid - 1;
+      }
+    }
+
+    if (best === 0) {
+      return { fitText: '', restText: text };
+    }
+
+    return {
+      fitText: words.slice(0, best).join(' '),
+      restText: words.slice(best).join(' '),
+    };
+  }
+
+  function buildTocRowElement(entry, pageNumText) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toc-page-item';
+    btn.setAttribute('data-jump-entry', entry.id);
+
+    const info = document.createElement('span');
+    info.className = 'toc-page-item__info';
+
+    const titleSpan = document.createElement('span');
+    titleSpan.className = 'toc-page-item__title';
+    titleSpan.textContent = entry.title;
+
+    const subSpan = document.createElement('span');
+    subSpan.className = 'toc-page-item__sub';
+    const metaParts = [entry.dateDisplay || formatIndonesianDate(entry.date)];
+    if (entry.mood) metaParts.push(entry.mood);
+    subSpan.textContent = metaParts.join(' · ');
+
+    info.appendChild(titleSpan);
+    info.appendChild(subSpan);
+
+    const numSpan = document.createElement('span');
+    numSpan.className = 'toc-page-item__num';
+    numSpan.textContent = pageNumText;
+
+    btn.appendChild(info);
+    btn.appendChild(numSpan);
+    return btn;
+  }
+
+  function buildFlyleafPage() {
+    const totalWords = state.book.entries.reduce(
+      (sum, e) => sum + countWords(e.content),
+      0
+    );
+
+    const wrap = document.createElement('div');
+    wrap.className = 'flyleaf';
+
+    const ornament = document.createElement('div');
+    ornament.className = 'flyleaf__ornament';
+    ornament.textContent = '✦  ·  ✦';
+
+    const edition = document.createElement('p');
+    edition.className = 'flyleaf__edition';
+    edition.textContent = state.book.edition || 'Edisi Memoar Pribadi';
+
+    const h1 = document.createElement('h1');
+    h1.className = 'flyleaf__title';
+    h1.textContent = state.book.bookTitle || 'DIARY 2026';
+
+    const sub = document.createElement('p');
+    sub.className = 'flyleaf__subtitle';
+    sub.textContent = state.book.subtitle || '';
+
+    const div = document.createElement('div');
+    div.className = 'flyleaf__divider';
+
+    wrap.appendChild(ornament);
+    wrap.appendChild(edition);
+    wrap.appendChild(h1);
+    wrap.appendChild(sub);
+    wrap.appendChild(div);
+
+    if (state.book.flyleafQuote && state.book.flyleafQuote.quote) {
+      const fq = document.createElement('div');
+      fq.className = 'flyleaf-quote';
+
+      const fqText = document.createElement('p');
+      fqText.className = 'flyleaf-quote__text';
+      fqText.textContent = `“${state.book.flyleafQuote.quote}”`;
+
+      const fqCite = document.createElement('p');
+      fqCite.className = 'flyleaf-quote__cite';
+      const parts = [state.book.flyleafQuote.author];
+      if (state.book.flyleafQuote.book) parts.push(state.book.flyleafQuote.book);
+      fqCite.textContent = `— ${parts.join(', ')}`;
+
+      fq.appendChild(fqText);
+      fq.appendChild(fqCite);
+      wrap.appendChild(fq);
+    }
+
+    const meta = document.createElement('p');
+    meta.className = 'flyleaf__meta';
+    meta.innerHTML = `Ditulis oleh <strong>${escapeHtml(
+      state.book.author || 'Riski'
+    )}</strong><br/>${state.book.entries.length} bab · ${formatNumberId(
+      totalWords
+    )} kata`;
+
+    wrap.appendChild(meta);
+
+    return {
+      kind: 'flyleaf',
+      headChapter: 'Halaman Judul',
+      headDate: '2026',
+      entryId: null,
+      isEntryStart: false,
+      nodes: [wrap],
+    };
+  }
+
+  function paginateBook() {
+    const bodyWidth = el.leftBody.clientWidth;
+    const bodyHeight = el.leftBody.clientHeight;
+    if (bodyWidth < 80 || bodyHeight < 80) {
+      return;
+    }
+
+    el.measureBox.style.width = `${bodyWidth}px`;
+    const maxHeight = Math.max(120, bodyHeight - 6);
+
+    const flyleafPage = buildFlyleafPage();
+
+    const tocPagesPlaceholder = paginateTocEntries(
+      state.book.entries,
+      {},
+      maxHeight
+    );
+    const tocPageCount = tocPagesPlaceholder.length;
+    const timelinePlaceholderPageCount = 1;
+
+    const entryStartPages = {};
+    const entryPages = [];
+    let runningPageNumber = 1 + tocPageCount + timelinePlaceholderPageCount + 1;
+
+    for (const entry of state.book.entries) {
+      entryStartPages[entry.id] = runningPageNumber;
+      const pagesForEntry = paginateSingleEntry(entry, maxHeight);
+      for (const p of pagesForEntry) {
+        entryPages.push(p);
+        runningPageNumber += 1;
+      }
+    }
+
+    const tocPages = paginateTocEntries(
+      state.book.entries,
+      entryStartPages,
+      maxHeight
+    );
+    const timelinePage = buildTimelinePage(entryStartPages);
+    const capsulePage = buildTimeCapsulePage();
+
+    const allPages = [flyleafPage, ...tocPages, timelinePage, ...entryPages, capsulePage];
+
+    if (allPages.length % 2 === 1) {
+      allPages.push(buildBlankInvitationPage());
+    }
+
+    state.pages = allPages;
+    state.entryStartPages = entryStartPages;
+  }
+
+  function paginateTocEntries(entries, startPageMap, maxHeight) {
+    const pages = [];
+    let currentNodes = [];
+
+    const heading = document.createElement('h2');
+    heading.className = 'toc-page-heading';
+    heading.textContent = 'Daftar Isi';
+    currentNodes.push(heading);
+
+    for (const entry of entries) {
+      const pageLabel = startPageMap[entry.id]
+        ? `Hal. ${startPageMap[entry.id]}`
+        : 'Hal. 99';
+      const row = buildTocRowElement(entry, pageLabel);
+
+      const candidate = [
+        ...currentNodes.map((n) => n.cloneNode(true)),
+        row.cloneNode(true),
+      ];
+      if (measureContentOverflow(candidate, maxHeight) && currentNodes.length > 0) {
+        pages.push({
+          kind: 'toc',
+          headChapter: 'Daftar Isi',
+          headDate: '2026',
+          entryId: null,
+          isEntryStart: false,
+          nodes: currentNodes,
+        });
+        currentNodes = [row];
+      } else {
+        currentNodes.push(row);
+      }
+    }
+
+    if (currentNodes.length > 0) {
+      pages.push({
+        kind: 'toc',
+        headChapter: 'Daftar Isi',
+        headDate: '2026',
+        entryId: null,
+        isEntryStart: false,
+        nodes: currentNodes,
+      });
+    }
+
+    return pages;
+  }
+
+  function paginateSingleEntry(entry, maxHeight) {
+    const blocks = parseEntryBlocks(entry);
+    const pages = [];
+
+    let currentNodes = [createEntryHeaderElement(entry)];
+    let isFirstPageOfEntry = true;
+    let lastWasSubheading = false;
+    let lastWasQuoteLeadIn = false;
+
+    const pushCurrentPage = () => {
+      pages.push({
+        kind: 'entry',
+        headChapter: entry.chapterTag || 'Catatan',
+        headDate: entry.dateDisplay || formatIndonesianDate(entry.date),
+        entryId: entry.id,
+        isEntryStart: isFirstPageOfEntry,
+        nodes: currentNodes,
+      });
+      isFirstPageOfEntry = false;
+      currentNodes = [];
+      lastWasSubheading = false;
+      lastWasQuoteLeadIn = false;
+    };
+
+    let idx = 0;
+    while (idx < blocks.length) {
+      const block = blocks[idx];
+      const node = buildBlockNode(block);
+
+      const candidate = [
+        ...currentNodes.map((n) => n.cloneNode(true)),
+        node.cloneNode(true),
+      ];
+      const overflows = measureContentOverflow(candidate, maxHeight);
+
+      if (!overflows) {
+        currentNodes.push(node);
+        lastWasSubheading = block.type === 'subheading';
+        lastWasQuoteLeadIn =
+          block.type === 'paragraph' && block.text.trim().endsWith(':');
+        idx += 1;
+        continue;
+      }
+
+      if (lastWasSubheading && currentNodes.length > 1) {
+        const orphanedSubheading = currentNodes.pop();
+        pushCurrentPage();
+        currentNodes.push(orphanedSubheading);
+        lastWasSubheading = true;
+        continue;
+      }
+
+      if (
+        lastWasQuoteLeadIn &&
+        (block.type === 'literary-quote' || block.type === 'quote') &&
+        currentNodes.length > 1
+      ) {
+        const orphanedLeadIn = currentNodes.pop();
+        pushCurrentPage();
+        currentNodes.push(orphanedLeadIn);
+        lastWasQuoteLeadIn = true;
+        continue;
+      }
+
+      if (block.type === 'paragraph' || block.type === 'quote') {
+        const makeNode = (txt) => buildBlockNode({ type: block.type, text: txt });
+        const { fitText, restText } = splitParagraphToFit(
+          block.text,
+          currentNodes,
+          maxHeight,
+          makeNode
+        );
+
+        if (
+          fitText &&
+          (currentNodes.length === 0 || fitText.split(/\s+/).length >= 12)
+        ) {
+          currentNodes.push(makeNode(fitText));
+          pushCurrentPage();
+          blocks[idx] = { type: block.type, text: restText };
+          continue;
+        }
+      }
+
+      if (currentNodes.length > 0) {
+        pushCurrentPage();
+      } else {
+        currentNodes.push(node);
+        idx += 1;
+      }
+    }
+
+    if (currentNodes.length > 0) {
+      pushCurrentPage();
+    }
+
+    return pages;
+  }
+
+  const TIMELINE_MILESTONES = [
+    {
+      period: 'Jan – Mar',
+      title: 'Tahun yang Datar & Pulang ke Diri',
+      sub: 'Prolog — Belajar menerima sunyi dengan jujur',
+      entryId: 'pembuka-2026',
+    },
+    {
+      period: 'April',
+      title: 'Membuka Hati & Melepaskan',
+      sub: 'Mengakui batas, pergi tanpa marah',
+      entryId: 'april-2026',
+    },
+    {
+      period: 'Agustus',
+      title: 'Rumah Kedua: KSE UINSU',
+      sub: 'Kembali bertumbuh di tengah keluarga paguyuban',
+      entryId: 'agustus-2026',
+    },
+    {
+      period: 'Oktober · Awal',
+      title: 'Rapat Kerja & Suara Malam',
+      sub: 'Pandangan pertama di PKSE dan hangat telepon',
+      entryId: 'oktober-2026',
+    },
+    {
+      period: 'Oktober · Kencan',
+      title: 'Layar Bioskop & Semangkuk Bakso',
+      sub: 'Seporsi Mie Ayam Sebelum Mati & Bakso Masa Sekolah',
+      entryId: 'oktober-2026',
+    },
+    {
+      period: 'Oktober · Surat',
+      title: 'Untuk Kamu & Terima Kasih',
+      sub: 'Menyimpan kenangan singkat secara terhormat',
+      entryId: 'untuk-kamu-2026',
+    },
+    {
+      period: '1 Desember',
+      title: 'Magrib & Pesan yang Mengetuk',
+      sub: '“Bangg, minggu ini kse” — harapan tetap menyala',
+      entryId: 'desember-kesempatan-2026',
+    },
+  ];
+
+  function buildTimelinePage(entryStartPages = {}) {
+    const wrap = document.createElement('div');
+    wrap.className = 'timeline-spread';
+
+    const kicker = document.createElement('p');
+    kicker.className = 'timeline-spread__kicker';
+    kicker.textContent = 'Peta Perjalanan Satu Tahun';
+
+    const heading = document.createElement('h2');
+    heading.className = 'timeline-spread__heading';
+    heading.textContent = 'Jejak 2026';
+
+    const list = document.createElement('div');
+    list.className = 'timeline-track';
+
+    for (const item of TIMELINE_MILESTONES) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'timeline-node';
+      btn.setAttribute('data-jump-entry', item.entryId);
+
+      const dot = document.createElement('span');
+      dot.className = 'timeline-node__dot';
+      dot.setAttribute('aria-hidden', 'true');
+
+      const content = document.createElement('span');
+      content.className = 'timeline-node__content';
+
+      const topRow = document.createElement('span');
+      topRow.className = 'timeline-node__top';
+
+      const period = document.createElement('span');
+      period.className = 'timeline-node__period';
+      period.textContent = item.period;
+
+      const pg = document.createElement('span');
+      pg.className = 'timeline-node__page';
+      const pNum = entryStartPages[item.entryId];
+      pg.textContent = pNum ? `Hal. ${pNum}` : 'Lihat';
+
+      topRow.appendChild(period);
+      topRow.appendChild(pg);
+
+      const title = document.createElement('span');
+      title.className = 'timeline-node__title';
+      title.textContent = item.title;
+
+      const sub = document.createElement('span');
+      sub.className = 'timeline-node__sub';
+      sub.textContent = item.sub;
+
+      content.appendChild(topRow);
+      content.appendChild(title);
+      content.appendChild(sub);
+
+      btn.appendChild(dot);
+      btn.appendChild(content);
+      list.appendChild(btn);
+    }
+
+    wrap.appendChild(kicker);
+    wrap.appendChild(heading);
+    wrap.appendChild(list);
+
+    return {
+      kind: 'timeline',
+      headChapter: 'Jejak 2026',
+      headDate: 'Linimasa',
+      entryId: null,
+      isEntryStart: false,
+      nodes: [wrap],
+    };
+  }
+
+  function computeCapsuleDaysLeft(unlockIso) {
+    const todayStr = todayIsoLocal();
+    const targetStr = /^\d{4}-\d{2}-\d{2}$/.test(unlockIso || '')
+      ? unlockIso
+      : '2026-12-31';
+    const [ty, tm, td] = todayStr.split('-').map(Number);
+    const [uy, um, ud] = targetStr.split('-').map(Number);
+    const todayUtc = Date.UTC(ty, tm - 1, td);
+    const targetUtc = Date.UTC(uy, um - 1, ud);
+    return Math.ceil((targetUtc - todayUtc) / 86400000);
+  }
+
+  function buildTimeCapsulePage() {
+    ensureBookHeirloomFields(state.book);
+    const tc = state.book.timeCapsule;
+    const daysLeft = computeCapsuleDaysLeft(tc.unlockDate);
+    const isLocked = Boolean(tc.isSealed && daysLeft > 0);
+    const isUnlocked = Boolean(tc.isSealed && daysLeft <= 0);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'time-capsule-card';
+
+    const kicker = document.createElement('p');
+    kicker.className = 'capsule-kicker';
+    kicker.textContent = 'Kapsul Waktu Penutup Tahun';
+
+    const title = document.createElement('h2');
+    title.className = 'capsule-title';
+    title.textContent = tc.title || 'Surat untuk Aku di 31 Desember 2026';
+
+    const countdown = document.createElement('div');
+    countdown.className = `capsule-countdown ${
+      isUnlocked ? 'is-unlocked' : isLocked ? 'is-locked' : 'is-draft'
+    }`;
+    if (isUnlocked) {
+      countdown.textContent = `Terbuka sejak ${formatIndonesianDate(tc.unlockDate)}`;
+    } else if (daysLeft === 0) {
+      countdown.textContent = 'Hari Pembukaan Kapsul Waktu · Saatnya Membaca';
+    } else if (daysLeft > 0) {
+      countdown.textContent = `${daysLeft} hari menuju ${formatIndonesianDate(tc.unlockDate)}`;
+    } else {
+      countdown.textContent = `Tanggal buka: ${formatIndonesianDate(tc.unlockDate)}`;
+    }
+
+    wrap.appendChild(kicker);
+    wrap.appendChild(title);
+    wrap.appendChild(countdown);
+
+    if (isLocked) {
+      const sealBox = document.createElement('div');
+      sealBox.className = 'capsule-sealed-box';
+
+      const wax = document.createElement('div');
+      wax.className = 'capsule-wax-crest';
+      wax.textContent = '31 DES';
+
+      const sealMsg = document.createElement('p');
+      sealMsg.className = 'capsule-sealed-note';
+      sealMsg.textContent = `Pesan ini telah disegel rapat pada ${formatIndonesianDate(
+        tc.sealedAt || todayIsoLocal()
+      )}. Biarkan waktu mengantarkannya tepat pada waktunya.`;
+
+      const blurredPreview = document.createElement('p');
+      blurredPreview.className = 'capsule-blurred-preview';
+      blurredPreview.setAttribute('aria-hidden', 'true');
+      blurredPreview.textContent = 'Surat harapan tersimpan rapi di balik segel lilin malam ini...';
+
+      sealBox.appendChild(wax);
+      sealBox.appendChild(sealMsg);
+      sealBox.appendChild(blurredPreview);
+
+      if (!state.giftMode) {
+        const unsealBtn = document.createElement('button');
+        unsealBtn.type = 'button';
+        unsealBtn.className = 'btn-secondary capsule-unseal-btn';
+        unsealBtn.setAttribute('data-capsule-action', 'unseal');
+        unsealBtn.textContent = 'Buka Segel Penulis';
+        sealBox.appendChild(unsealBtn);
+      }
+
+      wrap.appendChild(sealBox);
+    } else if (isUnlocked) {
+      const letter = document.createElement('blockquote');
+      letter.className = 'capsule-revealed-letter';
+      letter.textContent = tc.message || 'Selamat merayakan akhir tahun 2026 dengan hati yang lapang.';
+
+      const footMeta = document.createElement('p');
+      footMeta.className = 'capsule-sealed-meta';
+      footMeta.textContent = `Disegel ${formatIndonesianDate(
+        tc.sealedAt || todayIsoLocal()
+      )} · Dibuka ${formatIndonesianDate(tc.unlockDate)}`;
+
+      wrap.appendChild(letter);
+      wrap.appendChild(footMeta);
+
+      if (!state.giftMode) {
+        const editAgainBtn = document.createElement('button');
+        editAgainBtn.type = 'button';
+        editAgainBtn.className = 'btn-secondary capsule-unseal-btn';
+        editAgainBtn.setAttribute('data-capsule-action', 'unseal');
+        editAgainBtn.textContent = 'Tulis Ulang Kapsul Baru';
+        wrap.appendChild(editAgainBtn);
+      }
+    } else if (state.giftMode) {
+      const giftNote = document.createElement('div');
+      giftNote.className = 'capsule-sealed-box';
+      giftNote.innerHTML =
+        '<div class="capsule-wax-crest">2026</div><p class="capsule-sealed-note">Halaman penutup ini menyimpan doa baik untuk langkah setelah Desember — semoga yang baik-baik selalu menemukan jalannya kepadamu.</p>';
+      wrap.appendChild(giftNote);
+    } else {
+      const formBox = document.createElement('div');
+      formBox.className = 'capsule-compose-box';
+
+      const lbl = document.createElement('label');
+      lbl.className = 'capsule-compose-label';
+      lbl.textContent = 'Tulis harapan & pesan rahasiamu untuk akhir tahun:';
+
+      const ta = document.createElement('textarea');
+      ta.className = 'capsule-textarea';
+      ta.rows = 5;
+      ta.maxLength = 900;
+      ta.placeholder = 'Tulis doa terbaikmu untuk diri sendiri di malam 31 Desember...';
+      ta.textContent = tc.message || '';
+      ta.setAttribute('data-capsule-input', 'message');
+
+      const controls = document.createElement('div');
+      controls.className = 'capsule-controls';
+
+      const dateInput = document.createElement('input');
+      dateInput.type = 'date';
+      dateInput.className = 'capsule-date-input';
+      dateInput.value = tc.unlockDate || '2026-12-31';
+      dateInput.setAttribute('aria-label', 'Tanggal pembukaan kapsul');
+      dateInput.setAttribute('data-capsule-input', 'date');
+
+      const sealBtn = document.createElement('button');
+      sealBtn.type = 'button';
+      sealBtn.className = 'btn-action capsule-seal-btn';
+      sealBtn.setAttribute('data-capsule-action', 'seal');
+      sealBtn.textContent = 'Segel dengan Lilin';
+
+      controls.appendChild(dateInput);
+      controls.appendChild(sealBtn);
+      formBox.appendChild(lbl);
+      formBox.appendChild(ta);
+      formBox.appendChild(controls);
+      wrap.appendChild(formBox);
+    }
+
+    return {
+      kind: 'time-capsule',
+      headChapter: 'Kapsul Waktu',
+      headDate: '31 Des 2026',
+      entryId: null,
+      isEntryStart: false,
+      nodes: [wrap],
+    };
+  }
+
+  function bindTimeCapsuleEvents(container) {
+    const card = container.querySelector('.time-capsule-card');
+    if (!card) return;
+    ensureBookHeirloomFields(state.book);
+    const tc = state.book.timeCapsule;
+
+    card.querySelectorAll('textarea, input, button').forEach((ctrl) => {
+      ['pointerdown', 'mousedown', 'touchstart', 'click'].forEach((evt) => {
+        ctrl.addEventListener(evt, (ev) => ev.stopPropagation());
+      });
+    });
+
+    const msgInput = card.querySelector('[data-capsule-input="message"]');
+    if (msgInput) {
+      msgInput.value = tc.message || '';
+      msgInput.addEventListener('input', (ev) => {
+        tc.message = ev.target.value;
+        saveLocalBook();
+      });
+    }
+
+    const dateInput = card.querySelector('[data-capsule-input="date"]');
+    if (dateInput) {
+      dateInput.value = tc.unlockDate || '2026-12-31';
+      dateInput.addEventListener('change', (ev) => {
+        tc.unlockDate = ev.target.value || '2026-12-31';
+        persistBook();
+        paginateAndRender({ preserveKind: 'time-capsule' });
+      });
+    }
+
+    const sealBtn = card.querySelector('[data-capsule-action="seal"]');
+    if (sealBtn) {
+      sealBtn.addEventListener('click', async () => {
+        const text = (msgInput ? msgInput.value : tc.message || '').trim();
+        if (!text) {
+          showToast('Tulis dulu sepatah doa atau pesan sebelum menyegel kapsul.');
+          return;
+        }
+        tc.message = text;
+        tc.unlockDate = (dateInput && dateInput.value) || tc.unlockDate || '2026-12-31';
+        tc.sealedAt = todayIsoLocal();
+        tc.isSealed = true;
+        await persistBook();
+        paginateAndRender({ preserveKind: 'time-capsule' });
+        showToast('Kapsul waktu disegel hingga ' + formatIndonesianDate(tc.unlockDate) + '.');
+      });
+    }
+
+    const unsealBtn = card.querySelector('[data-capsule-action="unseal"]');
+    if (unsealBtn) {
+      let armed = false;
+      unsealBtn.addEventListener('click', async () => {
+        if (!armed) {
+          armed = true;
+          unsealBtn.textContent = 'Klik sekali lagi untuk membuka segel';
+          return;
+        }
+        tc.isSealed = false;
+        await persistBook();
+        paginateAndRender({ preserveKind: 'time-capsule' });
+        showToast('Segel kapsul waktu dibuka untuk disunting.');
+      });
+    }
+  }
+
+  function jumpToSpecialPage(kind) {
+    if (!state.pages.length) paginateBook();
+    const idx = state.pages.findIndex((p) => p.kind === kind);
+    if (idx === -1) return;
+    const targetIdx = isDesktopSpread() && idx % 2 === 1 ? idx - 1 : idx;
+    if (!state.isOpen) openBook(targetIdx);
+    else goToPageAnimated(targetIdx);
+  }
+
+  function buildBlankInvitationPage() {
+    const wrap = document.createElement('div');
+    wrap.className = 'blank-endpaper';
+
+    const quote = document.createElement('p');
+    quote.className = 'blank-endpaper__quote';
+    quote.textContent =
+      'Halaman ini masih kosong, menunggu ceritamu berikutnya...';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-action btn-action--primary';
+    btn.textContent = 'Tulis di Halaman Ini';
+
+    wrap.appendChild(quote);
+    wrap.appendChild(btn);
+
+    return {
+      kind: 'blank',
+      headChapter: 'Halaman Baru',
+      headDate: formatIndonesianDate(todayIsoLocal()),
+      entryId: null,
+      isEntryStart: false,
+      nodes: [wrap],
+    };
+  }
+
+  /* ------------------------------------------------------------------------
+     Render Open Book & Curved Finger-Drag Fold-Line Geometry Engine
+     ------------------------------------------------------------------------ */
+
+  function renderCoverStats() {
+    const totalWords = state.book.entries.reduce(
+      (sum, e) => sum + countWords(e.content),
+      0
+    );
+    el.coverSubtitle.textContent = state.book.subtitle || '';
+    el.coverStats.textContent = `${state.book.entries.length} bab · ${formatNumberId(
+      totalWords
+    )} kata`;
+  }
+
+  function renderRibbonTabs() {
+    el.ribbonTabs.innerHTML = '';
+
+    const indexBtn = document.createElement('button');
+    indexBtn.type = 'button';
+    indexBtn.className = 'ribbon-tab';
+    indexBtn.textContent = 'Daftar Isi';
+    indexBtn.addEventListener('click', () => {
+      if (!state.isOpen) openBook(0);
+      else goToPageAnimated(0);
+    });
+    el.ribbonTabs.appendChild(indexBtn);
+
+    const timelineBtn = document.createElement('button');
+    timelineBtn.type = 'button';
+    timelineBtn.className = 'ribbon-tab';
+    timelineBtn.textContent = 'Jejak 2026';
+    timelineBtn.addEventListener('click', () => jumpToSpecialPage('timeline'));
+    el.ribbonTabs.appendChild(timelineBtn);
+
+    const activeEntryId = getActiveEntryId();
+
+    for (const entry of state.book.entries) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ribbon-tab';
+      if (entry.id === activeEntryId) {
+        btn.classList.add('is-active');
+      }
+      btn.textContent = entry.chapterTag || entry.title.slice(0, 14);
+      btn.title = entry.title;
+      btn.addEventListener('click', () => jumpToEntry(entry.id));
+      el.ribbonTabs.appendChild(btn);
+    }
+
+    const capsuleBtn = document.createElement('button');
+    capsuleBtn.type = 'button';
+    capsuleBtn.className = 'ribbon-tab ribbon-tab--capsule';
+    const curLeft = state.pages[state.currentPageIndex];
+    const curRight = isDesktopSpread() ? state.pages[state.currentPageIndex + 1] : null;
+    if ((curLeft && curLeft.kind === 'timeline') || (curRight && curRight.kind === 'timeline')) {
+      timelineBtn.classList.add('is-active');
+    }
+    if (
+      (curLeft && curLeft.kind === 'time-capsule') ||
+      (curRight && curRight.kind === 'time-capsule')
+    ) {
+      capsuleBtn.classList.add('is-active');
+    }
+    capsuleBtn.textContent = 'Kapsul 31 Des';
+    capsuleBtn.addEventListener('click', () => jumpToSpecialPage('time-capsule'));
+    el.ribbonTabs.appendChild(capsuleBtn);
+  }
+
+  function getSpreadEntryIdAt(pageIdx) {
+    if (!state.pages.length || pageIdx < 0 || pageIdx >= state.pages.length) {
+      return null;
+    }
+    const leftPage = state.pages[pageIdx];
+    const rightPage = isDesktopSpread() ? state.pages[pageIdx + 1] || null : null;
+    if (leftPage && leftPage.isEntryStart && leftPage.entryId) return leftPage.entryId;
+    if (rightPage && rightPage.isEntryStart && rightPage.entryId) return rightPage.entryId;
+    return (leftPage && leftPage.entryId) || (rightPage && rightPage.entryId) || null;
+  }
+
+  function getActiveEntryId() {
+    return getSpreadEntryIdAt(state.currentPageIndex);
+  }
+
+  function renderPageSlot(
+    pageObj,
+    pageNumber,
+    headChapEl,
+    headDateEl,
+    bodyEl,
+    footNumEl,
+    footActEl
+  ) {
+    bodyEl.innerHTML = '';
+    footActEl.innerHTML = '';
+
+    if (!pageObj) {
+      headChapEl.textContent = '';
+      headDateEl.textContent = '';
+      footNumEl.textContent = '';
+      return;
+    }
+
+    headChapEl.textContent = pageObj.headChapter || '';
+    headDateEl.textContent = pageObj.headDate || '';
+    footNumEl.textContent = `Hal. ${pageNumber}`;
+
+    for (const node of pageObj.nodes) {
+      const cloned = node.cloneNode(true);
+      cloned.querySelectorAll('[data-jump-entry]').forEach((btn) => {
+        btn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          jumpToEntry(btn.getAttribute('data-jump-entry'));
+        });
+      });
+      const blankWriteBtn = cloned.querySelector('.blank-endpaper .btn-action');
+      if (blankWriteBtn) {
+        blankWriteBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openEditorModal(null);
+        });
+      }
+      cloned.querySelectorAll('[data-lightbox-src]').forEach((cardBtn) => {
+        cardBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          openPhotoLightbox(
+            cardBtn.getAttribute('data-lightbox-src'),
+            cardBtn.getAttribute('data-lightbox-caption') || '',
+            cardBtn.getAttribute('data-lightbox-style') || 'warm'
+          );
+        });
+      });
+      bindTimeCapsuleEvents(cloned);
+      bodyEl.appendChild(cloned);
+    }
+
+    if (pageObj.entryId && !state.giftMode) {
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'page-edit-link';
+      editBtn.innerHTML =
+        '<svg class="icon" style="width:13px;height:13px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg><span>Sunting</span>';
+      editBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openEditorModal(pageObj.entryId);
+      });
+      footActEl.appendChild(editBtn);
+    }
+  }
+
+  function buildLeafSnapshot(pageObj, pageNumber) {
+    const frag = document.createDocumentFragment();
+
+    const head = document.createElement('header');
+    head.className = 'page-running-head';
+    const chapSpan = document.createElement('span');
+    chapSpan.className = 'running-chapter';
+    chapSpan.textContent = pageObj ? pageObj.headChapter || '' : '';
+    const dateSpan = document.createElement('span');
+    dateSpan.className = 'running-date';
+    dateSpan.textContent = pageObj ? pageObj.headDate || '' : '';
+    head.appendChild(chapSpan);
+    head.appendChild(dateSpan);
+
+    const body = document.createElement('div');
+    body.className = 'page-body';
+    if (pageObj && pageObj.nodes) {
+      for (const n of pageObj.nodes) {
+        body.appendChild(n.cloneNode(true));
+      }
+    }
+
+    const foot = document.createElement('footer');
+    foot.className = 'page-running-foot';
+    const numSpan = document.createElement('span');
+    numSpan.className = 'page-number';
+    numSpan.textContent = pageObj ? `Hal. ${pageNumber}` : '';
+    foot.appendChild(numSpan);
+
+    frag.appendChild(head);
+    frag.appendChild(body);
+    frag.appendChild(foot);
+    return frag;
+  }
+
+  function renderSpread() {
+    if (!state.pages.length) return;
+
+    const desktop = isDesktopSpread();
+    if (desktop && state.currentPageIndex % 2 === 1) {
+      state.currentPageIndex -= 1;
+    }
+    state.currentPageIndex = Math.max(
+      0,
+      Math.min(state.currentPageIndex, state.pages.length - 1)
+    );
+
+    const leftIdx = state.currentPageIndex;
+    const leftPage = state.pages[leftIdx] || null;
+    const rightPage = desktop ? state.pages[leftIdx + 1] || null : null;
+
+    renderPageSlot(
+      leftPage,
+      leftIdx + 1,
+      el.leftHeadChapter,
+      el.leftHeadDate,
+      el.leftBody,
+      el.leftFootNum,
+      el.leftFootActions
+    );
+
+    if (desktop) {
+      renderPageSlot(
+        rightPage,
+        leftIdx + 2,
+        el.rightHeadChapter,
+        el.rightHeadDate,
+        el.rightBody,
+        el.rightFootNum,
+        el.rightFootActions
+      );
+    }
+
+    const total = state.pages.length;
+    if (desktop && rightPage) {
+      el.pageIndicator.textContent = `Halaman ${leftIdx + 1}–${leftIdx + 2} dari ${total}`;
+    } else {
+      el.pageIndicator.textContent = `Halaman ${leftIdx + 1} dari ${total}`;
+    }
+
+    const canPrev = leftIdx > 0;
+    const step = desktop ? 2 : 1;
+    const canNext = leftIdx + step < total;
+
+    el.btnPrevPage.disabled = !canPrev;
+    el.btnNextPage.disabled = !canNext;
+
+    if (desktop) {
+      el.pageLeft.classList.toggle('is-clickable', canPrev);
+      el.pageRight.classList.toggle('is-clickable', canNext);
+    } else {
+      el.pageLeft.classList.toggle('is-clickable', canPrev || canNext);
+      el.pageRight.classList.remove('is-clickable');
+    }
+
+    renderRibbonTabs();
+    syncMusicWithActiveChapter();
+    syncAtmosphereWithSpread();
+  }
+
+  /* ------------------------------------------------------------------------
+     Sutherland-Hodgman Half-Plane Polygon Clipper & Fold Math
+     ------------------------------------------------------------------------ */
+
+  function clipRectHalfPlane(W, H, mx, my, nx, ny, keepPositive) {
+    const sign = keepPositive ? 1 : -1;
+    const pts = [
+      { x: 0, y: 0 },
+      { x: W, y: 0 },
+      { x: W, y: H },
+      { x: 0, y: H },
+    ];
+
+    const out = [];
+    for (let i = 0; i < pts.length; i++) {
+      const curr = pts[i];
+      const next = pts[(i + 1) % pts.length];
+      const dc = sign * ((curr.x - mx) * nx + (curr.y - my) * ny);
+      const dn = sign * ((next.x - mx) * nx + (next.y - my) * ny);
+      const currIn = dc >= -1e-4;
+      const nextIn = dn >= -1e-4;
+
+      if (currIn && nextIn) {
+        out.push(next);
+      } else if (currIn && !nextIn) {
+        const t = dc / (dc - dn);
+        out.push({
+          x: curr.x + t * (next.x - curr.x),
+          y: curr.y + t * (next.y - curr.y),
+        });
+      } else if (!currIn && nextIn) {
+        const t = dc / (dc - dn);
+        out.push({
+          x: curr.x + t * (next.x - curr.x),
+          y: curr.y + t * (next.y - curr.y),
+        });
+        out.push(next);
+      }
+    }
+
+    if (out.length < 3) {
+      return 'polygon(0px 0px, 0px 0px, 0px 0px)';
+    }
+    return `polygon(${out
+      .map((p) => `${p.x.toFixed(2)}px ${p.y.toFixed(2)}px`)
+      .join(', ')})`;
+  }
+
+  function computeGradientSpan(W, H, mx, my, nx, ny) {
+    const len = Math.hypot(nx, ny) || 1;
+    const ux = nx / len;
+    const uy = ny / len;
+    const corners = [
+      0,
+      W * ux,
+      H * uy,
+      W * ux + H * uy,
+    ];
+    const tMin = Math.min(...corners);
+    const tMax = Math.max(...corners);
+    const span = Math.max(1, tMax - tMin);
+    const mProj = mx * ux + my * uy;
+    const creasePct = ((mProj - tMin) / span) * 100;
+    const angleDeg = (Math.atan2(uy, ux) * 180) / Math.PI + 90;
+    return { creasePct, angleDeg, span };
+  }
+
+  function clampCurlPoint(direction, W, H, cy, rawPx, rawPy) {
+    let px = rawPx;
+    let py = rawPy;
+    const oppositeY = H - cy;
+    const maxDiag = Math.hypot(W, H);
+
+    if (direction === 'next') {
+      // Spine lies along x = 0
+      const d1 = Math.hypot(px, py - cy);
+      if (d1 > W) {
+        const scale = W / d1;
+        px *= scale;
+        py = cy + (py - cy) * scale;
+      }
+      const d2 = Math.hypot(px, py - oppositeY);
+      if (d2 > maxDiag) {
+        const scale = maxDiag / d2;
+        px *= scale;
+        py = oppositeY + (py - oppositeY) * scale;
+      }
+      px = Math.max(-W, Math.min(W - 0.5, px));
+    } else {
+      // Spine lies along x = W on left page
+      const d1 = Math.hypot(px - W, py - cy);
+      if (d1 > W) {
+        const scale = W / d1;
+        px = W + (px - W) * scale;
+        py = cy + (py - cy) * scale;
+      }
+      const d2 = Math.hypot(px - W, py - oppositeY);
+      if (d2 > maxDiag) {
+        const scale = maxDiag / d2;
+        px = W + (px - W) * scale;
+        py = oppositeY + (py - oppositeY) * scale;
+      }
+      px = Math.min(2 * W, Math.max(0.5, px));
+    }
+    return { px, py };
+  }
+
+  function clearFlipAnimation() {
+    if (state.animRafId) {
+      cancelAnimationFrame(state.animRafId);
+      state.animRafId = null;
+    }
+    el.curlStage.classList.add('is-hidden');
+    el.bookSpread.classList.remove('is-dragging');
+    el.pageLeft.style.clipPath = '';
+    el.pageLeft.style.webkitClipPath = '';
+    el.pageRight.style.clipPath = '';
+    el.pageRight.style.webkitClipPath = '';
+    el.curlUnderPage.style.clipPath = '';
+    el.curlUnderPage.style.webkitClipPath = '';
+    el.curlFlap.style.clipPath = '';
+    el.curlFlap.style.webkitClipPath = '';
+    el.curlFlap.style.transform = '';
+    el.curlUnderShadow.style.background = '';
+    el.curlFlapCylinder.style.background = '';
+    el.curlUnderContent.innerHTML = '';
+    el.curlFlapContent.innerHTML = '';
+    state.isFlipping = false;
+  }
+
+  function beginCurlSession(targetIdx, direction, cy) {
+    const desktop = isDesktopSpread();
+    const spreadW = el.bookSpread.clientWidth;
+    const H = el.bookSpread.clientHeight;
+    const W = desktop ? spreadW / 2 : spreadW;
+
+    const outLeftIdx = state.currentPageIndex;
+    const outRightIdx = outLeftIdx + 1;
+    const destLeftIdx = targetIdx;
+    const destRightIdx = targetIdx + 1;
+
+    el.curlUnderContent.innerHTML = '';
+    el.curlFlapContent.innerHTML = '';
+
+    if (desktop) {
+      if (direction === 'next') {
+        el.curlUnderPage.style.left = '50%';
+        el.curlUnderPage.style.width = '50%';
+        el.curlUnderPage.style.borderRadius = '0 6px 6px 0';
+        el.curlUnderContent.style.paddingLeft = '34px';
+        el.curlUnderContent.style.paddingRight = '36px';
+        el.curlUnderContent.appendChild(
+          buildLeafSnapshot(state.pages[destRightIdx] || null, destRightIdx + 1)
+        );
+
+        el.curlFlap.style.left = '50%';
+        el.curlFlap.style.width = '50%';
+        el.curlFlap.style.borderRadius = '6px 0 0 6px';
+        el.curlFlapContent.style.paddingLeft = '36px';
+        el.curlFlapContent.style.paddingRight = '34px';
+        el.curlFlapContent.appendChild(
+          buildLeafSnapshot(state.pages[destLeftIdx] || null, destLeftIdx + 1)
+        );
+      } else {
+        el.curlUnderPage.style.left = '0';
+        el.curlUnderPage.style.width = '50%';
+        el.curlUnderPage.style.borderRadius = '6px 0 0 6px';
+        el.curlUnderContent.style.paddingLeft = '36px';
+        el.curlUnderContent.style.paddingRight = '34px';
+        el.curlUnderContent.appendChild(
+          buildLeafSnapshot(state.pages[destLeftIdx] || null, destLeftIdx + 1)
+        );
+
+        el.curlFlap.style.left = '0';
+        el.curlFlap.style.width = '50%';
+        el.curlFlap.style.borderRadius = '0 6px 6px 0';
+        el.curlFlapContent.style.paddingLeft = '34px';
+        el.curlFlapContent.style.paddingRight = '36px';
+        el.curlFlapContent.appendChild(
+          buildLeafSnapshot(state.pages[destRightIdx] || null, destRightIdx + 1)
+        );
+      }
+    } else {
+      el.curlUnderPage.style.left = '0';
+      el.curlUnderPage.style.width = '100%';
+      el.curlUnderPage.style.borderRadius = '6px';
+      el.curlUnderContent.style.paddingLeft = '22px';
+      el.curlUnderContent.style.paddingRight = '22px';
+      el.curlUnderContent.appendChild(
+        buildLeafSnapshot(state.pages[targetIdx] || null, targetIdx + 1)
+      );
+
+      el.curlFlap.style.left = '0';
+      el.curlFlap.style.width = '100%';
+      el.curlFlap.style.borderRadius = '6px';
+      el.curlFlapContent.style.paddingLeft = '22px';
+      el.curlFlapContent.style.paddingRight = '22px';
+      if (direction === 'prev') {
+        el.curlFlapContent.appendChild(
+          buildLeafSnapshot(state.pages[targetIdx] || null, targetIdx + 1)
+        );
+      } else {
+        // Reverse side of single sheet on mobile (subtle paper back with footer)
+        const reverseObj = {
+          headChapter: state.pages[outLeftIdx]?.headChapter || '',
+          headDate: state.pages[outLeftIdx]?.headDate || '',
+          nodes: [],
+        };
+        el.curlFlapContent.appendChild(buildLeafSnapshot(reverseObj, outLeftIdx + 1));
+      }
+    }
+
+    el.curlStage.classList.remove('is-hidden');
+    return { desktop, W, H, cy, direction, targetIdx };
+  }
+
+  function updateCurlFrame(session, rawPx, rawPy) {
+    const { desktop, W, H, cy, direction } = session;
+    const { px, py } = clampCurlPoint(direction, W, H, cy, rawPx, rawPy);
+
+    const activeFlatEl = desktop && direction === 'next' ? el.pageRight : el.pageLeft;
+    const isLamp = state.theme === 'lamp';
+
+    let c0x, mx, my, nx, ny, progress, flapOriginX, tx, ty, theta;
+
+    if (direction === 'next') {
+      c0x = W;
+      mx = (c0x + px) / 2;
+      my = (cy + py) / 2;
+      nx = c0x - px;
+      ny = cy - py;
+      progress = Math.max(0, Math.min(1, (W - px) / (2 * W)));
+      flapOriginX = 0;
+      tx = px;
+      ty = py - cy;
+      theta = Math.atan2(ny, nx) * 2;
+    } else {
+      c0x = 0;
+      mx = (c0x + px) / 2;
+      my = (cy + py) / 2;
+      nx = c0x - px;
+      ny = cy - py;
+      progress = Math.max(0, Math.min(1, px / (2 * W)));
+      flapOriginX = W;
+      tx = px - W;
+      ty = py - cy;
+      const phi = Math.atan2(ny, nx);
+      theta = 2 * (phi - Math.PI);
+    }
+
+    // 1. Clip active flat page (unpeeled side s <= 0)
+    const flatClip = clipRectHalfPlane(W, H, mx, my, nx, ny, false);
+    activeFlatEl.style.clipPath = flatClip;
+    activeFlatEl.style.webkitClipPath = flatClip;
+
+    // 2. Clip revealed under-page (peeled side s >= 0) + crease shadow
+    const underClip = clipRectHalfPlane(W, H, mx, my, nx, ny, true);
+    el.curlUnderPage.style.clipPath = underClip;
+    el.curlUnderPage.style.webkitClipPath = underClip;
+
+    const shadeStrength = Math.sin(Math.PI * Math.min(1, progress * 0.96 + 0.02));
+    const underGrad = computeGradientSpan(W, H, mx, my, nx, ny);
+    const underOpacity = (isLamp ? 0.56 : 0.34) * shadeStrength;
+    const underEdgeEnd = Math.min(100, underGrad.creasePct + 14);
+    const underStart = Math.max(0, underGrad.creasePct - 0.5);
+    el.curlUnderShadow.style.background = `linear-gradient(${underGrad.angleDeg.toFixed(
+      1
+    )}deg, transparent ${underStart.toFixed(2)}%, rgba(18, 11, 6, ${underOpacity.toFixed(
+      3
+    )}) ${underGrad.creasePct.toFixed(2)}%, transparent ${underEdgeEnd.toFixed(2)}%)`;
+
+    // 3. Transform & clip backside flap in local coordinates
+    // Local flap coordinate mapping: (u, v) came from (W - u, v) on original flat page
+    const flapMx = W - mx;
+    const flapMy = my;
+    const flapNx = -nx;
+    const flapNy = ny;
+    const flapClip = clipRectHalfPlane(W, H, flapMx, flapMy, flapNx, flapNy, true);
+
+    el.curlFlap.style.transformOrigin = `${flapOriginX}px ${cy}px`;
+    el.curlFlap.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(
+      2
+    )}px, 0) rotate(${theta.toFixed(5)}rad)`;
+    el.curlFlap.style.clipPath = flapClip;
+    el.curlFlap.style.webkitClipPath = flapClip;
+
+    // 4. Cylindrical paper roll highlight + fold shadow perpendicular to crease
+    const flapGrad = computeGradientSpan(W, H, flapMx, flapMy, flapNx, flapNy);
+    const hiAlpha = (isLamp ? 0.14 : 0.48) * shadeStrength;
+    const foldDark = (isLamp ? 0.42 : 0.22) * shadeStrength;
+    const cPct = flapGrad.creasePct;
+    const p1 = Math.min(100, cPct + 2.2);
+    const p2 = Math.min(100, cPct + 8.5);
+    const p3 = Math.min(100, cPct + 19);
+
+    el.curlFlapCylinder.style.background = `linear-gradient(${flapGrad.angleDeg.toFixed(
+      1
+    )}deg, rgba(16, 10, 5, ${foldDark.toFixed(3)}) ${Math.max(
+      0,
+      cPct - 0.5
+    ).toFixed(2)}%, rgba(255, 250, 240, ${hiAlpha.toFixed(3)}) ${p1.toFixed(
+      2
+    )}%, rgba(255, 252, 246, ${(hiAlpha * 0.45).toFixed(3)}) ${p2.toFixed(
+      2
+    )}%, transparent ${p3.toFixed(2)}%)`;
+
+    return { px, py, progress };
+  }
+
+  function animateCurvedTurn(rawTargetIdx, direction, pullFromTop = false, fromPoint = null) {
+    if (!state.pages.length) return;
+    const desktop = isDesktopSpread();
+    let targetIdx = Math.max(0, Math.min(rawTargetIdx, state.pages.length - 1));
+    if (desktop && targetIdx % 2 === 1) {
+      targetIdx -= 1;
+    }
+    if (targetIdx === state.currentPageIndex && !fromPoint) return;
+
+    if (prefersReducedMotion()) {
+      clearFlipAnimation();
+      state.currentPageIndex = targetIdx;
+      renderSpread();
+      playPaperTurnSound();
+      return;
+    }
+
+    if (state.isFlipping && !fromPoint) {
+      clearFlipAnimation();
+      state.currentPageIndex = targetIdx;
+      renderSpread();
+      return;
+    }
+
+    const activeCy = fromPoint ? fromPoint.cy : pullFromTop ? 0 : el.bookSpread.clientHeight;
+    const session = fromPoint
+      ? fromPoint.session
+      : beginCurlSession(targetIdx, direction, activeCy);
+
+    state.isFlipping = true;
+    if (!fromPoint) {
+      playPaperTurnSound();
+    }
+
+    const isCancel = fromPoint && fromPoint.cancel;
+    if (!isCancel) {
+      syncLocalMp3ForPageIndex(targetIdx, { isBookOpen: true });
+    }
+    const { W, H, cy } = session;
+    const startPx = fromPoint ? fromPoint.px : direction === 'next' ? W - 2 : 2;
+    const startPy = fromPoint ? fromPoint.py : cy;
+    const endPx = isCancel
+      ? direction === 'next'
+        ? W
+        : 0
+      : direction === 'next'
+      ? -W
+      : 2 * W;
+    const endPy = cy;
+
+    const duration = fromPoint ? (isCancel ? 270 : 380) : 700;
+    const startTime = performance.now();
+
+    const stepFrame = (now) => {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Cubic ease-in-out for natural paper momentum
+      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const curPx = startPx + (endPx - startPx) * ease;
+      let curPy = startPy + (endPy - startPy) * ease;
+
+      // Graceful curved diagonal-arc lift on auto-turn clicks/buttons
+      if (!fromPoint) {
+        const arc = Math.sin(Math.PI * ease);
+        if (cy > H / 2) {
+          curPy = cy - 0.24 * H * arc;
+        } else {
+          curPy = cy + 0.2 * H * arc;
+        }
+      }
+
+      updateCurlFrame(session, curPx, curPy);
+
+      if (t < 1) {
+        state.animRafId = requestAnimationFrame(stepFrame);
+      } else {
+        clearFlipAnimation();
+        if (!isCancel) {
+          state.currentPageIndex = targetIdx;
+        }
+        renderSpread();
+      }
+    };
+
+    state.animRafId = requestAnimationFrame(stepFrame);
+  }
+
+  function goToPageAnimated(zeroBasedPageIdx) {
+    if (!state.isOpen) {
+      openBook(zeroBasedPageIdx);
+      return;
+    }
+    const dir = zeroBasedPageIdx >= state.currentPageIndex ? 'next' : 'prev';
+    animateCurvedTurn(zeroBasedPageIdx, dir, false);
+  }
+
+  function paginateAndRender({
+    preserveEntry = false,
+    targetEntryId = null,
+    preserveKind = null,
+  } = {}) {
+    const prevEntryId = targetEntryId || (preserveEntry ? getActiveEntryId() : null);
+
+    paginateBook();
+
+    if (preserveKind) {
+      const kIdx = state.pages.findIndex((p) => p.kind === preserveKind);
+      if (kIdx !== -1) {
+        state.currentPageIndex =
+          isDesktopSpread() && kIdx % 2 === 1 ? kIdx - 1 : kIdx;
+      }
+    } else if (prevEntryId && state.entryStartPages[prevEntryId]) {
+      const targetIdx = state.entryStartPages[prevEntryId] - 1;
+      state.currentPageIndex =
+        isDesktopSpread() && targetIdx % 2 === 1 ? targetIdx - 1 : targetIdx;
+    }
+
+    renderSpread();
+  }
+
+  function syncCoverInnerPage() {
+    el.coverInnerPageSlot.innerHTML = '';
+    for (const child of el.pageLeft.children) {
+      if (!child.classList.contains('page-corner-curl')) {
+        el.coverInnerPageSlot.appendChild(child.cloneNode(true));
+      }
+    }
+  }
+
+  function hashPinSync(pin) {
+    const raw = `diary2026-brass:${String(pin || '')}`;
+    let h1 = 0x811c9dc5;
+    let h2 = 0x9e3779b9;
+    for (let i = 0; i < raw.length; i += 1) {
+      const ch = raw.charCodeAt(i);
+      h1 ^= ch;
+      h1 = Math.imul(h1, 0x01000193) >>> 0;
+      h2 ^= ch + (i * 17);
+      h2 = Math.imul(h2, 0x85ebca6b) >>> 0;
+    }
+    return `${h1.toString(16).padStart(8, '0')}${h2.toString(16).padStart(8, '0')}`;
+  }
+
+  function updateCoverPadlockUI() {
+    if (!el.coverPadlock) return;
+    const locked = Boolean(state.pinHash);
+    el.coverPadlock.classList.toggle('is-hidden', !locked);
+    el.coverPadlock.classList.toggle('is-unlocked', locked && state.coverUnlockedThisSession);
+    if (el.pinStatusText && el.btnRemovePin) {
+      el.pinStatusText.textContent = locked
+        ? 'Status: Sampul dilindungi PIN'
+        : 'Status: Tidak terkunci';
+      el.btnRemovePin.classList.toggle('is-hidden', !locked);
+    }
+  }
+
+  function promptPinUnlock(onUnlocked) {
+    if (!el.pinUnlockOverlay) {
+      onUnlocked();
+      return;
+    }
+    state.pendingUnlockAction = onUnlocked;
+    el.pinUnlockError.classList.add('is-hidden');
+    el.pinUnlockInput.value = '';
+    el.pinUnlockOverlay.classList.remove('is-hidden');
+    setTimeout(() => el.pinUnlockInput.focus(), 50);
+  }
+
+  function applyGiftModeUI({ showWelcome = false } = {}) {
+    el.html.classList.toggle('is-gift-mode', Boolean(state.giftMode));
+    if (el.btnExitGift) {
+      el.btnExitGift.classList.toggle('is-hidden', !state.giftMode || state.giftUrlForced);
+    }
+    if (el.btnResetSeed) {
+      el.btnResetSeed.classList.toggle('gift-hidden-el', Boolean(state.giftMode));
+    }
+    if (el.importMdInput) {
+      const lbl = el.importMdInput.closest('label');
+      if (lbl) lbl.classList.toggle('gift-hidden-el', Boolean(state.giftMode));
+    }
+    if (el.btnToggleGiftMode) {
+      el.btnToggleGiftMode.textContent = state.giftMode
+        ? 'Matikan Mode Hadiah'
+        : 'Pratinjau Mode Hadiah';
+    }
+    if (showWelcome && state.giftMode && el.giftWelcomeOverlay) {
+      ensureBookHeirloomFields(state.book);
+      const gc = state.book.giftConfig || {};
+      el.giftWelcomeHeading.textContent =
+        gc.heading || 'Untuk Kamu, Tokoh di Balik Halaman Oktober';
+      el.giftWelcomeBody.textContent =
+        gc.greeting ||
+        'Buku kecil ini ditulis diam-diam sepanjang 2026 — tentang jatuh bangun dan rasa syukur.';
+      el.giftWelcomeSender.textContent = gc.sender || '— Riski';
+      el.giftWelcomeOverlay.classList.remove('is-hidden');
+    } else if (el.giftWelcomeOverlay) {
+      el.giftWelcomeOverlay.classList.add('is-hidden');
+    }
+  }
+
+  function openPrivacyModal() {
+    closeTocDrawer();
+    closeMusicPanel();
+    ensureBookHeirloomFields(state.book);
+    updateCoverPadlockUI();
+    el.pinSetupInput.value = '';
+    el.giftHeadingInput.value = state.book.giftConfig.heading || '';
+    el.giftGreetingInput.value = state.book.giftConfig.greeting || '';
+    el.privacyModal.classList.remove('is-hidden');
+  }
+
+  function closePrivacyModal() {
+    if (el.privacyModal) el.privacyModal.classList.add('is-hidden');
+  }
+
+  /* Reading Desk Atmosphere Layer */
+  let atmoParticles = [];
+  let atmoCanvasSize = { w: 0, h: 0 };
+
+  function resolveAtmosphereSeason() {
+    const slot = resolveLocalSlotForPageIndex(state.currentPageIndex) || 'pembuka-2026';
+    const leftPage = state.pages[state.currentPageIndex];
+    if (leftPage && leftPage.kind === 'time-capsule') return 'stars';
+    if (slot === 'april-2026' || slot === 'untuk-kamu-2026' || slot === 'terima-kasih-oktober-2026') {
+      return 'leaves';
+    }
+    if (slot === 'oktober-telepon' || slot === 'pembuka-2026' || state.rainEnabled) {
+      return 'rain';
+    }
+    if (slot === 'desember-2026' || slot === 'desember-kesempatan-2026') {
+      return 'stars';
+    }
+    return 'dusk';
+  }
+
+  function seedAtmosphereParticles(season, w, h) {
+    const count = season === 'rain' ? 30 : season === 'leaves' ? 14 : 22;
+    const list = [];
+    for (let i = 0; i < count; i += 1) {
+      list.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: season === 'rain' ? -0.45 : (Math.random() - 0.5) * 0.35,
+        vy:
+          season === 'rain'
+            ? 3.2 + Math.random() * 2.2
+            : season === 'leaves'
+            ? 0.4 + Math.random() * 0.45
+            : -0.18 - Math.random() * 0.25,
+        size:
+          season === 'rain'
+            ? 10 + Math.random() * 12
+            : season === 'leaves'
+            ? 4.5 + Math.random() * 3.5
+            : 1.5 + Math.random() * 2.2,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.22 + Math.random() * 0.42,
+      });
+    }
+    atmoParticles = list;
+  }
+
+  function syncAtmosphereWithSpread() {
+    const nextSeason = resolveAtmosphereSeason();
+    if (nextSeason !== state.atmosphereSeason) {
+      state.atmosphereSeason = nextSeason;
+      if (atmoCanvasSize.w > 0) {
+        seedAtmosphereParticles(nextSeason, atmoCanvasSize.w, atmoCanvasSize.h);
+      }
+    }
+  }
+
+  function startAtmosphereLoop() {
+    const canvas = el.deskAtmosphereCanvas;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const resize = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      canvas.width = Math.floor(w * dpr);
+      canvas.height = Math.floor(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      atmoCanvasSize = { w, h };
+      seedAtmosphereParticles(state.atmosphereSeason, w, h);
+    };
+    resize();
+    window.addEventListener('resize', resize);
+
+    let lastTick = 0;
+    const tick = (ts) => {
+      state.atmosphereRafId = requestAnimationFrame(tick);
+      if (!state.atmosphereEnabled || prefersReducedMotion() || document.hidden) {
+        return;
+      }
+      if (ts - lastTick < 32) return;
+      lastTick = ts;
+
+      const { w, h } = atmoCanvasSize;
+      if (!w || !h) return;
+      ctx.clearRect(0, 0, w, h);
+
+      const isNight = state.theme === 'lamp';
+      const season = state.atmosphereSeason;
+
+      for (const p of atmoParticles) {
+        p.phase += 0.03;
+        p.x += p.vx + (season === 'leaves' ? Math.sin(p.phase) * 0.45 : 0);
+        p.y += p.vy;
+
+        if (p.y > h + 20) p.y = -18;
+        if (p.y < -20) p.y = h + 18;
+        if (p.x > w + 20) p.x = -18;
+        if (p.x < -20) p.x = w + 18;
+
+        ctx.save();
+        if (season === 'rain') {
+          ctx.strokeStyle = isNight
+            ? `rgba(210, 224, 240, ${p.alpha * 0.42})`
+            : `rgba(110, 128, 146, ${p.alpha * 0.36})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - 3, p.y + p.size);
+          ctx.stroke();
+        } else if (season === 'leaves') {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(Math.sin(p.phase) * 0.65);
+          ctx.fillStyle = isNight
+            ? `rgba(202, 162, 114, ${p.alpha * 0.52})`
+            : `rgba(148, 116, 78, ${p.alpha * 0.48})`;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.46, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (season === 'stars') {
+          const glow = p.alpha * (0.55 + 0.45 * Math.sin(p.phase * 1.4));
+          ctx.fillStyle = isNight
+            ? `rgba(246, 212, 140, ${glow})`
+            : `rgba(168, 122, 66, ${glow * 0.72})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = isNight
+            ? `rgba(232, 198, 144, ${p.alpha * 0.45})`
+            : `rgba(148, 118, 84, ${p.alpha * 0.38})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    };
+    state.atmosphereRafId = requestAnimationFrame(tick);
+  }
+
+  function openBook(targetPageIdx = 0, withCoverSwing = true) {
+    if (state.isCoverAnimating) return;
+    if (state.pinHash && !state.coverUnlockedThisSession) {
+      promptPinUnlock(() => openBook(targetPageIdx, withCoverSwing));
+      return;
+    }
+    if (state.isOpen) {
+      goToPageAnimated(targetPageIdx);
+      return;
+    }
+
+    if (!state.pages.length) {
+      paginateBook();
+    }
+    const desktop = isDesktopSpread();
+    let idx = Math.max(0, Math.min(targetPageIdx, Math.max(0, state.pages.length - 1)));
+    if (desktop && idx % 2 === 1) idx -= 1;
+    state.currentPageIndex = idx;
+    state.localUserPaused = false;
+    state.localServerBlocked = false;
+    renderSpread();
+    syncLocalMp3ForPageIndex(idx, { isBookOpen: true });
+
+    syncCoverInnerPage();
+    el.coverActions.classList.add('is-hidden');
+    el.pageNav.classList.remove('is-hidden');
+    el.btnCoverToggle.setAttribute('aria-label', 'Tutup buku dan lihat sampul');
+    el.btnCoverToggle.querySelector('.tool-label').textContent = 'Sampul';
+
+    playPaperTurnSound();
+    if (withCoverSwing && !prefersReducedMotion()) {
+      state.isCoverAnimating = true;
+      el.coverBookCard.classList.remove('is-settled-open');
+      el.bookView.classList.add('is-cover-animating');
+      void el.bookShell.offsetWidth;
+
+      el.bookView.classList.remove('is-closed');
+      el.coverBookCard.classList.add('is-open-angle');
+
+      const waitMs = desktop ? 880 : 700;
+      setTimeout(() => {
+        state.isCoverAnimating = false;
+        state.isOpen = true;
+        el.bookView.classList.remove('is-cover-animating');
+        el.coverBookCard.classList.add('is-settled-open');
+      }, waitMs);
+    } else {
+      state.isOpen = true;
+      el.bookView.classList.remove('is-closed', 'is-cover-animating');
+      el.coverBookCard.classList.add('is-open-angle', 'is-settled-open');
+    }
+  }
+
+  function closeToCover(withCoverSwing = true) {
+    if (state.isCoverAnimating || !state.isOpen) return;
+    clearFlipAnimation();
+    syncLocalMp3ForPageIndex(0, { isBookOpen: false });
+    state.localUserPaused = false;
+    if (state.ambientPlaying) {
+      stopAmbientMusic();
+    }
+    syncCoverInnerPage();
+    renderCoverStats();
+
+    el.pageNav.classList.add('is-hidden');
+    el.coverActions.classList.remove('is-hidden');
+
+    if (withCoverSwing && !prefersReducedMotion()) {
+      const desktop = isDesktopSpread();
+      state.isCoverAnimating = true;
+      state.isOpen = false;
+
+      el.coverBookCard.style.transition = 'none';
+      el.coverBookCard.classList.remove('is-settled-open');
+      el.coverBookCard.classList.add('is-open-angle');
+      el.bookView.classList.add('is-cover-animating');
+      void el.coverBookCard.offsetWidth;
+      el.coverBookCard.style.transition = '';
+
+      playPaperTurnSound();
+      el.bookView.classList.add('is-closed');
+      el.coverBookCard.classList.remove('is-open-angle');
+
+      const waitMs = desktop ? 880 : 700;
+      setTimeout(() => {
+        state.isCoverAnimating = false;
+        el.bookView.classList.remove('is-cover-animating');
+        state.currentPageIndex = 0;
+        renderSpread();
+      }, waitMs);
+    } else {
+      state.isOpen = false;
+      el.bookView.classList.add('is-closed');
+      el.bookView.classList.remove('is-cover-animating');
+      el.coverBookCard.classList.remove('is-open-angle', 'is-settled-open');
+      state.currentPageIndex = 0;
+      renderSpread();
+    }
+  }
+
+  function flipNext() {
+    if (!state.isOpen) {
+      openBook(0, true);
+      return;
+    }
+    const step = isDesktopSpread() ? 2 : 1;
+    if (state.currentPageIndex + step < state.pages.length) {
+      animateCurvedTurn(state.currentPageIndex + step, 'next', false);
+    }
+  }
+
+  function flipPrev() {
+    if (!state.isOpen) return;
+    const step = isDesktopSpread() ? 2 : 1;
+    if (state.currentPageIndex - step >= 0) {
+      animateCurvedTurn(state.currentPageIndex - step, 'prev', false);
+    } else if (state.currentPageIndex > 0) {
+      animateCurvedTurn(0, 'prev', false);
+    }
+  }
+
+  function jumpToEntry(entryId) {
+    closeTocDrawer();
+    if (!state.pages.length) {
+      paginateBook();
+    }
+    const startPage = state.entryStartPages[entryId];
+    if (!state.isOpen) {
+      const targetIdx = startPage ? startPage - 1 : 0;
+      openBook(targetIdx, true);
+      return;
+    }
+
+    if (startPage) {
+      const targetIdx = startPage - 1;
+      const dir = targetIdx >= state.currentPageIndex ? 'next' : 'prev';
+      animateCurvedTurn(targetIdx, dir, false);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Table of Contents & Search Drawer
+     ------------------------------------------------------------------------ */
+
+  function openTocDrawer() {
+    if (!state.pages.length && state.isOpen) {
+      paginateBook();
+    }
+    renderTocDrawer();
+    el.tocBackdrop.classList.remove('is-hidden');
+    el.tocDrawer.classList.add('is-open');
+    el.tocDrawer.setAttribute('aria-hidden', 'false');
+    el.btnToc.setAttribute('aria-expanded', 'true');
+    setTimeout(() => el.tocSearchInput.focus(), 120);
+  }
+
+  function closeTocDrawer() {
+    el.tocDrawer.classList.remove('is-open');
+    el.tocBackdrop.classList.add('is-hidden');
+    el.tocDrawer.setAttribute('aria-hidden', 'true');
+    el.btnToc.setAttribute('aria-expanded', 'false');
+    state.resetArmed = false;
+    el.btnResetSeed.textContent = 'Pulihkan Asli';
+  }
+
+  function renderTocDrawer() {
+    el.tocMoodFilters.innerHTML = '';
+    const filterOptions = ['Semua', ...MOODS];
+    for (const mood of filterOptions) {
+      const pill = document.createElement('button');
+      pill.type = 'button';
+      pill.className = 'filter-pill';
+      if (state.activeMoodFilter === mood) pill.classList.add('is-active');
+      pill.textContent = mood;
+      pill.addEventListener('click', () => {
+        state.activeMoodFilter = mood;
+        renderTocDrawer();
+      });
+      el.tocMoodFilters.appendChild(pill);
+    }
+
+    const query = state.searchQuery.trim().toLowerCase();
+    const filtered = state.book.entries.filter((entry) => {
+      const matchesMood =
+        state.activeMoodFilter === 'Semua' || entry.mood === state.activeMoodFilter;
+      if (!matchesMood) return false;
+      if (!query) return true;
+      const epiText = entry.epigraph
+        ? `${entry.epigraph.quote} ${entry.epigraph.author} ${entry.epigraph.book}`
+        : '';
+      const hay = `${entry.title} ${entry.chapterTag} ${entry.dateDisplay} ${epiText} ${entry.content}`.toLowerCase();
+      return hay.includes(query);
+    });
+
+    el.tocList.innerHTML = '';
+    if (filtered.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'drawer-empty';
+      empty.textContent = 'Tidak ada catatan yang cocok dengan pencarianmu.';
+      el.tocList.appendChild(empty);
+      return;
+    }
+
+    const activeId = getActiveEntryId();
+    for (const entry of filtered) {
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'drawer-entry-card';
+      if (entry.id === activeId && state.isOpen) {
+        card.classList.add('is-current');
+      }
+
+      const top = document.createElement('div');
+      top.className = 'drawer-entry-top';
+      const pageNum = state.entryStartPages[entry.id]
+        ? `Hal. ${state.entryStartPages[entry.id]}`
+        : `${formatNumberId(countWords(entry.content))} kata`;
+      top.innerHTML = `<span>${escapeHtml(
+        entry.chapterTag || 'Catatan'
+      )} · ${escapeHtml(
+        entry.dateDisplay || formatIndonesianDate(entry.date)
+      )}</span><span>${escapeHtml(pageNum)}</span>`;
+
+      const title = document.createElement('h3');
+      title.className = 'drawer-entry-title';
+      title.textContent = entry.title;
+
+      const snippet = document.createElement('p');
+      snippet.className = 'drawer-entry-snippet';
+      snippet.textContent = entry.content
+        .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
+        .replace(/[#>*_`-]+/g, '')
+        .trim();
+
+      card.appendChild(top);
+      card.appendChild(title);
+      card.appendChild(snippet);
+      card.addEventListener('click', () => jumpToEntry(entry.id));
+      el.tocList.appendChild(card);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Diary Writing & Editing Sheet
+     ------------------------------------------------------------------------ */
+
+  function renderMoodPicker(selectedMood) {
+    el.moodPicker.innerHTML = '';
+    for (const mood of MOODS) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mood-pill';
+      if (mood === selectedMood) btn.classList.add('is-selected');
+      btn.setAttribute('role', 'radio');
+      btn.setAttribute('aria-checked', mood === selectedMood ? 'true' : 'false');
+      btn.textContent = mood;
+      btn.addEventListener('click', () => renderMoodPicker(mood));
+      el.moodPicker.appendChild(btn);
+    }
+  }
+
+  function getSelectedMood() {
+    const active = el.moodPicker.querySelector('.mood-pill.is-selected');
+    return active ? active.textContent : 'Reflektif';
+  }
+
+  function updateEditorWordCount() {
+    const wc = countWords(el.inputContent.value);
+    el.editorWordCount.textContent = `${formatNumberId(wc)} kata`;
+  }
+
+  function insertTextAtCursor(blockText, toastMsg) {
+    const ta = el.inputContent;
+    const start = ta.selectionStart ?? ta.value.length;
+    const end = ta.selectionEnd ?? ta.value.length;
+    const before = ta.value.slice(0, start);
+    const after = ta.value.slice(end);
+    const prefix = before && !before.endsWith('\n\n') ? (before.endsWith('\n') ? '\n' : '\n\n') : '';
+    const suffix = after && !after.startsWith('\n\n') ? (after.startsWith('\n') ? '\n' : '\n\n') : '\n\n';
+
+    ta.value = `${before}${prefix}${blockText}${suffix}${after}`;
+    const newCursorPos = before.length + prefix.length + blockText.length + suffix.length;
+    ta.focus();
+    ta.setSelectionRange(newCursorPos, newCursorPos);
+    updateEditorWordCount();
+    saveDraftIfNew();
+    showToast(toastMsg);
+  }
+
+  function insertQuotePresetIntoEditor() {
+    const idx = parseInt(el.quotePresetSelect.value, 10) || 0;
+    const preset = QUOTE_PRESETS[idx] || QUOTE_PRESETS[0];
+    const block = `Di tengah perasaan itu, aku teringat pada sebaris kalimat dari sebuah buku:\n\n> "${preset.quote}"\n> — ${preset.author}, *${preset.book}*`;
+    insertTextAtCursor(block, `Kutipan ${preset.author} disisipkan.`);
+  }
+
+  function insertSketchPresetIntoEditor() {
+    const idx = parseInt(el.sketchPresetSelect.value, 10) || 0;
+    const sketch = SKETCH_PRESETS[idx] || SKETCH_PRESETS[0];
+    const block = `![${sketch.alt}](${sketch.src})`;
+    insertTextAtCursor(block, 'Sketsa pensil disisipkan.');
+  }
+
+  const PHOTO_PRESETS = [
+    { src: 'photos/prolog-riski-jaket.jpg', caption: 'Riski, di sela hari-hari awal tahun yang diam-diam kujalani' },
+    { src: 'photos/prolog-mata-monokrom.jpg', caption: 'Tatapan sunyi yang masih mencari alasan untuk kembali berbinar' },
+    { src: 'photos/agustus-kse-tangga.jpg', caption: 'Langkah bersama di tangga kampus bersama keluarga KSE UINSU' },
+    { src: 'photos/agustus-kse-tiga-sahabat.jpg', caption: 'Bersama saudara seperjuangan di rumah kedua PKSE UINSU' },
+    { src: 'photos/agustus-kse-aula.jpg', caption: 'Riuh hangat keluarga besar PKSE UINSU — tempat pulang kedua' },
+    { src: 'photos/oktober-kse-raker.jpg', caption: 'Suasana Upgrading & Rapat Kerja PKSE UINSU, titik awal semuanya' },
+    { src: 'photos/oktober-kse-raker-ramai.jpg', caption: 'Kebersamaan di kegiatan KSE hari itu — saat perhatianku mulai tertambat' },
+    { src: 'photos/oktober-bioskop-mieayam.jpg', caption: 'Seporsi Mie Ayam Sebelum Mati di layar bioskop — sore yang tak terlupakan' },
+    { src: 'photos/oktober-lampu-rotan.jpg', caption: 'Hangat cahaya malam itu — kenangan sederhana yang terasa begitu indah' },
+    { src: 'photos/wanita-spesial-batik.jpg', caption: 'Tak pernah ada foto kita berdua — hanya potret dari arsip KSE ini yang kusimpan baik-baik' },
+    { src: 'photos/desember-kucing-tidur.jpg', caption: 'Teman sunyi di malam-malam Desember — tenang, hangat, dan apa adanya' },
+    { src: 'photos/wanita-spesial-blazer.jpg', caption: 'Sosok spesial di balik cerita — tetap kudamba dan kusebut baik-baik dalam doa' },
+  ];
+
+  function resolveImageAssetUrl(src) {
+    if (!src) return '';
+    return (
+      (window.DIARY_PHOTO_ASSETS && window.DIARY_PHOTO_ASSETS[src]) ||
+      (state.book && state.book.uploadedPhotos && state.book.uploadedPhotos[src]) ||
+      (window.DIARY_SKETCH_ASSETS && window.DIARY_SKETCH_ASSETS[src]) ||
+      src
+    );
+  }
+
+  function openPhotoLightbox(src, caption, style) {
+    if (!el.photoLightbox || !src) return;
+    const resolved = resolveImageAssetUrl(src);
+    el.lightboxImg.src = resolved;
+    el.lightboxImg.alt = caption || 'Potret Kenangan';
+    el.lightboxFrame.className = `lightbox-frame is-style-${style || 'warm'}`;
+    el.lightboxCaption.textContent = caption || '';
+    el.lightboxCaption.classList.toggle('is-hidden', !caption);
+    el.photoLightbox.classList.remove('is-hidden');
+  }
+
+  function closePhotoLightbox() {
+    if (!el.photoLightbox) return;
+    el.photoLightbox.classList.add('is-hidden');
+    el.lightboxImg.src = '';
+  }
+
+  function insertPhotoPresetIntoEditor() {
+    const idx = parseInt(el.photoPresetSelect.value, 10) || 0;
+    const preset = PHOTO_PRESETS[idx] || PHOTO_PRESETS[0];
+    const style = (el.photoStyleSelect && el.photoStyleSelect.value) || 'warm';
+    const customCap = el.photoCaptionInput ? el.photoCaptionInput.value.trim() : '';
+    const caption = (customCap || preset.caption).replace(/[\]|()]/g, '');
+    const block = `![polaroid:${style}|${caption}](${preset.src})`;
+    insertTextAtCursor(block, 'Foto Polaroid disisipkan ke catatan.');
+  }
+
+  function convertCanvasToPencilSketch(canvas, ctx, w, h) {
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const data = imgData.data;
+    const total = w * h;
+    const gray = new Float32Array(total);
+    for (let i = 0; i < total; i += 1) {
+      const p = i * 4;
+      gray[i] = (0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2]) / 255;
+    }
+
+    // Fast separable box blur on inverted luminance for Color-Dodge pencil strokes
+    const rad = 7;
+    const tmp = new Float32Array(total);
+    const blur = new Float32Array(total);
+    for (let y = 0; y < h; y += 1) {
+      const rowOff = y * w;
+      for (let x = 0; x < w; x += 1) {
+        let sum = 0;
+        let cnt = 0;
+        const x0 = Math.max(0, x - rad);
+        const x1 = Math.min(w - 1, x + rad);
+        for (let k = x0; k <= x1; k += 1) {
+          sum += 1 - gray[rowOff + k];
+          cnt += 1;
+        }
+        tmp[rowOff + x] = sum / cnt;
+      }
+    }
+    for (let x = 0; x < w; x += 1) {
+      for (let y = 0; y < h; y += 1) {
+        let sum = 0;
+        let cnt = 0;
+        const y0 = Math.max(0, y - rad);
+        const y1 = Math.min(h - 1, y + rad);
+        for (let k = y0; k <= y1; k += 1) {
+          sum += tmp[k * w + x];
+          cnt += 1;
+        }
+        blur[y * w + x] = sum / cnt;
+      }
+    }
+
+    for (let y = 0; y < h; y += 1) {
+      const ny = (y - h * 0.5) / (h * 0.5);
+      for (let x = 0; x < w; x += 1) {
+        const idx = y * w + x;
+        const nx = (x - w * 0.5) / (w * 0.5);
+        const g = gray[idx];
+        const b = blur[idx];
+        const dodge = Math.min(1, g / Math.max(0.08, 1 - b * 0.96));
+        let sketchVal = Math.pow(dodge, 2.2);
+
+        // Airy diagonal 2B shading for darker shadows only
+        if (g < 0.42) {
+          const hatch = 0.5 + 0.5 * Math.sin((0.74 * x + 0.67 * y) * 1.35);
+          const shW = Math.min(1, (0.42 - g) / 0.36);
+          const shade = 1 - shW * (0.06 + (1 - hatch) * 0.26);
+          sketchVal = Math.min(sketchVal, shade);
+        }
+        if (sketchVal > 0.94) sketchVal = 1;
+
+        const radDist = Math.sqrt(nx * nx + ny * ny);
+        const vig = Math.max(0, Math.min(1, (radDist - 0.72) / 0.3));
+        const vigS = vig * vig * (3 - 2 * vig);
+        const finalV = sketchVal * (1 - vigS) + vigS;
+
+        const p = idx * 4;
+        data[p] = Math.round(finalV * 255);
+        data[p + 1] = Math.round(Math.pow(finalV, 1.01) * 255);
+        data[p + 2] = Math.round(Math.pow(finalV, 1.025) * 255);
+        data[p + 3] = 255;
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+  }
+
+  function handlePhotoUploadFile(file) {
+    if (!file || !file.type || !file.type.startsWith('image/')) {
+      showToast('Pilih file gambar (.jpg, .png, .webp).');
+      return;
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const maxSide = 760;
+        const scale = Math.min(1, maxSide / Math.max(img.width, img.height, 1));
+        const nw = Math.max(1, Math.round(img.width * scale));
+        const nh = Math.max(1, Math.round(img.height * scale));
+        const canvas = document.createElement('canvas');
+        canvas.width = nw;
+        canvas.height = nh;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, nw, nh);
+        ctx.drawImage(img, 0, 0, nw, nh);
+        convertCanvasToPencilSketch(canvas, ctx, nw, nh);
+        const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+        const key = `upload://photo-${Date.now().toString(36)}.jpg`;
+        if (!state.book.uploadedPhotos || typeof state.book.uploadedPhotos !== 'object') {
+          state.book.uploadedPhotos = {};
+        }
+        state.book.uploadedPhotos[key] = dataUrl;
+        const style = (el.photoStyleSelect && el.photoStyleSelect.value) || 'sketch';
+        const customCap = el.photoCaptionInput ? el.photoCaptionInput.value.trim() : '';
+        const fallbackCap = file.name.replace(/\.[^.]+$/, '').slice(0, 60) || 'Sketsa momen 2026';
+        const caption = (customCap || fallbackCap).replace(/[\]|()]/g, '');
+        insertTextAtCursor(`![polaroid:${style}|${caption}](${key})`, 'Foto diubah jadi sketsa pensil & disisipkan.');
+      };
+      img.onerror = () => showToast('Format gambar tidak dapat dibaca browser. Gunakan JPG/PNG.');
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function openEditorModal(entryId = null) {
+    closeTocDrawer();
+    state.editingId = entryId;
+    el.deleteConfirmStep.classList.add('is-hidden');
+    el.btnDeleteEntry.classList.remove('is-hidden');
+
+    if (entryId) {
+      const entry = state.book.entries.find((e) => e.id === entryId);
+      if (!entry) return;
+      el.editorKicker.textContent = 'Sunting Lembar Diary';
+      el.editorModalTitle.textContent = 'Perbarui Catatan';
+      el.inputTitle.value = entry.title;
+      el.inputDate.value = entry.date || todayIsoLocal();
+      el.inputChapter.value = entry.chapterTag || '';
+      el.inputContent.value = entry.content || '';
+      renderMoodPicker(entry.mood || 'Reflektif');
+      el.deleteConfirmGroup.classList.remove('is-hidden');
+    } else {
+      el.editorKicker.textContent = 'Lembar Catatan Baru';
+      el.editorModalTitle.textContent = 'Tulis di Buku Diary';
+
+      let draft = null;
+      try {
+        draft = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      } catch {
+        draft = null;
+      }
+
+      const isoToday = todayIsoLocal();
+      const monthName = MONTHS_ID[parseInt(isoToday.split('-')[1], 10) - 1] || 'Catatan';
+
+      el.inputTitle.value = (draft && draft.title) || '';
+      el.inputDate.value = (draft && draft.date) || isoToday;
+      el.inputChapter.value = (draft && draft.chapterTag) || monthName;
+      el.inputContent.value = (draft && draft.content) || '';
+      renderMoodPicker((draft && draft.mood) || 'Tenang');
+      el.deleteConfirmGroup.classList.add('is-hidden');
+    }
+
+    updateEditorWordCount();
+    el.editorModal.classList.remove('is-hidden');
+    setTimeout(() => {
+      if (!el.inputTitle.value) el.inputTitle.focus();
+      else el.inputContent.focus();
+    }, 60);
+  }
+
+  function closeEditorModal() {
+    el.editorModal.classList.add('is-hidden');
+    state.editingId = null;
+  }
+
+  function saveDraftIfNew() {
+    if (state.editingId) return;
+    try {
+      const draft = {
+        title: el.inputTitle.value,
+        date: el.inputDate.value,
+        chapterTag: el.inputChapter.value,
+        mood: getSelectedMood(),
+        content: el.inputContent.value,
+      };
+      if (draft.title || draft.content) {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+      } else {
+        localStorage.removeItem(DRAFT_KEY);
+      }
+    } catch {
+      // Ignore draft storage error
+    }
+  }
+
+  async function handleEditorSubmit(e) {
+    e.preventDefault();
+    const title = el.inputTitle.value.trim();
+    const date = el.inputDate.value || todayIsoLocal();
+    const chapterTag = el.inputChapter.value.trim() || 'Catatan';
+    const mood = getSelectedMood();
+    const content = el.inputContent.value.trim();
+
+    if (!title || !content) {
+      showToast('Judul dan isi catatan tidak boleh kosong.');
+      return;
+    }
+
+    let targetId = state.editingId;
+    const dateDisplay = formatIndonesianDate(date);
+
+    if (state.editingId) {
+      const idx = state.book.entries.findIndex((item) => item.id === state.editingId);
+      if (idx !== -1) {
+        state.book.entries[idx] = {
+          ...state.book.entries[idx],
+          title,
+          date,
+          dateDisplay:
+            state.book.entries[idx].date === date && state.book.entries[idx].dateDisplay
+              ? state.book.entries[idx].dateDisplay
+              : dateDisplay,
+          chapterTag,
+          mood,
+          content,
+        };
+      }
+    } else {
+      targetId = slugifyId(title);
+      state.book.entries.push({
+        id: targetId,
+        title,
+        chapterTag,
+        date,
+        dateDisplay,
+        mood,
+        isSeed: false,
+        content,
+      });
+      localStorage.removeItem(DRAFT_KEY);
+    }
+
+    await persistBook();
+    closeEditorModal();
+
+    paginateBook();
+    if (!state.isOpen) {
+      const targetIdx = state.entryStartPages[targetId]
+        ? state.entryStartPages[targetId] - 1
+        : 0;
+      openBook(targetIdx, true);
+    } else {
+      paginateAndRender({ targetEntryId: targetId });
+    }
+
+    showToast('Catatan berhasil disimpan ke buku.');
+  }
+
+  async function handleDeleteEntry() {
+    if (!state.editingId) return;
+    state.book.entries = state.book.entries.filter((e) => e.id !== state.editingId);
+
+    if (state.book.entries.length === 0) {
+      state.book.entries = cloneData(seedBook.entries);
+      showToast('Buku tidak boleh kosong; catatan awal dipulihkan.');
+    } else {
+      showToast('Catatan telah dihapus dari buku.');
+    }
+
+    await persistBook();
+    closeEditorModal();
+
+    if (state.isOpen) {
+      paginateAndRender();
+      if (state.currentPageIndex >= state.pages.length) {
+        state.currentPageIndex = Math.max(0, state.pages.length - 1);
+      }
+      renderSpread();
+    } else {
+      paginateAndRender();
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Markdown (.md) Export & Import
+     ------------------------------------------------------------------------ */
+
+  function generateMarkdownDocument() {
+    const lines = [];
+    const editionSuffix = state.book.edition ? ` — ${state.book.edition}` : '';
+    lines.push(`# ${state.book.bookTitle || 'DIARY 2026'}${editionSuffix}`);
+    lines.push('');
+    if (state.book.subtitle) {
+      lines.push(`> *${state.book.subtitle}*`);
+      lines.push('');
+    }
+    if (state.book.flyleafQuote && state.book.flyleafQuote.quote) {
+      lines.push(
+        `> "${state.book.flyleafQuote.quote}"\n> — ${state.book.flyleafQuote.author}, *${state.book.flyleafQuote.book}*`
+      );
+      lines.push('');
+    }
+    lines.push(`**${state.book.author || 'Riski'} · ${formatIndonesianDate(todayIsoLocal())}**`);
+    lines.push('');
+    lines.push('---');
+    lines.push('');
+
+    state.book.entries.forEach((entry, index) => {
+      lines.push(`## ${entry.title}`);
+      lines.push('');
+      if (entry.dateDisplay || entry.mood) {
+        lines.push(`*${entry.dateDisplay || ''}${entry.mood ? ` · ${entry.mood}` : ''}*`);
+        lines.push('');
+      }
+      if (entry.epigraph && entry.epigraph.quote) {
+        lines.push(
+          `> "${entry.epigraph.quote}"\n> — ${entry.epigraph.author}, *${entry.epigraph.book}*`
+        );
+        lines.push('');
+      }
+      lines.push(entry.content.trim());
+      lines.push('');
+      if (index < state.book.entries.length - 1) {
+        lines.push('---');
+        lines.push('');
+      }
+    });
+
+    return lines.join('\n');
+  }
+
+  function exportMarkdownFile() {
+    const md = generateMarkdownDocument();
+    const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'diary-2026-ebook-riski.md';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast('File diary-2026-ebook-riski.md diunduh.');
+  }
+
+  async function importMarkdownFile(file) {
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const rawLines = text.replace(/\r\n/g, '\n').split('\n');
+      const parsedEntries = [];
+      let current = null;
+      let passedHeader = false;
+
+      for (const line of rawLines) {
+        if (
+          !passedHeader &&
+          (line.startsWith('# ') || line.startsWith('> ') || line.startsWith('**'))
+        ) {
+          continue;
+        }
+        if (!passedHeader && line.trim() === '---') {
+          passedHeader = true;
+          continue;
+        }
+        passedHeader = true;
+
+        if (line.startsWith('## ')) {
+          if (current) parsedEntries.push(current);
+          const heading = line.slice(3).trim();
+          const tag = heading.split(/\s*[—-]\s*/)[0] || 'Catatan';
+          current = {
+            id: slugifyId(heading),
+            title: heading,
+            chapterTag: tag.charAt(0).toUpperCase() + tag.slice(1).toLowerCase(),
+            date: todayIsoLocal(),
+            dateDisplay: formatIndonesianDate(todayIsoLocal()),
+            mood: 'Reflektif',
+            isSeed: false,
+            lines: [],
+          };
+        } else {
+          if (!current) {
+            current = {
+              id: 'pembuka-impor',
+              title: 'PROLOG — TENTANG TAHUN YANG TERASA HAMBAR',
+              chapterTag: 'Pembuka',
+              date: todayIsoLocal(),
+              dateDisplay: formatIndonesianDate(todayIsoLocal()),
+              mood: 'Reflektif',
+              isSeed: false,
+              lines: [],
+            };
+          }
+          current.lines.push(line);
+        }
+      }
+      if (current) parsedEntries.push(current);
+
+      const finalized = parsedEntries
+        .map((e) => ({
+          id: e.id,
+          title: e.title,
+          chapterTag: e.chapterTag,
+          date: e.date,
+          dateDisplay: e.dateDisplay,
+          mood: e.mood,
+          isSeed: false,
+          content: e.lines.join('\n').replace(/\n*---\s*$/, '').trim(),
+        }))
+        .filter((e) => e.content.length > 0);
+
+      if (finalized.length === 0) {
+        showToast('Tidak ditemukan catatan yang dapat diimpor.');
+        return;
+      }
+
+      state.book.entries = finalized;
+      await persistBook();
+      closeTocDrawer();
+      state.currentPageIndex = 0;
+      paginateAndRender();
+      showToast(`Berhasil mengimpor ${finalized.length} catatan dari Markdown.`);
+    } catch {
+      showToast('Gagal membaca file Markdown.');
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Event Bindings (Live Pointer Drag Curl, Click-to-Turn, Corner Peel)
+     ------------------------------------------------------------------------ */
+
+  function hasTextSelection() {
+    const sel = window.getSelection ? window.getSelection().toString() : '';
+    return sel.trim().length > 0;
+  }
+
+  function bindSpreadPointerCurl() {
+    let drag = null;
+
+    const resetDrag = () => {
+      drag = null;
+      el.bookSpread.classList.remove('is-dragging');
+    };
+
+    el.bookSpread.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 || !state.isOpen || state.isFlipping) return;
+      if (
+        e.target.closest(
+          'button, a, input, textarea, select, [data-lightbox-src], .diary-sketch, .diary-polaroid, .timeline-node, .time-capsule-card'
+        )
+      ) {
+        return;
+      }
+
+      const rect = el.bookSpread.getBoundingClientRect();
+      const desktop = isDesktopSpread();
+      const relX = e.clientX - rect.left;
+      const relY = e.clientY - rect.top;
+      const H = rect.height;
+      const W = desktop ? rect.width / 2 : rect.width;
+      const step = desktop ? 2 : 1;
+
+      const targetNext =
+        state.currentPageIndex + step < state.pages.length
+          ? state.currentPageIndex + step
+          : null;
+      let targetPrev = null;
+      if (state.currentPageIndex - step >= 0) {
+        targetPrev = state.currentPageIndex - step;
+      } else if (state.currentPageIndex > 0) {
+        targetPrev = 0;
+      }
+
+      let tapDirection = null;
+      if (desktop) {
+        tapDirection = relX >= W ? 'next' : 'prev';
+      } else if (relX < W * 0.22) {
+        tapDirection = 'prev';
+      } else if (relX > W * 0.78) {
+        tapDirection = 'next';
+      }
+
+      drag = {
+        pointerId: e.pointerId,
+        startClientX: e.clientX,
+        startClientY: e.clientY,
+        relX,
+        relY,
+        cy: relY < H * 0.42 ? 0 : H,
+        direction: tapDirection || 'next',
+        tapDirection,
+        targetIdx: tapDirection === 'prev' ? targetPrev : targetNext,
+        targetNext,
+        targetPrev,
+        desktop,
+        rect,
+        W,
+        H,
+        active: false,
+        aborted: false,
+        session: null,
+        lastPx: W,
+        lastPy: relY < H * 0.42 ? 0 : H,
+        lastProgress: 0,
+        lastX: e.clientX,
+        lastTime: performance.now(),
+        vx: 0,
+      };
+    });
+
+    el.bookSpread.addEventListener('pointermove', (e) => {
+      if (!drag || e.pointerId !== drag.pointerId || drag.aborted) return;
+
+      const dx = e.clientX - drag.startClientX;
+      const dy = e.clientY - drag.startClientY;
+
+      if (!drag.active) {
+        const dist = Math.hypot(dx, dy);
+        if (dist < 8) return;
+
+        // Abort curl if user intends a vertical scroll gesture
+        if (Math.abs(dy) > Math.abs(dx) * 1.35) {
+          drag.aborted = true;
+          return;
+        }
+
+        if (prefersReducedMotion()) {
+          drag.aborted = true;
+          return;
+        }
+
+        // On mobile portrait, swipe left anywhere -> next page; swipe right anywhere -> prev page
+        const resolvedDir = drag.desktop
+          ? drag.relX >= drag.W
+            ? 'next'
+            : 'prev'
+          : dx < 0
+          ? 'next'
+          : 'prev';
+        const resolvedTarget =
+          resolvedDir === 'next' ? drag.targetNext : drag.targetPrev;
+        if (resolvedTarget === null) {
+          drag.aborted = true;
+          return;
+        }
+
+        drag.direction = resolvedDir;
+        drag.targetIdx = resolvedTarget;
+        drag.lastPx = resolvedDir === 'next' ? drag.W : 0;
+        drag.active = true;
+        state.isFlipping = true;
+        el.bookSpread.classList.add('is-dragging');
+        if (window.getSelection) {
+          try {
+            window.getSelection().removeAllRanges();
+          } catch {}
+        }
+        try {
+          el.bookSpread.setPointerCapture(e.pointerId);
+        } catch {}
+
+        playPaperTurnSound();
+        drag.session = beginCurlSession(drag.targetIdx, drag.direction, drag.cy);
+      }
+
+      const now = performance.now();
+      const dt = Math.max(1, now - drag.lastTime);
+      drag.vx = (e.clientX - drag.lastX) / dt;
+      drag.lastX = e.clientX;
+      drag.lastTime = now;
+
+      let rawPx;
+      if (drag.desktop && drag.direction === 'next') {
+        rawPx = e.clientX - drag.rect.left - drag.W;
+      } else {
+        rawPx = e.clientX - drag.rect.left;
+      }
+      const rawPy = e.clientY - drag.rect.top;
+
+      const res = updateCurlFrame(drag.session, rawPx, rawPy);
+      drag.lastPx = res.px;
+      drag.lastPy = res.py;
+      drag.lastProgress = res.progress;
+    });
+
+    const finishPointerDrag = (e, cancelled) => {
+      if (!drag || e.pointerId !== drag.pointerId) return;
+      const d = drag;
+      resetDrag();
+
+      if (d.aborted) return;
+
+      if (!d.active) {
+        if (
+          !cancelled &&
+          !hasTextSelection() &&
+          d.tapDirection &&
+          d.targetIdx !== null
+        ) {
+          animateCurvedTurn(d.targetIdx, d.tapDirection, d.cy === 0);
+        }
+        return;
+      }
+
+      try {
+        el.bookSpread.releasePointerCapture(e.pointerId);
+      } catch {}
+
+      const flickComplete =
+        d.direction === 'next' ? d.vx < -0.32 : d.vx > 0.32;
+      const shouldComplete = !cancelled && (d.lastProgress > 0.26 || flickComplete);
+
+      animateCurvedTurn(d.targetIdx, d.direction, d.cy === 0, {
+        session: d.session,
+        px: d.lastPx,
+        py: d.lastPy,
+        cy: d.cy,
+        cancel: !shouldComplete,
+      });
+    };
+
+    el.bookSpread.addEventListener('pointerup', (e) => finishPointerDrag(e, false));
+    el.bookSpread.addEventListener('pointercancel', (e) => finishPointerDrag(e, true));
+  }
+
+  function bindEvents() {
+    // Cover open interactions
+    el.coverBookCard.addEventListener('click', () => openBook(0, true));
+    el.coverBookCard.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openBook(0, true);
+      }
+    });
+
+    el.coverBookCard.addEventListener('mousemove', (e) => {
+      const rect = el.coverBookCard.getBoundingClientRect();
+      const xPct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+      const yPct = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+      el.coverBookCard.style.setProperty('--shine-x', `${xPct}%`);
+      el.coverBookCard.style.setProperty('--shine-y', `${yPct}%`);
+    });
+
+    el.btnOpenBook.addEventListener('click', () => openBook(0, true));
+    el.btnCoverWrite.addEventListener('click', () => openEditorModal(null));
+
+    el.btnCoverToggle.addEventListener('click', () => {
+      if (state.isOpen) closeToCover();
+      else openBook(0, true);
+    });
+
+    el.btnPrevPage.addEventListener('click', flipPrev);
+    el.btnNextPage.addEventListener('click', flipNext);
+
+    bindSpreadPointerCurl();
+
+    // Dog-ear corner curl response near outer bottom edge
+    el.pageRight.addEventListener('mousemove', (e) => {
+      if (!el.pageRight.classList.contains('is-clickable') || state.isFlipping) {
+        el.pageRight.classList.remove('is-peel-hover');
+        return;
+      }
+      const rect = el.pageRight.getBoundingClientRect();
+      const nearRightBottom =
+        e.clientX > rect.right - 120 && e.clientY > rect.bottom - 120;
+      el.pageRight.classList.toggle('is-peel-hover', nearRightBottom);
+    });
+    el.pageRight.addEventListener('mouseleave', () => {
+      el.pageRight.classList.remove('is-peel-hover');
+    });
+
+    el.pageLeft.addEventListener('mousemove', (e) => {
+      if (!el.pageLeft.classList.contains('is-clickable') || state.isFlipping) {
+        el.pageLeft.classList.remove('is-peel-hover');
+        return;
+      }
+      const rect = el.pageLeft.getBoundingClientRect();
+      const nearLeftBottom =
+        e.clientX < rect.left + 120 && e.clientY > rect.bottom - 120;
+      el.pageLeft.classList.toggle('is-peel-hover', nearLeftBottom);
+    });
+    el.pageLeft.addEventListener('mouseleave', () => {
+      el.pageLeft.classList.remove('is-peel-hover');
+    });
+
+    // TOC Drawer
+    el.btnToc.addEventListener('click', openTocDrawer);
+    el.btnCloseToc.addEventListener('click', closeTocDrawer);
+    el.tocBackdrop.addEventListener('click', closeTocDrawer);
+    el.tocSearchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      renderTocDrawer();
+    });
+
+    // Toolbar preferences
+    el.btnFontDec.addEventListener('click', () => {
+      const idx = FONT_SIZES.indexOf(state.fontSize);
+      if (idx > 0) {
+        state.fontSize = FONT_SIZES[idx - 1];
+        applyPreferences();
+        savePreferences();
+        paginateAndRender({ preserveEntry: true });
+      }
+    });
+
+    el.btnFontInc.addEventListener('click', () => {
+      const idx = FONT_SIZES.indexOf(state.fontSize);
+      if (idx < FONT_SIZES.length - 1) {
+        state.fontSize = FONT_SIZES[idx + 1];
+        applyPreferences();
+        savePreferences();
+        paginateAndRender({ preserveEntry: true });
+      }
+    });
+
+    el.btnSound.addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      applyPreferences();
+      savePreferences();
+      if (state.soundEnabled) playPaperTurnSound();
+    });
+
+    // Music companion controls
+    el.btnMusic.addEventListener('click', toggleMusicPanel);
+    el.btnCloseMusic.addEventListener('click', closeMusicPanel);
+    el.tabMusicAmbient.addEventListener('click', () => switchMusicTab('ambient'));
+    el.tabMusicLocal.addEventListener('click', () => switchMusicTab('local'));
+    el.tabMusicEmbed.addEventListener('click', () => switchMusicTab('embed'));
+    el.btnAmbientToggle.addEventListener('click', toggleAmbientMusic);
+    el.btnRainToggle.addEventListener('click', toggleRainLayer);
+
+    el.localMp3Input.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        state.localUserPaused = false;
+        state.localServerBlocked = false;
+        state.localErrorToastShown = false;
+        loadLocalTracksFromFiles(e.target.files);
+        if (state.isOpen) {
+          syncLocalMp3ForPageIndex(state.currentPageIndex, { isBookOpen: true });
+        }
+      }
+      e.target.value = '';
+    });
+    el.btnScanMusicFolder.addEventListener('click', () => {
+      state.localServerBlocked = false;
+      state.localErrorToastShown = false;
+      scanServerMusicFolder({ quiet: false });
+    });
+    el.btnLocalPlay.addEventListener('click', toggleLocalPlay);
+    el.btnLocalNext.addEventListener('click', playNextLocalTrack);
+
+    el.localSeekBar.addEventListener('input', (e) => {
+      if (!state.localDecks) return;
+      const deck = state.localDecks[state.localActiveDeck];
+      if (!deck || !Number.isFinite(deck.duration) || deck.duration <= 0) return;
+      const pct = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+      deck.currentTime = (pct / 100) * deck.duration;
+      updateLocalSeekBarUI(deck);
+    });
+
+    el.localMp3Volume.addEventListener('input', (e) => {
+      const pct = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+      state.localMp3Volume = pct / 100;
+      el.localMp3VolumeVal.textContent = `${pct}%`;
+      if (state.localDecks && state.localPlaying) {
+        cancelLocalCrossfade();
+        const activeDeck = state.localDecks[state.localActiveDeck];
+        const idleDeck = state.localDecks[1 - state.localActiveDeck];
+        activeDeck.volume = state.localMp3Volume;
+        if (!idleDeck.paused) {
+          idleDeck.pause();
+          idleDeck.currentTime = 0;
+          idleDeck.volume = 0;
+        }
+      }
+      savePreferences();
+    });
+
+    el.localAutoFollow.addEventListener('change', (e) => {
+      state.localAutoFollow = Boolean(e.target.checked);
+      savePreferences();
+      if (state.localAutoFollow) {
+        state.localUserPaused = false;
+        state.localServerBlocked = false;
+        syncLocalMp3ForPageIndex(state.currentPageIndex, { isBookOpen: state.isOpen });
+      }
+    });
+
+    el.btnResetMp3Map.addEventListener('click', () => {
+      state.localSlotOverrides = {};
+      savePreferences();
+      renderMusicPanelUI();
+      if (state.localPlaying && state.localAutoFollow) {
+        syncLocalMp3WithActiveChapter();
+      }
+      showToast('Pemetaan lagu dikembalikan ke filter otomatis.');
+    });
+
+    el.localSlotFilter.addEventListener('change', (e) => {
+      state.localSlotFilter = e.target.value || 'current';
+      renderLocalTrackList();
+    });
+
+    el.ambientVolume.addEventListener('input', (e) => {
+      const pct = Math.max(0, Math.min(100, Number(e.target.value) || 0));
+      state.ambientVolume = pct / 100;
+      el.ambientVolumeVal.textContent = `${pct}%`;
+      if (state.ambientEngine && state.ambientPlaying) {
+        const now = state.ambientEngine.ctx.currentTime;
+        state.ambientEngine.masterGain.gain.setTargetAtTime(
+          Math.max(0.0001, state.ambientVolume * 0.52),
+          now,
+          0.08
+        );
+      }
+      savePreferences();
+    });
+
+    el.musicAutoFollow.addEventListener('change', (e) => {
+      state.ambientAutoFollow = Boolean(e.target.checked);
+      savePreferences();
+      if (state.ambientAutoFollow) {
+        syncMusicWithActiveChapter();
+      }
+    });
+
+    el.embedForm.noValidate = true;
+    el.embedForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawUrl = el.embedUrlInput.value.trim();
+      if (!rawUrl) {
+        showToast('Tempel tautan lagu atau playlist Spotify/YouTube dulu.');
+        return;
+      }
+      const ok = applyLoadedEmbed(rawUrl, '');
+      if (!ok) {
+        showToast('Tautan tidak dikenali. Gunakan link lagu/playlist Spotify atau YouTube.');
+      }
+    });
+
+    el.btnClearEmbed.addEventListener('click', clearMusicEmbed);
+
+    el.btnTheme.addEventListener('click', () => {
+      state.theme = state.theme === 'linen' ? 'lamp' : 'linen';
+      applyPreferences();
+      savePreferences();
+    });
+
+    if (el.btnAtmosphere) {
+      el.btnAtmosphere.addEventListener('click', () => {
+        state.atmosphereEnabled = !state.atmosphereEnabled;
+        applyPreferences();
+        savePreferences();
+        showToast(
+          state.atmosphereEnabled
+            ? 'Atmosfer meja baca dinyalakan.'
+            : 'Atmosfer meja baca dimatikan.'
+        );
+      });
+    }
+
+    if (el.btnPrivacy) {
+      el.btnPrivacy.addEventListener('click', openPrivacyModal);
+    }
+    if (el.btnClosePrivacy) {
+      el.btnClosePrivacy.addEventListener('click', closePrivacyModal);
+    }
+    if (el.privacyModal) {
+      el.privacyModal.addEventListener('click', (e) => {
+        if (e.target === el.privacyModal) closePrivacyModal();
+      });
+    }
+    if (el.btnSavePin) {
+      el.btnSavePin.addEventListener('click', () => {
+        const pin = (el.pinSetupInput.value || '').trim();
+        if (!/^\d{4,6}$/.test(pin)) {
+          showToast('Masukkan PIN angka 4 hingga 6 digit.');
+          return;
+        }
+        state.pinHash = hashPinSync(pin);
+        state.coverUnlockedThisSession = true;
+        savePreferences();
+        updateCoverPadlockUI();
+        el.pinSetupInput.value = '';
+        showToast('Gembok PIN kuningan terpasang pada sampul.');
+      });
+    }
+    if (el.btnRemovePin) {
+      el.btnRemovePin.addEventListener('click', () => {
+        state.pinHash = '';
+        state.coverUnlockedThisSession = false;
+        savePreferences();
+        updateCoverPadlockUI();
+        showToast('Gembok PIN sampul dilepas.');
+      });
+    }
+    if (el.pinUnlockForm) {
+      el.pinUnlockForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const entered = (el.pinUnlockInput.value || '').trim();
+        if (hashPinSync(entered) !== state.pinHash) {
+          el.pinUnlockError.classList.remove('is-hidden');
+          el.pinUnlockInput.select();
+          return;
+        }
+        state.coverUnlockedThisSession = true;
+        el.pinUnlockOverlay.classList.add('is-hidden');
+        updateCoverPadlockUI();
+        const cb = state.pendingUnlockAction;
+        state.pendingUnlockAction = null;
+        if (typeof cb === 'function') cb();
+      });
+    }
+    if (el.btnCancelPin) {
+      el.btnCancelPin.addEventListener('click', () => {
+        state.pendingUnlockAction = null;
+        el.pinUnlockOverlay.classList.add('is-hidden');
+      });
+    }
+    if (el.coverPadlock) {
+      el.coverPadlock.addEventListener('click', (e) => {
+        if (state.pinHash && state.coverUnlockedThisSession) {
+          e.stopPropagation();
+          state.coverUnlockedThisSession = false;
+          updateCoverPadlockUI();
+          showToast('Gembok sampul dikunci kembali.');
+        }
+      });
+    }
+    if (el.btnSaveGiftConfig) {
+      el.btnSaveGiftConfig.addEventListener('click', async () => {
+        ensureBookHeirloomFields(state.book);
+        state.book.giftConfig.heading =
+          el.giftHeadingInput.value.trim() ||
+          'Untuk Kamu, Tokoh di Balik Halaman Oktober';
+        state.book.giftConfig.greeting =
+          el.giftGreetingInput.value.trim() ||
+          'Buku kecil ini ditulis diam-diam sepanjang 2026.';
+        await persistBook();
+        showToast('Pesan amplop Mode Hadiah tersimpan.');
+      });
+    }
+    if (el.btnToggleGiftMode) {
+      el.btnToggleGiftMode.addEventListener('click', async () => {
+        ensureBookHeirloomFields(state.book);
+        if (el.giftHeadingInput && el.giftHeadingInput.value.trim()) {
+          state.book.giftConfig.heading = el.giftHeadingInput.value.trim();
+        }
+        if (el.giftGreetingInput && el.giftGreetingInput.value.trim()) {
+          state.book.giftConfig.greeting = el.giftGreetingInput.value.trim();
+        }
+        await persistBook();
+        state.giftMode = !state.giftMode;
+        savePreferences();
+        closePrivacyModal();
+        applyGiftModeUI({ showWelcome: state.giftMode });
+        paginateAndRender({ preserveEntry: true });
+      });
+    }
+    if (el.btnExitGift) {
+      el.btnExitGift.addEventListener('click', () => {
+        state.giftMode = false;
+        state.giftUrlForced = false;
+        savePreferences();
+        applyGiftModeUI({ showWelcome: false });
+        paginateAndRender({ preserveEntry: true });
+        showToast('Kembali ke mode penulis penuh.');
+      });
+    }
+    if (el.btnOpenGift) {
+      el.btnOpenGift.addEventListener('click', () => {
+        el.giftWelcomeOverlay.classList.add('is-hidden');
+        if (!state.isOpen) openBook(0, true);
+      });
+    }
+    if (el.btnPrintBook) {
+      el.btnPrintBook.addEventListener('click', printFullBookPdf);
+    }
+    window.addEventListener('beforeprint', populatePrintBookRoot);
+
+    el.btnExportMd.addEventListener('click', exportMarkdownFile);
+    el.importMdInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) importMarkdownFile(file);
+      e.target.value = '';
+    });
+
+    el.btnResetSeed.addEventListener('click', async () => {
+      if (!state.resetArmed) {
+        state.resetArmed = true;
+        el.btnResetSeed.textContent = 'Klik lagi untuk konfirmasi';
+        return;
+      }
+      state.resetArmed = false;
+      el.btnResetSeed.textContent = 'Pulihkan Asli';
+      state.book = cloneData(seedBook);
+      await persistBook();
+      renderTocDrawer();
+      state.currentPageIndex = 0;
+      paginateAndRender();
+      showToast('Isi e-book Diary 2026 asli telah dipulihkan.');
+    });
+
+    // Editor controls
+    el.btnNewEntry.addEventListener('click', () => openEditorModal(null));
+    el.btnCloseEditor.addEventListener('click', closeEditorModal);
+    el.btnCancelEditor.addEventListener('click', closeEditorModal);
+    el.btnInsertQuote.addEventListener('click', insertQuotePresetIntoEditor);
+    el.btnInsertSketch.addEventListener('click', insertSketchPresetIntoEditor);
+    el.btnInsertPhotoPreset.addEventListener('click', insertPhotoPresetIntoEditor);
+    el.photoUploadInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (file) handlePhotoUploadFile(file);
+      e.target.value = '';
+    });
+    el.btnCloseLightbox.addEventListener('click', closePhotoLightbox);
+    el.photoLightbox.addEventListener('click', (e) => {
+      if (e.target === el.photoLightbox) closePhotoLightbox();
+    });
+    el.editorForm.addEventListener('submit', handleEditorSubmit);
+
+    [el.inputTitle, el.inputDate, el.inputChapter, el.inputContent].forEach((input) => {
+      input.addEventListener('input', () => {
+        updateEditorWordCount();
+        saveDraftIfNew();
+      });
+    });
+
+    el.btnDeleteEntry.addEventListener('click', () => {
+      el.btnDeleteEntry.classList.add('is-hidden');
+      el.deleteConfirmStep.classList.remove('is-hidden');
+    });
+    el.btnCancelDelete.addEventListener('click', () => {
+      el.deleteConfirmStep.classList.add('is-hidden');
+      el.btnDeleteEntry.classList.remove('is-hidden');
+    });
+    el.btnConfirmDelete.addEventListener('click', handleDeleteEntry);
+
+    // Keyboard navigation & shortcuts
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !el.editorModal.classList.contains('is-hidden');
+      const drawerOpen = el.tocDrawer.classList.contains('is-open');
+      const lightboxOpen = el.photoLightbox && !el.photoLightbox.classList.contains('is-hidden');
+      const privacyOpen = el.privacyModal && !el.privacyModal.classList.contains('is-hidden');
+      const pinOpen = el.pinUnlockOverlay && !el.pinUnlockOverlay.classList.contains('is-hidden');
+
+      if (e.key === 'Escape') {
+        if (lightboxOpen) closePhotoLightbox();
+        else if (pinOpen) el.btnCancelPin.click();
+        else if (privacyOpen) closePrivacyModal();
+        else if (modalOpen) closeEditorModal();
+        else if (drawerOpen) closeTocDrawer();
+        else if (state.musicPanelOpen) closeMusicPanel();
+        return;
+      }
+
+      if (modalOpen && (e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+        e.preventDefault();
+        el.editorForm.requestSubmit();
+        return;
+      }
+
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || modalOpen || drawerOpen) {
+        return;
+      }
+
+      if (e.key === 'ArrowRight') {
+        flipNext();
+      } else if (e.key === 'ArrowLeft') {
+        flipPrev();
+      }
+    });
+
+    // Reflow pagination cleanly on resize and font load
+    let resizeTimer = null;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        clearFlipAnimation();
+        paginateAndRender({ preserveEntry: true });
+      }, 150);
+    });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        paginateAndRender({ preserveEntry: true });
+      });
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     Boot
+     ------------------------------------------------------------------------ */
+
+  function populatePrintBookRoot() {
+    if (!el.printBookRoot) return;
+    if (!state.pages.length) paginateBook();
+    el.printBookRoot.innerHTML = '';
+
+    const coverLeaf = document.createElement('article');
+    coverLeaf.className = 'print-page print-cover-page';
+    coverLeaf.innerHTML = `
+      <p class="print-cover-kicker">${escapeHtml(state.book.edition || 'Edisi Memoar Pribadi')}</p>
+      <h1 class="print-cover-title">${escapeHtml(state.book.bookTitle || 'DIARY 2026')}</h1>
+      <p class="print-cover-sub">${escapeHtml(state.book.subtitle || '')}</p>
+      <div class="print-cover-rule"></div>
+      <p class="print-cover-author">Ditulis oleh ${escapeHtml(state.book.author || 'Riski')}</p>
+    `;
+    el.printBookRoot.appendChild(coverLeaf);
+
+    state.pages.forEach((pageObj, index) => {
+      const sheet = document.createElement('article');
+      sheet.className = 'print-page';
+      sheet.appendChild(buildLeafSnapshot(pageObj, index + 1));
+      el.printBookRoot.appendChild(sheet);
+    });
+  }
+
+  function printFullBookPdf() {
+    populatePrintBookRoot();
+    window.print();
+  }
+
+  function init() {
+    loadPreferences();
+    loadLocalBook();
+    loadCatalogFallbackTracks();
+    updateCoverPadlockUI();
+    applyGiftModeUI({ showWelcome: state.giftMode });
+    renderCoverStats();
+    renderRibbonTabs();
+    renderMusicPanelUI();
+    if (state.embedUrl) {
+      applyLoadedEmbed(state.embedUrl, state.embedLabel, { quiet: true });
+    }
+    bindEvents();
+    requestAnimationFrame(() => {
+      paginateBook();
+      renderSpread();
+      syncAtmosphereWithSpread();
+      startAtmosphereLoop();
+    });
+    syncWithServerOnBoot();
+    scanServerMusicFolder({ quiet: true });
+  }
+
+  init();
+})();
