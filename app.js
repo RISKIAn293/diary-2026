@@ -430,7 +430,6 @@
         'happier',
         'let her go',
         'easy on me',
-        'satu bulan',
         'pesan terakhir',
         'aku yang salah',
         'mengudara',
@@ -661,6 +660,7 @@
     localShuffle: false,
     localRepeatOne: false,
     localEditingTrackId: null,
+    localCollapsedGroups: {},
     localSlotOverrides: {},
     localUserPaused: false,
     localErrorToastShown: false,
@@ -2137,11 +2137,11 @@
       'pilu membiru',
     ],
     'april-2026': [
-      'satu bulan',
       'pesan terakhir',
       'usai',
       'hati hati di jalan',
       'sisa rasa',
+      'bertahan terluka',
     ],
     'agustus-2026': [
       'rumah',
@@ -2213,6 +2213,22 @@
     return 999;
   }
 
+  function sortTracksWithinSlot(slotId, tracks) {
+    return tracks.slice().sort((a, b) => {
+      const rankDiff =
+        getChapterLeadRank(slotId, a) - getChapterLeadRank(slotId, b);
+      if (rankDiff !== 0) return rankDiff;
+      const aNew = String(a.url || '').includes('/Terbaru/') ? 0 : 1;
+      const bNew = String(b.url || '').includes('/Terbaru/') ? 0 : 1;
+      if (aNew !== bNew) return aNew - bNew;
+      return String(a.displayTitle || a.name).localeCompare(
+        String(b.displayTitle || b.name),
+        'id',
+        { numeric: true }
+      );
+    });
+  }
+
   function pickTracksForSlot(slotId) {
     let chain;
     if (slotId === 'puisi-penutup') {
@@ -2232,19 +2248,7 @@
         (t) => getEffectiveTrackSlot(t) === candidateSlot
       );
       if (matched.length > 0) {
-        return matched.slice().sort((a, b) => {
-          const rankDiff =
-            getChapterLeadRank(candidateSlot, a) - getChapterLeadRank(candidateSlot, b);
-          if (rankDiff !== 0) return rankDiff;
-          const aNew = String(a.url || '').includes('/Terbaru/') ? 0 : 1;
-          const bNew = String(b.url || '').includes('/Terbaru/') ? 0 : 1;
-          if (aNew !== bNew) return aNew - bNew;
-          return String(a.displayTitle || a.name).localeCompare(
-            String(b.displayTitle || b.name),
-            'id',
-            { numeric: true }
-          );
-        });
+        return sortTracksWithinSlot(candidateSlot, matched);
       }
     }
     return state.localTracks;
@@ -2454,14 +2458,21 @@
     const activeSlot = resolveLocalSlotForCurrentSpread();
     let list;
     if (state.localSlotFilter === 'all') {
-      list = state.localTracks;
+      list = [];
+      for (const slot of LOCAL_CHAPTER_SLOTS) {
+        const group = state.localTracks.filter((t) => getEffectiveTrackSlot(t) === slot.id);
+        if (group.length) {
+          list.push(...sortTracksWithinSlot(slot.id, group));
+        }
+      }
     } else if (state.localSlotFilter === 'current') {
       const exact = state.localTracks.filter((t) => getEffectiveTrackSlot(t) === activeSlot);
-      list = exact.length > 0 ? exact : pickTracksForSlot(activeSlot);
+      list = exact.length > 0 ? sortTracksWithinSlot(activeSlot, exact) : pickTracksForSlot(activeSlot);
     } else {
-      list = state.localTracks.filter(
+      const matched = state.localTracks.filter(
         (t) => getEffectiveTrackSlot(t) === state.localSlotFilter
       );
+      list = sortTracksWithinSlot(state.localSlotFilter, matched);
     }
     const q = String(state.localSearchQuery || '').trim().toLowerCase();
     if (q) {
@@ -2866,13 +2877,13 @@
     }
 
     const visibleTracks = getFilteredLocalTracks();
+    const searchQ = String(state.localSearchQuery || '').trim();
 
     if (el.localListHeading) {
-      const q = String(state.localSearchQuery || '').trim();
-      el.localListHeading.textContent = q
+      el.localListHeading.textContent = searchQ
         ? `Hasil Pencarian (${visibleTracks.length} dari ${state.localTracks.length} lagu)`
         : state.localSlotFilter === 'all'
-        ? `Koleksi Lengkap (${state.localTracks.length} Lagu)`
+        ? `Dikelompokkan per Bab (${state.localTracks.length} Lagu)`
         : state.localSlotFilter === 'current'
         ? `Lagu ${activeSlotLabel} (${visibleTracks.length})`
         : `${getChapterSlotLabel(state.localSlotFilter)} (${visibleTracks.length})`;
@@ -2888,7 +2899,7 @@
       return;
     }
 
-    visibleTracks.forEach((track, idx) => {
+    const buildTrackRow = (track, idxInList, isGrouped) => {
       const item = document.createElement('div');
       item.className = 'local-track-item';
       const isCurrent = track.id === state.localCurrentTrackId;
@@ -2905,7 +2916,7 @@
       const numSpan = document.createElement('span');
       numSpan.className = 'local-track-num';
       numSpan.textContent =
-        isCurrent && state.localPlaying ? '♪' : String(idx + 1).padStart(2, '0');
+        isCurrent && state.localPlaying ? '♪' : String(idxInList + 1).padStart(2, '0');
 
       const infoWrap = document.createElement('span');
       infoWrap.className = 'local-track-info';
@@ -2917,9 +2928,24 @@
       const subSpan = document.createElement('span');
       subSpan.className = 'local-track-sub';
       const effSlot = getEffectiveTrackSlot(track);
-      subSpan.textContent = state.localSlotOverrides[track.name]
-        ? `${getShortSlotLabel(effSlot)} · Manual`
-        : getShortSlotLabel(effSlot);
+      if (isGrouped) {
+        if (state.localSlotOverrides[track.name]) {
+          subSpan.textContent = idxInList === 0 ? 'Lagu Utama Bab · Manual' : 'Manual';
+        } else if (idxInList === 0) {
+          subSpan.textContent =
+            effSlot === 'puisi-penutup' ? 'Lagu Khusus Puisi Penutup' : 'Lagu Utama Bab (#1)';
+        } else {
+          subSpan.textContent = String(track.url || '').includes('/Terbaru/')
+            ? 'Koleksi Terbaru'
+            : 'Koleksi Diary';
+        }
+      } else {
+        subSpan.textContent = state.localSlotOverrides[track.name]
+          ? `${getShortSlotLabel(effSlot)} · Manual`
+          : idxInList === 0
+          ? `${getShortSlotLabel(effSlot)} · Utama #1`
+          : getShortSlotLabel(effSlot);
+      }
 
       infoWrap.appendChild(titleSpan);
       infoWrap.appendChild(subSpan);
@@ -2986,7 +3012,91 @@
         item.appendChild(select);
       }
 
-      el.localTrackList.appendChild(item);
+      return item;
+    };
+
+    if (state.localSlotFilter === 'all') {
+      const groupedMap = new Map();
+      for (const track of visibleTracks) {
+        const slotId = getEffectiveTrackSlot(track);
+        if (!groupedMap.has(slotId)) groupedMap.set(slotId, []);
+        groupedMap.get(slotId).push(track);
+      }
+
+      for (const slot of LOCAL_CHAPTER_SLOTS) {
+        const groupTracks = groupedMap.get(slot.id);
+        if (!groupTracks || !groupTracks.length) continue;
+
+        const section = document.createElement('section');
+        section.className = 'local-chapter-group';
+        const isActiveChapter = slot.id === activeSlot;
+        const isCollapsed = !searchQ && Boolean(state.localCollapsedGroups[slot.id]);
+        if (isActiveChapter) section.classList.add('is-active-chapter');
+        if (isCollapsed) section.classList.add('is-collapsed');
+
+        const head = document.createElement('div');
+        head.className = 'local-chapter-group__head';
+
+        const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
+        toggleBtn.className = 'local-chapter-group__toggle';
+        toggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
+
+        const chev = document.createElement('span');
+        chev.className = 'local-chapter-group__chev';
+        chev.textContent = isCollapsed ? '▸' : '▾';
+
+        const titleEl = document.createElement('span');
+        titleEl.className = 'local-chapter-group__title';
+        titleEl.textContent = slot.label;
+
+        const countEl = document.createElement('span');
+        countEl.className = 'local-chapter-group__count';
+        countEl.textContent = `${groupTracks.length}`;
+
+        toggleBtn.appendChild(chev);
+        toggleBtn.appendChild(titleEl);
+        if (isActiveChapter) {
+          const activeTag = document.createElement('span');
+          activeTag.className = 'local-chapter-group__active-tag';
+          activeTag.textContent = 'Bab Ini';
+          toggleBtn.appendChild(activeTag);
+        }
+        toggleBtn.appendChild(countEl);
+
+        toggleBtn.addEventListener('click', () => {
+          state.localCollapsedGroups[slot.id] = !state.localCollapsedGroups[slot.id];
+          renderLocalTrackList();
+        });
+
+        const playGroupBtn = document.createElement('button');
+        playGroupBtn.type = 'button';
+        playGroupBtn.className = 'local-chapter-group__play';
+        playGroupBtn.title = `Putar lagu utama ${slot.label}`;
+        playGroupBtn.textContent = '▶';
+        playGroupBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          playLocalTrack(groupTracks[0], { crossfade: true });
+        });
+
+        head.appendChild(toggleBtn);
+        head.appendChild(playGroupBtn);
+        section.appendChild(head);
+
+        const bodyList = document.createElement('div');
+        bodyList.className = 'local-chapter-group__list';
+        groupTracks.forEach((track, gIdx) => {
+          bodyList.appendChild(buildTrackRow(track, gIdx, true));
+        });
+        section.appendChild(bodyList);
+
+        el.localTrackList.appendChild(section);
+      }
+      return;
+    }
+
+    visibleTracks.forEach((track, idx) => {
+      el.localTrackList.appendChild(buildTrackRow(track, idx, false));
     });
   }
 

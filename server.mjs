@@ -11,7 +11,7 @@ const DATA_DIR = path.join(__dirname, 'data');
 const MUSIC_DIR = path.join(__dirname, 'music');
 const ENTRIES_FILE = path.join(DATA_DIR, 'entries.json');
 const AUDIO_EXTS = new Set(['.mp3', '.m4a', '.ogg', '.wav', '.flac', '.aac']);
-const EXCLUDED_TRACK_RE = /laufey/i;
+const EXCLUDED_TRACK_RE = /laufey|satu\s*bulan/i;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',

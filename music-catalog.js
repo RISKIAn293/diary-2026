@@ -65,10 +65,6 @@ window.DIARY_MUSIC_CATALOG = [
     "url": "music/Terbaru/Bernadya%20-%20Kata%20Mereka%20Ini%20Berlebihan%20(Official%20Video).mp3"
   },
   {
-    "name": "Bernadya - Satu Bulan (Official Music Video).mp3",
-    "url": "music/Terbaru/Bernadya%20-%20Satu%20Bulan%20(Official%20Music%20Video).mp3"
-  },
-  {
     "name": "Bernadya - Untungnya, Hidup Harus Tetap Berjalan (Official Video).mp3",
     "url": "music/Terbaru/Bernadya%20-%20Untungnya%2C%20Hidup%20Harus%20Tetap%20Berjalan%20(Official%20Video).mp3"
   },
