@@ -11,6 +11,7 @@ const DATA_DIR = path.join(__dirname, 'data');
 const MUSIC_DIR = path.join(__dirname, 'music');
 const ENTRIES_FILE = path.join(DATA_DIR, 'entries.json');
 const AUDIO_EXTS = new Set(['.mp3', '.m4a', '.ogg', '.wav', '.flac', '.aac']);
+const EXCLUDED_TRACK_RE = /laufey/i;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -98,7 +99,8 @@ async function collectMusicFilesRecursive(dir, relPrefix = '') {
     } else if (
       d.isFile() &&
       AUDIO_EXTS.has(path.extname(d.name).toLowerCase()) &&
-      !/\(\d+\)\.[a-z0-9]+$/i.test(d.name)
+      !/\(\d+\)\.[a-z0-9]+$/i.test(d.name) &&
+      !EXCLUDED_TRACK_RE.test(d.name)
     ) {
       out.push({ name: d.name, relPath: rel, inSubdir: Boolean(relPrefix) });
     }
@@ -127,7 +129,10 @@ async function handleApi(req, res, urlPath) {
         seen.add(key);
         unique.push(item);
       }
-      unique.sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
+      unique.sort((a, b) => {
+        if (a.inSubdir !== b.inSubdir) return a.inSubdir ? -1 : 1;
+        return a.name.localeCompare(b.name, 'id', { numeric: true });
+      });
 
       sendJson(res, 200, {
         files: unique.map(({ name, relPath }) => ({

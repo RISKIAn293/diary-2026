@@ -482,9 +482,8 @@
         'summer',
         'until i found you',
         'golden hour',
-        'from the start',
       ],
-      artists: ['hivi', 'stephen sanchez', 'jvke', 'laufey', 'raim laode', 'jaz'],
+      artists: ['hivi', 'stephen sanchez', 'jvke', 'raim laode', 'jaz'],
     },
     {
       slot: 'oktober-telepon',
@@ -2129,6 +2128,91 @@
     return resolveLocalSlotForPageIndex(state.currentPageIndex) || 'pembuka-2026';
   }
 
+  const CHAPTER_LEAD_TRACKS = {
+    'pembuka-2026': [
+      'perayaan mati rasa',
+      'runtuh',
+      'untungnya hidup harus tetap berjalan',
+      'diri',
+      'pilu membiru',
+    ],
+    'april-2026': [
+      'satu bulan',
+      'pesan terakhir',
+      'usai',
+      'hati hati di jalan',
+      'sisa rasa',
+    ],
+    'agustus-2026': [
+      'rumah',
+      'yang patah tumbuh',
+      'kembali pulang',
+      'bahagia lagi',
+      'lihat kebunku',
+    ],
+    'oktober-awal': [
+      'penjaga hati',
+      'lesung pipi',
+      'dari mata',
+      'pesona sederhana',
+      'dari planet lain',
+      'interaksi',
+    ],
+    'oktober-telepon': [
+      'nyaman',
+      'bergema sampai selamanya',
+      'mengenal lebih jauh',
+      'mesra mesraannya kecil kecilan dulu',
+      'to the bone',
+    ],
+    'oktober-jeda': [
+      'apa mungkin',
+      'lampu kuning',
+      'asing',
+      'tak ada ujungnya',
+      'tak dianggap',
+      'bohongi hati',
+    ],
+    'untuk-kamu-2026': [
+      'surat cinta untuk starla',
+      'sedikit lebih lama',
+      'peri cintaku',
+      'tenang',
+    ],
+    'terima-kasih-oktober-2026': [
+      'andmesh anugerah terindah',
+      'semua aku dirayakan',
+      'sang dewi',
+      'kenangan manis',
+    ],
+    'desember-2026': [
+      'kota ini tak sama tanpamu',
+      'gala bunga matahari',
+      'hanya rindu',
+      'kisah sempurna',
+      'sampai jadi debu',
+    ],
+    'desember-kesempatan-2026': [
+      'bermuara',
+      'amin paling serius',
+      'bukti',
+      'cinta luar biasa',
+      'teman hidup',
+      'janji setia',
+    ],
+    'puisi-penutup': ['masa indah lainnnya', 'masa ini nanti'],
+  };
+
+  function getChapterLeadRank(slotId, track) {
+    const leads = CHAPTER_LEAD_TRACKS[slotId];
+    if (!leads || !leads.length) return 999;
+    const norm = normalizeTrackFilename(track.name || '');
+    for (let i = 0; i < leads.length; i += 1) {
+      if (norm.includes(leads[i])) return i;
+    }
+    return 999;
+  }
+
   function pickTracksForSlot(slotId) {
     let chain;
     if (slotId === 'puisi-penutup') {
@@ -2149,9 +2233,17 @@
       );
       if (matched.length > 0) {
         return matched.slice().sort((a, b) => {
+          const rankDiff =
+            getChapterLeadRank(candidateSlot, a) - getChapterLeadRank(candidateSlot, b);
+          if (rankDiff !== 0) return rankDiff;
           const aNew = String(a.url || '').includes('/Terbaru/') ? 0 : 1;
           const bNew = String(b.url || '').includes('/Terbaru/') ? 0 : 1;
-          return aNew - bNew;
+          if (aNew !== bNew) return aNew - bNew;
+          return String(a.displayTitle || a.name).localeCompare(
+            String(b.displayTitle || b.name),
+            'id',
+            { numeric: true }
+          );
         });
       }
     }

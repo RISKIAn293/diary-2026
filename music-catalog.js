@@ -1,10 +1,6 @@
 // Auto-generated local music catalog for Diary 2026 (works offline via file:// and via server).
 window.DIARY_MUSIC_CATALOG = [
   {
-    "name": "07_Laufey_-_From_The_Start_(mp3.pm).aac",
-    "url": "music/07_Laufey_-_From_The_Start_(mp3.pm).aac"
-  },
-  {
     "name": "Adele_-_Easy_On_Me_(mp3.pm).mp3",
     "url": "music/Adele_-_Easy_On_Me_(mp3.pm).mp3"
   },
