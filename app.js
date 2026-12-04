@@ -626,7 +626,11 @@
     isOpen: false,
     isCoverAnimating: false,
     isFlipping: false,
+    pendingFlipTarget: null,
     animRafId: null,
+    lastRibbonKey: '',
+    bookmarkSaveTimer: null,
+    paperNoiseBuffer: null,
     pages: [],
     entryStartPages: {},
     currentPageIndex: 0,
@@ -1012,19 +1016,21 @@
       }
 
       const duration = 0.14;
-      const sampleRate = ctx.sampleRate;
-      const frameCount = Math.floor(sampleRate * duration);
-      const buffer = ctx.createBuffer(1, frameCount, sampleRate);
-      const data = buffer.getChannelData(0);
-
-      for (let i = 0; i < frameCount; i++) {
-        const t = i / frameCount;
-        const env = Math.sin(Math.PI * t) * (1 - t * 0.35);
-        data[i] = (Math.random() * 2 - 1) * env;
+      if (!state.paperNoiseBuffer || state.paperNoiseBuffer.sampleRate !== ctx.sampleRate) {
+        const sampleRate = ctx.sampleRate;
+        const frameCount = Math.floor(sampleRate * duration);
+        const buf = ctx.createBuffer(1, frameCount, sampleRate);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < frameCount; i++) {
+          const t = i / frameCount;
+          const env = Math.sin(Math.PI * t) * (1 - t * 0.35);
+          data[i] = (Math.random() * 2 - 1) * env;
+        }
+        state.paperNoiseBuffer = buf;
       }
 
       const source = ctx.createBufferSource();
-      source.buffer = buffer;
+      source.buffer = state.paperNoiseBuffer;
 
       const filter = ctx.createBiquadFilter();
       filter.type = 'bandpass';
@@ -5451,7 +5457,10 @@
       state.lastReadPageIndex = idx;
       const chap = pg.headChapter || 'Diary';
       state.lastReadLabel = `Hal. ${idx + 1} · ${chap}`;
-      savePreferences();
+      clearTimeout(state.bookmarkSaveTimer);
+      state.bookmarkSaveTimer = setTimeout(() => {
+        savePreferences();
+      }, 350);
     }
     renderCoverResumeButton();
   }
@@ -5469,12 +5478,24 @@
   }
 
   function renderRibbonTabs() {
-    el.ribbonTabs.innerHTML = '';
-
     const curLeft = state.pages[state.currentPageIndex];
     const curRight = isDesktopSpread() ? state.pages[state.currentPageIndex + 1] : null;
     const isKindVisible = (kind) =>
       (curLeft && curLeft.kind === kind) || (curRight && curRight.kind === kind);
+    const activeEntryId = getActiveEntryId();
+
+    const ribbonKey = [
+      state.book.entries.map((e) => `${e.id}:${e.chapterTag || ''}`).join('|'),
+      activeEntryId || '',
+      curLeft ? curLeft.kind || '' : '',
+      curRight ? curRight.kind || '' : '',
+    ].join('::');
+
+    if (ribbonKey === state.lastRibbonKey && el.ribbonTabs.childElementCount > 0) {
+      return;
+    }
+    state.lastRibbonKey = ribbonKey;
+    el.ribbonTabs.innerHTML = '';
 
     const addSpecialTab = (label, kind, onClick, extraClass = '') => {
       const btn = document.createElement('button');
@@ -5494,8 +5515,6 @@
     addSpecialTab('Jejak 2026', 'timeline', () => jumpToSpecialPage('timeline'));
     addSpecialTab('Ritme', 'mood-arc', () => jumpToSpecialPage('mood-arc'));
     addSpecialTab('Album Sketsa', 'gallery', () => jumpToSpecialPage('gallery'));
-
-    const activeEntryId = getActiveEntryId();
 
     for (const entry of state.book.entries) {
       const btn = document.createElement('button');
@@ -5637,7 +5656,11 @@
     body.className = 'page-body';
     if (pageObj && pageObj.nodes) {
       for (const n of pageObj.nodes) {
-        body.appendChild(n.cloneNode(true));
+        const cloned = n.cloneNode(true);
+        cloned.querySelectorAll('img').forEach((img) => {
+          img.decoding = 'async';
+        });
+        body.appendChild(cloned);
       }
     }
 
@@ -5834,7 +5857,8 @@
       state.animRafId = null;
     }
     el.curlStage.classList.add('is-hidden');
-    el.bookSpread.classList.remove('is-dragging');
+    el.curlStage.classList.remove('is-mobile-slide');
+    el.bookSpread.classList.remove('is-dragging', 'is-flipping');
     el.pageLeft.style.clipPath = '';
     el.pageLeft.style.webkitClipPath = '';
     el.pageRight.style.clipPath = '';
@@ -5844,11 +5868,14 @@
     el.curlFlap.style.clipPath = '';
     el.curlFlap.style.webkitClipPath = '';
     el.curlFlap.style.transform = '';
+    el.curlFlap.style.transformOrigin = '';
     el.curlUnderShadow.style.background = '';
+    el.curlUnderShadow.style.opacity = '';
     el.curlFlapCylinder.style.background = '';
     el.curlUnderContent.innerHTML = '';
     el.curlFlapContent.innerHTML = '';
     state.isFlipping = false;
+    state.pendingFlipTarget = null;
   }
 
   function beginCurlSession(targetIdx, direction, cy) {
@@ -5858,14 +5885,19 @@
     const W = desktop ? spreadW / 2 : spreadW;
 
     const outLeftIdx = state.currentPageIndex;
-    const outRightIdx = outLeftIdx + 1;
     const destLeftIdx = targetIdx;
     const destRightIdx = targetIdx + 1;
 
     el.curlUnderContent.innerHTML = '';
     el.curlFlapContent.innerHTML = '';
+    el.curlUnderShadow.style.background = '';
+    el.curlUnderShadow.style.opacity = '';
+    el.curlFlapCylinder.style.background = '';
+    el.curlUnderPage.style.clipPath = '';
+    el.curlFlap.style.clipPath = '';
 
     if (desktop) {
+      el.curlStage.classList.remove('is-mobile-slide');
       if (direction === 'next') {
         el.curlUnderPage.style.left = '50%';
         el.curlUnderPage.style.width = '50%';
@@ -5904,44 +5936,68 @@
         );
       }
     } else {
+      // Mobile single-page: pure GPU-composited sheet glide (zero clip-path repaints!)
+      el.curlStage.classList.add('is-mobile-slide');
       el.curlUnderPage.style.left = '0';
       el.curlUnderPage.style.width = '100%';
       el.curlUnderPage.style.borderRadius = '6px';
       el.curlUnderContent.style.paddingLeft = '22px';
       el.curlUnderContent.style.paddingRight = '22px';
-      el.curlUnderContent.appendChild(
-        buildLeafSnapshot(state.pages[targetIdx] || null, targetIdx + 1)
-      );
 
       el.curlFlap.style.left = '0';
       el.curlFlap.style.width = '100%';
       el.curlFlap.style.borderRadius = '6px';
+      el.curlFlap.style.transformOrigin = '0 0';
       el.curlFlapContent.style.paddingLeft = '22px';
       el.curlFlapContent.style.paddingRight = '22px';
-      if (direction === 'prev') {
+
+      if (direction === 'next') {
+        el.curlUnderContent.appendChild(
+          buildLeafSnapshot(state.pages[targetIdx] || null, targetIdx + 1)
+        );
+        el.curlFlapContent.appendChild(
+          buildLeafSnapshot(state.pages[outLeftIdx] || null, outLeftIdx + 1)
+        );
+      } else {
+        el.curlUnderContent.appendChild(
+          buildLeafSnapshot(state.pages[outLeftIdx] || null, outLeftIdx + 1)
+        );
         el.curlFlapContent.appendChild(
           buildLeafSnapshot(state.pages[targetIdx] || null, targetIdx + 1)
         );
-      } else {
-        // Reverse side of single sheet on mobile (subtle paper back with footer)
-        const reverseObj = {
-          headChapter: state.pages[outLeftIdx]?.headChapter || '',
-          headDate: state.pages[outLeftIdx]?.headDate || '',
-          nodes: [],
-        };
-        el.curlFlapContent.appendChild(buildLeafSnapshot(reverseObj, outLeftIdx + 1));
       }
     }
 
+    el.bookSpread.classList.add('is-flipping');
     el.curlStage.classList.remove('is-hidden');
     return { desktop, W, H, cy, direction, targetIdx };
   }
 
   function updateCurlFrame(session, rawPx, rawPy) {
     const { desktop, W, H, cy, direction } = session;
+
+    // Mobile GPU-composited sheet slide (only transform + opacity -> 60-120fps)
+    if (!desktop) {
+      let progress;
+      let shiftX;
+      if (direction === 'next') {
+        const clampedPx = Math.max(-W, Math.min(W, rawPx));
+        progress = Math.max(0, Math.min(1, (W - clampedPx) / (2 * W)));
+        shiftX = -progress * W;
+        el.curlUnderShadow.style.opacity = (1 - progress).toFixed(3);
+      } else {
+        const clampedPx = Math.max(0, Math.min(2 * W, rawPx));
+        progress = Math.max(0, Math.min(1, clampedPx / (2 * W)));
+        shiftX = -(1 - progress) * W;
+        el.curlUnderShadow.style.opacity = (progress * 0.85).toFixed(3);
+      }
+      el.curlFlap.style.transform = `translate3d(${shiftX.toFixed(1)}px, 0, 0)`;
+      return { px: rawPx, py: cy, progress };
+    }
+
     const { px, py } = clampCurlPoint(direction, W, H, cy, rawPx, rawPy);
 
-    const activeFlatEl = desktop && direction === 'next' ? el.pageRight : el.pageLeft;
+    const activeFlatEl = direction === 'next' ? el.pageRight : el.pageLeft;
     const isLamp = state.theme === 'lamp';
 
     let c0x, mx, my, nx, ny, progress, flapOriginX, tx, ty, theta;
@@ -5972,60 +6028,53 @@
     }
 
     // 1. Clip active flat page (unpeeled side s <= 0)
-    const flatClip = clipRectHalfPlane(W, H, mx, my, nx, ny, false);
-    activeFlatEl.style.clipPath = flatClip;
-    activeFlatEl.style.webkitClipPath = flatClip;
+    activeFlatEl.style.clipPath = clipRectHalfPlane(W, H, mx, my, nx, ny, false);
 
-    // 2. Clip revealed under-page (peeled side s >= 0) + crease shadow
-    const underClip = clipRectHalfPlane(W, H, mx, my, nx, ny, true);
-    el.curlUnderPage.style.clipPath = underClip;
-    el.curlUnderPage.style.webkitClipPath = underClip;
+    // 2. Clip revealed under-page (peeled side s >= 0) + crisp fold shadow
+    el.curlUnderPage.style.clipPath = clipRectHalfPlane(W, H, mx, my, nx, ny, true);
 
     const shadeStrength = Math.sin(Math.PI * Math.min(1, progress * 0.96 + 0.02));
     const underGrad = computeGradientSpan(W, H, mx, my, nx, ny);
-    const underOpacity = (isLamp ? 0.56 : 0.34) * shadeStrength;
-    const underEdgeEnd = Math.min(100, underGrad.creasePct + 14);
+    const underOpacity = (isLamp ? 0.56 : 0.36) * shadeStrength;
+    const underEdgeEnd = Math.min(100, underGrad.creasePct + 13);
     const underStart = Math.max(0, underGrad.creasePct - 0.5);
     el.curlUnderShadow.style.background = `linear-gradient(${underGrad.angleDeg.toFixed(
       1
-    )}deg, transparent ${underStart.toFixed(2)}%, rgba(18, 11, 6, ${underOpacity.toFixed(
-      3
-    )}) ${underGrad.creasePct.toFixed(2)}%, transparent ${underEdgeEnd.toFixed(2)}%)`;
+    )}deg, transparent ${underStart.toFixed(1)}%, rgba(18, 11, 6, ${underOpacity.toFixed(
+      2
+    )}) ${underGrad.creasePct.toFixed(1)}%, transparent ${underEdgeEnd.toFixed(1)}%)`;
 
     // 3. Transform & clip backside flap in local coordinates
-    // Local flap coordinate mapping: (u, v) came from (W - u, v) on original flat page
     const flapMx = W - mx;
     const flapMy = my;
     const flapNx = -nx;
     const flapNy = ny;
-    const flapClip = clipRectHalfPlane(W, H, flapMx, flapMy, flapNx, flapNy, true);
 
     el.curlFlap.style.transformOrigin = `${flapOriginX}px ${cy}px`;
-    el.curlFlap.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(
-      2
-    )}px, 0) rotate(${theta.toFixed(5)}rad)`;
-    el.curlFlap.style.clipPath = flapClip;
-    el.curlFlap.style.webkitClipPath = flapClip;
+    el.curlFlap.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(
+      1
+    )}px, 0) rotate(${theta.toFixed(4)}rad)`;
+    el.curlFlap.style.clipPath = clipRectHalfPlane(W, H, flapMx, flapMy, flapNx, flapNy, true);
 
-    // 4. Cylindrical paper roll highlight + fold shadow perpendicular to crease
+    // 4. Lightweight cylindrical roll highlight + crease edge
     const flapGrad = computeGradientSpan(W, H, flapMx, flapMy, flapNx, flapNy);
-    const hiAlpha = (isLamp ? 0.14 : 0.48) * shadeStrength;
-    const foldDark = (isLamp ? 0.42 : 0.22) * shadeStrength;
+    const hiAlpha = (isLamp ? 0.14 : 0.44) * shadeStrength;
+    const foldDark = (isLamp ? 0.42 : 0.24) * shadeStrength;
     const cPct = flapGrad.creasePct;
     const p1 = Math.min(100, cPct + 2.2);
     const p2 = Math.min(100, cPct + 8.5);
-    const p3 = Math.min(100, cPct + 19);
+    const p3 = Math.min(100, cPct + 18);
 
     el.curlFlapCylinder.style.background = `linear-gradient(${flapGrad.angleDeg.toFixed(
       1
-    )}deg, rgba(16, 10, 5, ${foldDark.toFixed(3)}) ${Math.max(
+    )}deg, rgba(16, 10, 5, ${foldDark.toFixed(2)}) ${Math.max(
       0,
       cPct - 0.5
-    ).toFixed(2)}%, rgba(255, 250, 240, ${hiAlpha.toFixed(3)}) ${p1.toFixed(
-      2
-    )}%, rgba(255, 252, 246, ${(hiAlpha * 0.45).toFixed(3)}) ${p2.toFixed(
-      2
-    )}%, transparent ${p3.toFixed(2)}%)`;
+    ).toFixed(1)}%, rgba(255, 250, 240, ${hiAlpha.toFixed(2)}) ${p1.toFixed(
+      1
+    )}%, rgba(255, 252, 246, ${(hiAlpha * 0.42).toFixed(2)}) ${p2.toFixed(
+      1
+    )}%, transparent ${p3.toFixed(1)}%)`;
 
     return { px, py, progress };
   }
@@ -6037,6 +6086,16 @@
     if (desktop && targetIdx % 2 === 1) {
       targetIdx -= 1;
     }
+
+    if (state.isFlipping && !fromPoint) {
+      const committed =
+        state.pendingFlipTarget !== null ? state.pendingFlipTarget : state.currentPageIndex;
+      clearFlipAnimation();
+      state.currentPageIndex = committed;
+      renderSpread();
+      if (targetIdx === state.currentPageIndex) return;
+    }
+
     if (targetIdx === state.currentPageIndex && !fromPoint) return;
 
     if (prefersReducedMotion()) {
@@ -6047,24 +6106,18 @@
       return;
     }
 
-    if (state.isFlipping && !fromPoint) {
-      clearFlipAnimation();
-      state.currentPageIndex = targetIdx;
-      renderSpread();
-      return;
-    }
-
     const activeCy = fromPoint ? fromPoint.cy : pullFromTop ? 0 : el.bookSpread.clientHeight;
     const session = fromPoint
       ? fromPoint.session
       : beginCurlSession(targetIdx, direction, activeCy);
 
     state.isFlipping = true;
+    const isCancel = Boolean(fromPoint && fromPoint.cancel);
+    state.pendingFlipTarget = isCancel ? state.currentPageIndex : targetIdx;
     if (!fromPoint) {
       playPaperTurnSound();
     }
 
-    const isCancel = fromPoint && fromPoint.cancel;
     if (!isCancel) {
       syncLocalMp3ForPageIndex(targetIdx, { isBookOpen: true });
     }
@@ -6080,25 +6133,26 @@
       : 2 * W;
     const endPy = cy;
 
-    const duration = fromPoint ? (isCancel ? 270 : 380) : 700;
+    // Snappy, airy paper momentum (instant lift-off via cubic ease-out)
+    const duration = fromPoint ? (isCancel ? 165 : 210) : desktop ? 340 : 240;
     const startTime = performance.now();
 
     const stepFrame = (now) => {
       const elapsed = now - startTime;
       const t = Math.min(1, elapsed / duration);
-      // Cubic ease-in-out for natural paper momentum
-      const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      // Cubic ease-out: immediate responsive motion on Frame 1, silky deceleration
+      const ease = 1 - Math.pow(1 - t, 3);
 
       const curPx = startPx + (endPx - startPx) * ease;
       let curPy = startPy + (endPy - startPy) * ease;
 
-      // Graceful curved diagonal-arc lift on auto-turn clicks/buttons
-      if (!fromPoint) {
+      // Graceful light diagonal-arc lift on desktop auto-turns
+      if (!fromPoint && desktop) {
         const arc = Math.sin(Math.PI * ease);
         if (cy > H / 2) {
-          curPy = cy - 0.24 * H * arc;
+          curPy = cy - 0.16 * H * arc;
         } else {
-          curPy = cy + 0.2 * H * arc;
+          curPy = cy + 0.14 * H * arc;
         }
       }
 
@@ -6399,7 +6453,13 @@
     let lastTick = 0;
     const tick = (ts) => {
       state.atmosphereRafId = requestAnimationFrame(tick);
-      if (!state.atmosphereEnabled || prefersReducedMotion() || document.hidden) {
+      if (
+        !state.atmosphereEnabled ||
+        prefersReducedMotion() ||
+        document.hidden ||
+        state.isFlipping ||
+        state.isCoverAnimating
+      ) {
         return;
       }
       if (ts - lastTick < 32) return;
@@ -6502,7 +6562,7 @@
       el.bookView.classList.remove('is-closed');
       el.coverBookCard.classList.add('is-open-angle');
 
-      const waitMs = desktop ? 880 : 700;
+      const waitMs = desktop ? 600 : 440;
       setTimeout(() => {
         state.isCoverAnimating = false;
         state.isOpen = true;
@@ -6550,7 +6610,7 @@
       el.bookView.classList.add('is-closed');
       el.coverBookCard.classList.remove('is-open-angle');
 
-      const waitMs = desktop ? 880 : 700;
+      const waitMs = desktop ? 600 : 440;
       setTimeout(() => {
         state.isCoverAnimating = false;
         el.bookView.classList.remove('is-cover-animating');
@@ -6574,18 +6634,26 @@
       openBook(0, true);
       return;
     }
+    const baseIdx =
+      state.isFlipping && state.pendingFlipTarget !== null
+        ? state.pendingFlipTarget
+        : state.currentPageIndex;
     const step = isDesktopSpread() ? 2 : 1;
-    if (state.currentPageIndex + step < state.pages.length) {
-      animateCurvedTurn(state.currentPageIndex + step, 'next', false);
+    if (baseIdx + step < state.pages.length) {
+      animateCurvedTurn(baseIdx + step, 'next', false);
     }
   }
 
   function flipPrev() {
     if (!state.isOpen) return;
+    const baseIdx =
+      state.isFlipping && state.pendingFlipTarget !== null
+        ? state.pendingFlipTarget
+        : state.currentPageIndex;
     const step = isDesktopSpread() ? 2 : 1;
-    if (state.currentPageIndex - step >= 0) {
-      animateCurvedTurn(state.currentPageIndex - step, 'prev', false);
-    } else if (state.currentPageIndex > 0) {
+    if (baseIdx - step >= 0) {
+      animateCurvedTurn(baseIdx - step, 'prev', false);
+    } else if (baseIdx > 0) {
       animateCurvedTurn(0, 'prev', false);
     }
   }
@@ -7801,20 +7869,37 @@
       let rawPx;
       if (drag.desktop && drag.direction === 'next') {
         rawPx = e.clientX - drag.rect.left - drag.W;
+      } else if (!drag.desktop && drag.direction === 'next') {
+        rawPx = drag.W + 2 * (e.clientX - drag.startClientX);
+      } else if (!drag.desktop && drag.direction === 'prev') {
+        rawPx = 2 * (e.clientX - drag.startClientX);
       } else {
         rawPx = e.clientX - drag.rect.left;
       }
       const rawPy = e.clientY - drag.rect.top;
 
-      const res = updateCurlFrame(drag.session, rawPx, rawPy);
-      drag.lastPx = res.px;
-      drag.lastPy = res.py;
-      drag.lastProgress = res.progress;
+      drag.pendingRawPx = rawPx;
+      drag.pendingRawPy = rawPy;
+      if (!drag.moveRaf) {
+        const dRef = drag;
+        dRef.moveRaf = requestAnimationFrame(() => {
+          dRef.moveRaf = null;
+          if (!dRef.active || !dRef.session || drag !== dRef) return;
+          const res = updateCurlFrame(dRef.session, dRef.pendingRawPx, dRef.pendingRawPy);
+          dRef.lastPx = res.px;
+          dRef.lastPy = res.py;
+          dRef.lastProgress = res.progress;
+        });
+      }
     });
 
     const finishPointerDrag = (e, cancelled) => {
       if (!drag || e.pointerId !== drag.pointerId) return;
       const d = drag;
+      if (d.moveRaf) {
+        cancelAnimationFrame(d.moveRaf);
+        d.moveRaf = null;
+      }
       resetDrag();
 
       if (d.aborted) return;
