@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=15" />
+  <link rel="stylesheet" href="styles.css?v=16" />
 </head>
 <body>
   <!-- Dynamic Mood Desk Backdrop (adapts gently to active chapter & mood) -->
@@ -706,23 +706,23 @@
     <div class="music-tabs" role="tablist" aria-label="Pilih sumber musik">
       <button
         type="button"
-        id="tab-music-ambient"
+        id="tab-music-local"
         class="music-tab is-active"
         role="tab"
         aria-selected="true"
-        aria-controls="music-pane-ambient"
+        aria-controls="music-pane-local"
       >
-        Piano Offline
+        <span id="tab-local-label">Daftar Lagu (56)</span>
       </button>
       <button
         type="button"
-        id="tab-music-local"
+        id="tab-music-ambient"
         class="music-tab"
         role="tab"
         aria-selected="false"
-        aria-controls="music-pane-local"
+        aria-controls="music-pane-ambient"
       >
-        MP3 Lokal
+        Piano Offline
       </button>
       <button
         type="button"
@@ -832,38 +832,28 @@
         <div id="embed-preset-list" class="embed-preset-list" role="group" aria-label="Pilih lagu soundtrack bab"></div>
       </section>
 
-      <!-- Pane 3: Local MP3 Auto-Filtered Per Chapter (100% Offline) -->
+      <!-- Pane 3: Interactive 56-Song Jukebox & Auto-Filtered Per Chapter -->
       <section
         id="music-pane-local"
         class="music-pane is-hidden"
         role="tabpanel"
         aria-labelledby="tab-music-local"
       >
-        <div class="local-source-row">
-          <label class="tool-btn tool-btn--ghost local-file-btn" for="local-mp3-input">
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
-            </svg>
-            <span>Pilih File MP3</span>
-            <input
-              type="file"
-              id="local-mp3-input"
-              accept=".mp3,.m4a,.ogg,.wav,.flac,.aac,audio/*"
-              multiple
-              class="sr-only"
-            />
-          </label>
+        <div class="music-transport music-transport--jukebox">
           <button
             type="button"
-            id="btn-scan-music-folder"
-            class="tool-btn tool-btn--ghost"
-            title="Pindai ulang folder music/"
+            id="btn-local-prev"
+            class="tool-btn tool-btn--icon jukebox-ctrl-btn"
+            disabled
+            aria-label="Lagu sebelumnya"
+            title="Lagu sebelumnya"
           >
-            Pindai Folder
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="19 20 9 12 19 4 19 20" />
+              <line x1="5" y1="19" x2="5" y2="5" />
+            </svg>
           </button>
-        </div>
 
-        <div class="music-transport">
           <button
             type="button"
             id="btn-local-play"
@@ -877,21 +867,54 @@
               <rect x="6" y="4" width="4" height="16" />
               <rect x="14" y="4" width="4" height="16" />
             </svg>
-            <span id="local-play-label">Putar MP3</span>
+            <span id="local-play-label">Putar Lagu</span>
           </button>
 
           <button
             type="button"
             id="btn-local-next"
-            class="tool-btn tool-btn--ghost"
+            class="tool-btn tool-btn--icon jukebox-ctrl-btn"
             disabled
-            title="Putar lagu berikutnya di bab ini"
+            aria-label="Lagu berikutnya"
+            title="Lagu berikutnya"
           >
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
               <polygon points="5 4 15 12 5 20 5 4" />
               <line x1="19" y1="5" x2="19" y2="19" />
             </svg>
-            <span>Lanjut</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-local-shuffle"
+            class="tool-btn tool-btn--icon jukebox-ctrl-btn"
+            aria-pressed="false"
+            aria-label="Putar acak semua lagu"
+            title="Mode Acak (Shuffle)"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="16 3 21 3 21 8" />
+              <line x1="4" y1="20" x2="21" y2="3" />
+              <polyline points="21 16 21 21 16 21" />
+              <line x1="15" y1="15" x2="21" y2="21" />
+              <line x1="4" y1="4" x2="9" y2="9" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="btn-local-repeat"
+            class="tool-btn tool-btn--icon jukebox-ctrl-btn"
+            aria-pressed="false"
+            aria-label="Ulangi lagu ini terus-menerus"
+            title="Ulangi 1 Lagu"
+          >
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polyline points="17 1 21 5 17 9" />
+              <path d="M3 11V9a4 4 0 0 1 4-4h14" />
+              <polyline points="7 23 3 19 7 15" />
+              <path d="M21 13v2a4 4 0 0 1-4 4H3" />
+            </svg>
           </button>
         </div>
 
@@ -912,7 +935,7 @@
         </div>
 
         <p id="local-mp3-status" class="ambient-status">
-          Lagu otomatis berputar saat kamu membuka halaman bab yang sesuai.
+          56 lagu siap diputar — pilih bebas di daftar bawah atau biarkan berganti otomatis sesuai bab.
         </p>
 
         <div class="music-volume-row">
@@ -930,20 +953,59 @@
 
         <label class="music-switch">
           <input type="checkbox" id="local-auto-follow" checked />
-          <span>Putar otomatis &amp; crossfade sesuai bab yang dibuka</span>
+          <span>Ikuti suasana bab otomatis saat membalik halaman</span>
         </label>
 
         <div class="local-list-header">
-          <div class="music-section-label">Pemetaan Lagu Otomatis Per Bab</div>
+          <div id="local-list-heading" class="music-section-label">Koleksi Lengkap (56 Lagu)</div>
           <button type="button" id="btn-reset-mp3-map" class="local-reset-link is-hidden">
             Reset Auto
           </button>
         </div>
-        <div class="local-filter-row">
+
+        <div class="local-search-row">
+          <input
+            type="search"
+            id="local-search-input"
+            class="local-search-input"
+            placeholder="Cari judul lagu atau artis (Tulus, Nadin, Coldplay...)"
+            aria-label="Cari lagu di koleksi Diary 2026"
+            autocomplete="off"
+          />
+        </div>
+
+        <div id="local-filter-chips" class="local-filter-chips" role="group" aria-label="Filter koleksi lagu"></div>
+
+        <div class="local-filter-row sr-only">
           <label for="local-slot-filter" class="sr-only">Filter daftar lagu berdasarkan bab</label>
           <select id="local-slot-filter" class="local-track-select"></select>
         </div>
+
         <div id="local-track-list" class="local-track-list"></div>
+
+        <div class="local-source-row local-source-row--foot">
+          <label class="tool-btn tool-btn--ghost local-file-btn" for="local-mp3-input">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12" />
+            </svg>
+            <span>+ Tambah MP3 dari Perangkat</span>
+            <input
+              type="file"
+              id="local-mp3-input"
+              accept=".mp3,.m4a,.ogg,.wav,.flac,.aac,audio/*"
+              multiple
+              class="sr-only"
+            />
+          </label>
+          <button
+            type="button"
+            id="btn-scan-music-folder"
+            class="tool-btn tool-btn--ghost"
+            title="Pindai ulang folder music/"
+          >
+            Pindai Folder
+          </button>
+        </div>
       </section>
     </div>
 
@@ -1164,8 +1226,8 @@
   <!-- Offscreen Full Book Container for @media print / Save PDF -->
   <section id="print-book-root" class="print-book-root" aria-hidden="true"></section>
 
-  <script src="seed-data.js?v=15"></script>
-  <script src="music-catalog.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="seed-data.js?v=16"></script>
+  <script src="music-catalog.js?v=16"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

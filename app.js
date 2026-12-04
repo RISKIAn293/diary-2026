@@ -579,7 +579,7 @@
     soundEnabled: true,
     audioCtx: null,
     musicPanelOpen: false,
-    musicTab: 'ambient',
+    musicTab: 'local',
     hasSavedMusicTabPref: false,
     ambientPlaying: false,
     ambientSuiteId: 'sunyi',
@@ -595,7 +595,11 @@
     localCurrentTrackId: null,
     localMp3Volume: 0.6,
     localAutoFollow: true,
-    localSlotFilter: 'current',
+    localSlotFilter: 'all',
+    localSearchQuery: '',
+    localShuffle: false,
+    localRepeatOne: false,
+    localEditingTrackId: null,
     localSlotOverrides: {},
     localUserPaused: false,
     localErrorToastShown: false,
@@ -739,6 +743,7 @@
     btnCloseMusic: document.getElementById('btn-close-music'),
     tabMusicAmbient: document.getElementById('tab-music-ambient'),
     tabMusicLocal: document.getElementById('tab-music-local'),
+    tabLocalLabel: document.getElementById('tab-local-label'),
     tabMusicEmbed: document.getElementById('tab-music-embed'),
     musicPaneAmbient: document.getElementById('music-pane-ambient'),
     musicPaneLocal: document.getElementById('music-pane-local'),
@@ -753,9 +758,12 @@
     ambientSuiteList: document.getElementById('ambient-suite-list'),
     localMp3Input: document.getElementById('local-mp3-input'),
     btnScanMusicFolder: document.getElementById('btn-scan-music-folder'),
+    btnLocalPrev: document.getElementById('btn-local-prev'),
     btnLocalPlay: document.getElementById('btn-local-play'),
     localPlayLabel: document.getElementById('local-play-label'),
     btnLocalNext: document.getElementById('btn-local-next'),
+    btnLocalShuffle: document.getElementById('btn-local-shuffle'),
+    btnLocalRepeat: document.getElementById('btn-local-repeat'),
     localPlayerBar: document.getElementById('local-player-bar'),
     localTrackTitle: document.getElementById('local-track-title'),
     localTrackTime: document.getElementById('local-track-time'),
@@ -764,6 +772,9 @@
     localMp3Volume: document.getElementById('local-mp3-volume'),
     localMp3VolumeVal: document.getElementById('local-mp3-volume-val'),
     localAutoFollow: document.getElementById('local-auto-follow'),
+    localListHeading: document.getElementById('local-list-heading'),
+    localSearchInput: document.getElementById('local-search-input'),
+    localFilterChips: document.getElementById('local-filter-chips'),
     localSlotFilter: document.getElementById('local-slot-filter'),
     btnResetMp3Map: document.getElementById('btn-reset-mp3-map'),
     localTrackList: document.getElementById('local-track-list'),
@@ -2083,7 +2094,12 @@
 
       deck.addEventListener('ended', () => {
         if (idx !== state.localActiveDeck || !state.localPlaying) return;
-        const queue = pickTracksForSlot(resolveLocalSlotForCurrentSpread());
+        if (state.localRepeatOne) {
+          deck.currentTime = 0;
+          deck.play().catch(() => {});
+          return;
+        }
+        const queue = getActiveLocalQueue();
         if (!queue.length) {
           pauseLocalMp3();
           return;
@@ -2093,8 +2109,7 @@
           deck.play().catch(() => {});
           return;
         }
-        const curPos = queue.findIndex((t) => t.id === state.localCurrentTrackId);
-        const nextTrack = queue[(curPos + 1) % queue.length];
+        const nextTrack = pickNextTrackFromQueue(queue, 1);
         playLocalTrack(nextTrack, { crossfade: false });
       });
 
@@ -2258,9 +2273,60 @@
     renderMusicPanelUI();
   }
 
+  function getFilteredLocalTracks() {
+    if (!state.localTracks.length) return [];
+    const activeSlot = resolveLocalSlotForCurrentSpread();
+    let list;
+    if (state.localSlotFilter === 'all') {
+      list = state.localTracks;
+    } else if (state.localSlotFilter === 'current') {
+      const exact = state.localTracks.filter((t) => getEffectiveTrackSlot(t) === activeSlot);
+      list = exact.length > 0 ? exact : pickTracksForSlot(activeSlot);
+    } else {
+      list = state.localTracks.filter(
+        (t) => getEffectiveTrackSlot(t) === state.localSlotFilter
+      );
+    }
+    const q = String(state.localSearchQuery || '').trim().toLowerCase();
+    if (q) {
+      list = list.filter((t) => {
+        const slotLbl = getChapterSlotLabel(getEffectiveTrackSlot(t)).toLowerCase();
+        return (
+          t.displayTitle.toLowerCase().includes(q) ||
+          t.name.toLowerCase().includes(q) ||
+          slotLbl.includes(q)
+        );
+      });
+    }
+    return list;
+  }
+
+  function getActiveLocalQueue() {
+    if (!state.localTracks.length) return [];
+    if (state.localSlotFilter === 'current' && !state.localSearchQuery && !state.localShuffle) {
+      const chapQueue = pickTracksForSlot(resolveLocalSlotForCurrentSpread());
+      return chapQueue.length ? chapQueue : state.localTracks;
+    }
+    const filtered = getFilteredLocalTracks();
+    return filtered.length ? filtered : state.localTracks;
+  }
+
+  function pickNextTrackFromQueue(queue, step = 1) {
+    if (!queue.length) return null;
+    if (queue.length === 1) return queue[0];
+    const curPos = queue.findIndex((t) => t.id === state.localCurrentTrackId);
+    if (state.localShuffle) {
+      let randIdx = Math.floor(Math.random() * queue.length);
+      if (randIdx === curPos) randIdx = (curPos + 1) % queue.length;
+      return queue[randIdx];
+    }
+    const base = curPos === -1 ? (step > 0 ? -1 : 0) : curPos;
+    return queue[(base + step + queue.length) % queue.length];
+  }
+
   function toggleLocalPlay() {
     if (!state.localTracks.length) {
-      showToast('Tambahkan file MP3 di folder music/ atau klik Pilih File MP3.');
+      showToast('Tambahkan file MP3 dari perangkat untuk mulai memutar lagu.');
       return;
     }
     if (state.localPlaying) {
@@ -2270,23 +2336,45 @@
     state.localUserPaused = false;
     state.localServerBlocked = false;
     state.localErrorToastShown = false;
-    const queue = pickTracksForSlot(resolveLocalSlotForCurrentSpread());
+    const queue = getActiveLocalQueue();
     const cur = state.localTracks.find((t) => t.id === state.localCurrentTrackId);
-    if (cur && (!state.localAutoFollow || queue.some((t) => t.id === cur.id))) {
+    if (cur) {
       playLocalTrack(cur, { crossfade: false });
       return;
     }
-    const chosen = queue[0] || state.localTracks[0];
+    const chosen = state.localShuffle
+      ? pickNextTrackFromQueue(queue, 1)
+      : queue[0] || state.localTracks[0];
     playLocalTrack(chosen, { crossfade: false });
+  }
+
+  function playPrevLocalTrack() {
+    if (!state.localTracks.length) return;
+    state.localUserPaused = false;
+    if (state.localDecks) {
+      const deck = state.localDecks[state.localActiveDeck];
+      if (deck && deck.currentTime > 3.5) {
+        deck.currentTime = 0;
+        if (!state.localPlaying) {
+          state.localPlaying = true;
+          deck.play().catch(() => {});
+          renderMusicPanelUI();
+        }
+        return;
+      }
+    }
+    const queue = getActiveLocalQueue();
+    const list = queue.length > 1 ? queue : state.localTracks;
+    const prevTrack = pickNextTrackFromQueue(list, -1);
+    playLocalTrack(prevTrack, { crossfade: true });
   }
 
   function playNextLocalTrack() {
     if (!state.localTracks.length) return;
     state.localUserPaused = false;
-    const queue = pickTracksForSlot(resolveLocalSlotForCurrentSpread());
+    const queue = getActiveLocalQueue();
     const list = queue.length > 1 ? queue : state.localTracks;
-    const curPos = list.findIndex((t) => t.id === state.localCurrentTrackId);
-    const nextTrack = list[(curPos + 1) % list.length];
+    const nextTrack = pickNextTrackFromQueue(list, 1);
     playLocalTrack(nextTrack, { crossfade: true });
   }
 
@@ -2412,16 +2500,32 @@
       return;
     }
     files.sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
-    revokeLocalObjectUrls();
-    const mapped = files.map((file) => {
+    const existingNames = new Set(state.localTracks.map((t) => t.name));
+    let addedCount = 0;
+    for (const file of files) {
+      if (existingNames.has(file.name)) continue;
       const objUrl = URL.createObjectURL(file);
       state.localObjectUrls.push(objUrl);
-      return { name: file.name, url: objUrl };
-    });
-    applyLocalTrackList(mapped, 'picker');
+      const res = classifyTrackToSlot(file.name);
+      state.localTracks.push({
+        id: `local-user-${Date.now().toString(36)}-${addedCount}-${file.name}`,
+        name: file.name,
+        displayTitle: cleanTrackDisplayTitle(file.name),
+        url: objUrl,
+        autoSlot: res.slot,
+        matchedKeyword: res.matchedKeyword,
+      });
+      existingNames.add(file.name);
+      addedCount += 1;
+    }
+    state.localSlotFilter = 'all';
     switchMusicTab('local');
-    const matchedCount = state.localTracks.filter((t) => t.autoSlot !== 'umum').length;
-    showToast(`${state.localTracks.length} lagu dimuat (${matchedCount} otomatis cocok ke bab).`);
+    renderMusicPanelUI();
+    showToast(
+      addedCount > 0
+        ? `+${addedCount} lagu ditambahkan (total ${state.localTracks.length} lagu siap diputar).`
+        : 'Lagu tersebut sudah ada di daftar.'
+    );
   }
 
   async function scanServerMusicFolder({ quiet = false } = {}) {
@@ -2487,6 +2591,24 @@
     }
   }
 
+  const SHORT_SLOT_LABELS = {
+    'pembuka-2026': 'Prolog',
+    'april-2026': 'April',
+    'agustus-2026': 'Agustus',
+    'oktober-awal': 'Okt Awal',
+    'oktober-telepon': 'Telepon',
+    'oktober-jeda': 'Okt Jeda',
+    'untuk-kamu-2026': 'Untuk Kamu',
+    'terima-kasih-oktober-2026': 'Terima Kasih',
+    'desember-2026': 'Desember',
+    'desember-kesempatan-2026': '1 Des',
+    umum: 'Umum',
+  };
+
+  function getShortSlotLabel(slotId) {
+    return SHORT_SLOT_LABELS[slotId] || getChapterSlotLabel(slotId);
+  }
+
   function renderLocalTrackList() {
     if (!el.localTrackList || !el.localSlotFilter) return;
     el.localTrackList.innerHTML = '';
@@ -2496,11 +2618,9 @@
 
     if (!state.localTracks.length) {
       el.localSlotFilter.innerHTML = '';
-      el.localSlotFilter.classList.add('is-hidden');
+      if (el.localFilterChips) el.localFilterChips.innerHTML = '';
       return;
     }
-
-    el.localSlotFilter.classList.remove('is-hidden');
 
     const counts = {};
     for (const t of state.localTracks) {
@@ -2513,15 +2633,15 @@
     const activeSlotCount = counts[activeSlot] || 0;
 
     el.localSlotFilter.innerHTML = '';
-    const optCurrent = document.createElement('option');
-    optCurrent.value = 'current';
-    optCurrent.textContent = `Bab Aktif: ${activeSlotLabel} (${activeSlotCount} lagu)`;
-    el.localSlotFilter.appendChild(optCurrent);
-
     const optAll = document.createElement('option');
     optAll.value = 'all';
     optAll.textContent = `Semua Lagu (${state.localTracks.length} lagu)`;
     el.localSlotFilter.appendChild(optAll);
+
+    const optCurrent = document.createElement('option');
+    optCurrent.value = 'current';
+    optCurrent.textContent = `Bab Aktif: ${activeSlotLabel} (${activeSlotCount} lagu)`;
+    el.localSlotFilter.appendChild(optCurrent);
 
     for (const slot of LOCAL_CHAPTER_SLOTS) {
       const c = counts[slot.id] || 0;
@@ -2534,39 +2654,69 @@
     }
 
     const validFilter =
-      state.localSlotFilter === 'current' ||
       state.localSlotFilter === 'all' ||
+      state.localSlotFilter === 'current' ||
       Boolean(counts[state.localSlotFilter]);
     if (!validFilter) {
-      state.localSlotFilter = 'current';
+      state.localSlotFilter = 'all';
     }
     el.localSlotFilter.value = state.localSlotFilter;
 
-    let visibleTracks;
-    if (state.localSlotFilter === 'all') {
-      visibleTracks = state.localTracks;
-    } else if (state.localSlotFilter === 'current') {
-      const exact = state.localTracks.filter((t) => getEffectiveTrackSlot(t) === activeSlot);
-      visibleTracks = exact.length > 0 ? exact : pickTracksForSlot(activeSlot);
-    } else {
-      visibleTracks = state.localTracks.filter(
-        (t) => getEffectiveTrackSlot(t) === state.localSlotFilter
-      );
+    if (el.localFilterChips) {
+      el.localFilterChips.innerHTML = '';
+      const chipDefs = [
+        { id: 'all', label: `Semua (${state.localTracks.length})` },
+        { id: 'current', label: `Bab Aktif (${activeSlotCount})` },
+      ];
+      for (const slot of LOCAL_CHAPTER_SLOTS) {
+        const c = counts[slot.id] || 0;
+        if (c > 0) {
+          chipDefs.push({ id: slot.id, label: `${getShortSlotLabel(slot.id)} (${c})` });
+        }
+      }
+      for (const def of chipDefs) {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = 'local-filter-chip';
+        if (state.localSlotFilter === def.id) chip.classList.add('is-active');
+        chip.textContent = def.label;
+        chip.addEventListener('click', () => {
+          state.localSlotFilter = def.id;
+          renderLocalTrackList();
+        });
+        el.localFilterChips.appendChild(chip);
+      }
+    }
+
+    const visibleTracks = getFilteredLocalTracks();
+
+    if (el.localListHeading) {
+      const q = String(state.localSearchQuery || '').trim();
+      el.localListHeading.textContent = q
+        ? `Hasil Pencarian (${visibleTracks.length} dari ${state.localTracks.length} lagu)`
+        : state.localSlotFilter === 'all'
+        ? `Koleksi Lengkap (${state.localTracks.length} Lagu)`
+        : state.localSlotFilter === 'current'
+        ? `Lagu ${activeSlotLabel} (${visibleTracks.length})`
+        : `${getChapterSlotLabel(state.localSlotFilter)} (${visibleTracks.length})`;
     }
 
     if (!visibleTracks.length) {
       const emptyNote = document.createElement('p');
       emptyNote.className = 'local-empty-note';
-      emptyNote.textContent = 'Belum ada lagu di kategori bab ini.';
+      emptyNote.textContent = state.localSearchQuery
+        ? 'Tidak ada lagu yang cocok dengan pencarianmu.'
+        : 'Belum ada lagu di kategori bab ini.';
       el.localTrackList.appendChild(emptyNote);
       return;
     }
 
-    for (const track of visibleTracks) {
+    visibleTracks.forEach((track, idx) => {
       const item = document.createElement('div');
       item.className = 'local-track-item';
       const isCurrent = track.id === state.localCurrentTrackId;
       if (isCurrent) item.classList.add('is-active');
+      if (isCurrent && state.localPlaying) item.classList.add('is-playing');
 
       const top = document.createElement('div');
       top.className = 'local-track-item__top';
@@ -2574,58 +2724,93 @@
       const playBtn = document.createElement('button');
       playBtn.type = 'button';
       playBtn.className = 'local-track-play-trigger';
+
+      const numSpan = document.createElement('span');
+      numSpan.className = 'local-track-num';
+      numSpan.textContent =
+        isCurrent && state.localPlaying ? '♪' : String(idx + 1).padStart(2, '0');
+
+      const infoWrap = document.createElement('span');
+      infoWrap.className = 'local-track-info';
+
       const titleSpan = document.createElement('span');
       titleSpan.className = 'local-track-name';
       titleSpan.textContent = track.displayTitle;
-      playBtn.appendChild(titleSpan);
+
+      const subSpan = document.createElement('span');
+      subSpan.className = 'local-track-sub';
+      const effSlot = getEffectiveTrackSlot(track);
+      subSpan.textContent = state.localSlotOverrides[track.name]
+        ? `${getShortSlotLabel(effSlot)} · Manual`
+        : getShortSlotLabel(effSlot);
+
+      infoWrap.appendChild(titleSpan);
+      infoWrap.appendChild(subSpan);
+      playBtn.appendChild(numSpan);
+      playBtn.appendChild(infoWrap);
+
       playBtn.addEventListener('click', () => {
         playLocalTrack(track, { crossfade: true });
       });
       top.appendChild(playBtn);
 
-      if (isCurrent || state.localSlotOverrides[track.name]) {
+      if (isCurrent) {
         const badge = document.createElement('span');
         badge.className = 'local-track-badge';
-        badge.textContent = isCurrent && state.localPlaying
-          ? 'Berputar'
-          : state.localSlotOverrides[track.name]
-          ? 'Manual'
-          : 'Siap';
+        badge.textContent = state.localPlaying ? 'Putar' : 'Jeda';
         top.appendChild(badge);
       }
 
-      const select = document.createElement('select');
-      select.className = 'local-track-select';
-      select.setAttribute('aria-label', `Bab untuk ${track.displayTitle}`);
-      const effSlot = getEffectiveTrackSlot(track);
-      for (const slot of LOCAL_CHAPTER_SLOTS) {
-        const opt = document.createElement('option');
-        opt.value = slot.id;
-        opt.textContent =
-          slot.id === track.autoSlot && !state.localSlotOverrides[track.name]
-            ? `Auto · ${slot.label}`
-            : slot.label;
-        if (slot.id === effSlot) opt.selected = true;
-        select.appendChild(opt);
-      }
-      select.addEventListener('change', (e) => {
-        const nextSlot = e.target.value;
-        if (nextSlot === track.autoSlot) {
-          delete state.localSlotOverrides[track.name];
-        } else {
-          state.localSlotOverrides[track.name] = nextSlot;
-        }
-        savePreferences();
+      const mapBtn = document.createElement('button');
+      mapBtn.type = 'button';
+      mapBtn.className = 'local-track-map-btn';
+      const isEditing = state.localEditingTrackId === track.id;
+      if (isEditing) mapBtn.classList.add('is-open');
+      mapBtn.title = 'Atur bab untuk lagu ini';
+      mapBtn.setAttribute('aria-label', `Atur bab untuk ${track.displayTitle}`);
+      mapBtn.innerHTML =
+        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>';
+      mapBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        state.localEditingTrackId = isEditing ? null : track.id;
         renderLocalTrackList();
-        if (state.localPlaying && state.localAutoFollow) {
-          syncLocalMp3WithActiveChapter();
-        }
       });
+      top.appendChild(mapBtn);
 
       item.appendChild(top);
-      item.appendChild(select);
+
+      if (isEditing) {
+        const select = document.createElement('select');
+        select.className = 'local-track-select';
+        select.setAttribute('aria-label', `Bab untuk ${track.displayTitle}`);
+        for (const slot of LOCAL_CHAPTER_SLOTS) {
+          const opt = document.createElement('option');
+          opt.value = slot.id;
+          opt.textContent =
+            slot.id === track.autoSlot && !state.localSlotOverrides[track.name]
+              ? `Auto · ${slot.label}`
+              : slot.label;
+          if (slot.id === effSlot) opt.selected = true;
+          select.appendChild(opt);
+        }
+        select.addEventListener('change', (e) => {
+          const nextSlot = e.target.value;
+          if (nextSlot === track.autoSlot) {
+            delete state.localSlotOverrides[track.name];
+          } else {
+            state.localSlotOverrides[track.name] = nextSlot;
+          }
+          savePreferences();
+          renderLocalTrackList();
+          if (state.localPlaying && state.localAutoFollow) {
+            syncLocalMp3WithActiveChapter();
+          }
+        });
+        item.appendChild(select);
+      }
+
       el.localTrackList.appendChild(item);
-    }
+    });
   }
 
   function renderMusicPanelUI() {
@@ -2669,12 +2854,30 @@
       el.ambientStatus.textContent = 'Siap diputar · 100% offline tanpa MP3';
     }
 
-    // Local MP3 pane state
+    // Local MP3 Jukebox pane state
     const hasLocalTracks = state.localTracks.length > 0;
+    if (el.tabLocalLabel) {
+      el.tabLocalLabel.textContent = hasLocalTracks
+        ? `Daftar Lagu (${state.localTracks.length})`
+        : 'Daftar Lagu';
+    }
+    if (el.btnScanMusicFolder) {
+      el.btnScanMusicFolder.classList.toggle('is-hidden', !isLocalNodeHost());
+    }
+    if (el.btnLocalPrev) el.btnLocalPrev.disabled = !hasLocalTracks;
     el.btnLocalPlay.disabled = !hasLocalTracks;
     el.btnLocalNext.disabled = !hasLocalTracks;
     el.btnLocalPlay.classList.toggle('is-playing', state.localPlaying);
-    el.localPlayLabel.textContent = state.localPlaying ? 'Jeda MP3' : 'Putar MP3';
+    el.localPlayLabel.textContent = state.localPlaying ? 'Jeda' : 'Putar';
+
+    if (el.btnLocalShuffle) {
+      el.btnLocalShuffle.classList.toggle('is-active', state.localShuffle);
+      el.btnLocalShuffle.setAttribute('aria-pressed', state.localShuffle ? 'true' : 'false');
+    }
+    if (el.btnLocalRepeat) {
+      el.btnLocalRepeat.classList.toggle('is-active', state.localRepeatOne);
+      el.btnLocalRepeat.setAttribute('aria-pressed', state.localRepeatOne ? 'true' : 'false');
+    }
 
     const localPct = Math.round(state.localMp3Volume * 100);
     el.localMp3Volume.value = String(localPct);
@@ -2691,14 +2894,12 @@
 
     if (!hasLocalTracks) {
       el.localMp3Status.textContent =
-        window.location.protocol === 'file:'
-          ? 'Belum ada MP3 dimuat. Klik Pilih File MP3 di atas untuk memuat lagumu.'
-          : 'Belum ada MP3 terdeteksi. Taruh file di folder music/ lalu klik Pindai Folder, atau klik Pilih File MP3.';
+        'Belum ada lagu dimuat. Klik + Tambah MP3 dari Perangkat di bawah untuk memuat lagumu.';
     } else {
       const activeSlotLabel = getChapterSlotLabel(resolveLocalSlotForCurrentSpread());
       el.localMp3Status.textContent = state.localPlaying && curLocal
-        ? `Diputar untuk ${activeSlotLabel}: ${curLocal.displayTitle}`
-        : `${state.localTracks.length} MP3 siap · Target bab aktif: ${activeSlotLabel}`;
+        ? `Diputar (${getShortSlotLabel(getEffectiveTrackSlot(curLocal))}): ${curLocal.displayTitle}`
+        : `${state.localTracks.length} lagu tersedia · Bab aktif: ${activeSlotLabel}`;
     }
 
     renderMusicNowPlaying();
@@ -2744,6 +2945,12 @@
         }
         if (typeof prefs.localAutoFollow === 'boolean') {
           state.localAutoFollow = prefs.localAutoFollow;
+        }
+        if (typeof prefs.localShuffle === 'boolean') {
+          state.localShuffle = prefs.localShuffle;
+        }
+        if (typeof prefs.localRepeatOne === 'boolean') {
+          state.localRepeatOne = prefs.localRepeatOne;
         }
         if (prefs.localSlotOverrides && typeof prefs.localSlotOverrides === 'object') {
           state.localSlotOverrides = prefs.localSlotOverrides;
@@ -2801,6 +3008,8 @@
           musicTab: state.musicTab,
           localMp3Volume: state.localMp3Volume,
           localAutoFollow: state.localAutoFollow,
+          localShuffle: state.localShuffle,
+          localRepeatOne: state.localRepeatOne,
           localSlotOverrides: state.localSlotOverrides,
           embedUrl: state.embedUrl,
           embedLabel: state.embedLabel,
@@ -7512,8 +7721,41 @@
       state.localErrorToastShown = false;
       scanServerMusicFolder({ quiet: false });
     });
+    if (el.btnLocalPrev) {
+      el.btnLocalPrev.addEventListener('click', playPrevLocalTrack);
+    }
     el.btnLocalPlay.addEventListener('click', toggleLocalPlay);
     el.btnLocalNext.addEventListener('click', playNextLocalTrack);
+    if (el.btnLocalShuffle) {
+      el.btnLocalShuffle.addEventListener('click', () => {
+        state.localShuffle = !state.localShuffle;
+        savePreferences();
+        renderMusicPanelUI();
+        showToast(
+          state.localShuffle
+            ? 'Mode Acak (Shuffle) aktif untuk koleksi lagu.'
+            : 'Mode Acak (Shuffle) dimatikan.'
+        );
+      });
+    }
+    if (el.btnLocalRepeat) {
+      el.btnLocalRepeat.addEventListener('click', () => {
+        state.localRepeatOne = !state.localRepeatOne;
+        savePreferences();
+        renderMusicPanelUI();
+        showToast(
+          state.localRepeatOne
+            ? 'Ulangi 1 lagu aktif.'
+            : 'Ulangi 1 lagu dimatikan.'
+        );
+      });
+    }
+    if (el.localSearchInput) {
+      el.localSearchInput.addEventListener('input', (e) => {
+        state.localSearchQuery = e.target.value;
+        renderLocalTrackList();
+      });
+    }
 
     el.localSeekBar.addEventListener('input', (e) => {
       if (!state.localDecks) return;
