@@ -1,7 +1,18 @@
 # Lindungi foto asli berwarna & nama file CV pribadi agar tidak ikut ter-push ke GitHub
 Gambar/
 
-# File sementara sistem & penyimpanan lokal
+# File sementara sistem, unduhan belum selesai & duplikat browser di folder musik
 data/*.tmp
+*.crdownload
+music/**/* (1).*
+music/**/* (2).*
+music/Terbaru/Idgitaf - Satu-Satu (Official Music Video).mp3
+music/Terbaru/MAHALINI - SISA RASA (OFFICIAL MUSIC VIDEO).mp3
+music/Terbaru/Nadin Amizah - Bertaut (Official Music Video).mp3
+music/Terbaru/Nadin Amizah - Sorai (Official Music Video).mp3
+music/Terbaru/Penantian Berharga - Rizky Febian (Lirik).mp3
+music/Terbaru/TULUS - Cahaya (Official Lyric Video).mp3
+music/Terbaru/TULUS - Hati-Hati di Jalan (Official Lyric Video).mp3
+music/Terbaru/TULUS - Manusia Kuat (Official Lyric Video).mp3
 .DS_Store
 Thumbs.db
