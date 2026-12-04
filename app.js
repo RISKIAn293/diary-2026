@@ -374,13 +374,27 @@
     { id: 'terima-kasih-oktober-2026', label: 'Bab 6 · Terima Kasih, Oktober' },
     { id: 'desember-2026', label: 'Bab 7 · Desember' },
     { id: 'desember-kesempatan-2026', label: 'Bab 8 · 1 Des Kesempatan' },
+    { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
 
   const LOCAL_TRACK_RULES = [
     {
+      slot: 'puisi-penutup',
+      titles: [
+        'masa ini nanti',
+        'masa indah lainnnya',
+        'masa indah lainnya',
+      ],
+      artists: [],
+    },
+    {
       slot: 'pembuka-2026',
       titles: [
+        'perayaan mati rasa',
+        'untungnya hidup harus tetap berjalan',
+        'diri',
+        'bila',
         'runtuh',
         'evaluasi',
         'secukupnya',
@@ -416,16 +430,27 @@
         'happier',
         'let her go',
         'easy on me',
+        'satu bulan',
+        'pesan terakhir',
+        'aku yang salah',
+        'mengudara',
+        'bertahan terluka',
+        'usai',
+        'pilihan yang terbaik',
       ],
       artists: ['mahalini', 'budi doremi', 'james bay', 'passenger', 'adele'],
     },
     {
       slot: 'agustus-2026',
       titles: [
+        'rumah',
+        'kembali pulang',
+        'lihat kebunku',
+        'taman bunga',
+        'bahagia lagi',
         'yang patah tumbuh',
         'patah tumbuh',
         'hilang berganti',
-        'diri',
         'zona nyaman',
         'bertaut',
         'manusia kuat',
@@ -435,11 +460,21 @@
         'somewhere only we know',
         'castle on the hill',
       ],
-      artists: ['fourtwnty', 'dere', 'phillip phillips', 'keane'],
+      artists: ['fourtwnty', 'dere', 'phillip phillips', 'keane', 'suara kayu'],
     },
     {
       slot: 'oktober-awal',
       titles: [
+        'pesona sederhana',
+        'penjaga hati',
+        'lesung pipi',
+        'komang',
+        'dari planet lain',
+        'interaksi',
+        'dari mata',
+        'teman bahagia',
+        'tunggu apa lag',
+        'tunggu apa lagi',
         'jatuh suka',
         'siapkah kau',
         'menuju senja',
@@ -449,11 +484,16 @@
         'golden hour',
         'from the start',
       ],
-      artists: ['hivi', 'stephen sanchez', 'jvke', 'laufey'],
+      artists: ['hivi', 'stephen sanchez', 'jvke', 'laufey', 'raim laode', 'jaz'],
     },
     {
       slot: 'oktober-telepon',
       titles: [
+        'nyaman',
+        'bergema sampai selamanya',
+        'mengenal lebih jauh',
+        'mesra mesraannya kecil kecilan dulu',
+        'to the bone',
         'untuk perempuan',
         'dalam pelukan',
         'adelaide sky',
@@ -465,6 +505,16 @@
     {
       slot: 'oktober-jeda',
       titles: [
+        'apa mungkin',
+        'kata mereka ini berlebihan',
+        'bohongi hati',
+        'tak ada ujungnya',
+        'tak dianggap',
+        'rumah singgah',
+        'asing',
+        'lampu kuning',
+        'lantas',
+        'merasa indah',
         'waktu yang salah',
         'celengan rindu',
         'taruh',
@@ -472,11 +522,14 @@
         'all i want',
         'mr loverman',
       ],
-      artists: ['lord huron', 'kodaline', 'ricky montgomery'],
+      artists: ['lord huron', 'kodaline', 'ricky montgomery', 'juicy luicy'],
     },
     {
       slot: 'untuk-kamu-2026',
       titles: [
+        'surat cinta untuk starla',
+        'sedikit lebih lama',
+        'peri cintaku',
         'monokrom',
         'tenang',
         'sesuatu di jogja',
@@ -489,17 +542,23 @@
     {
       slot: 'terima-kasih-oktober-2026',
       titles: [
-        'kenangan manis',
         'anugerah terindah',
+        'sang dewi',
+        'kenangan manis',
+        'semua aku dirayakan',
         'everglow',
         'photograph',
         'merry christmas mr lawrence',
       ],
-      artists: ['pamungkas', 'sakamoto'],
+      artists: ['sakamoto'],
     },
     {
       slot: 'desember-2026',
       titles: [
+        'kota ini tak sama tanpamu',
+        'gala bunga matahari',
+        'hanya rindu',
+        'kisah sempurna',
         'desember',
         'december',
         'back to december',
@@ -522,9 +581,14 @@
     {
       slot: 'desember-kesempatan-2026',
       titles: [
+        'cinta luar biasa',
+        'bukti',
+        'bermuara',
+        'salahi aku',
+        'ku jatuh cinta lagi',
+        'berharap pada timur',
+        'janji setia',
         'amin paling serius',
-        'interaksi',
-        'semua aku dirayakan',
         'cahaya',
         'pelangi',
         'seberapa pantas',
@@ -539,8 +603,6 @@
         'daylight',
       ],
       artists: [
-        'sal priadi',
-        'nadin amizah',
         'sheila on 7',
         'maliq',
         'einaudi',
@@ -1913,6 +1975,7 @@
       { slot: 'terima-kasih-oktober-2026', re: /\b(?:terima\s+kasih\s+oktober|bab\s*6)\b/, kw: 'terima kasih oktober', pts: 100 },
       { slot: 'desember-2026', re: /\bbab\s*7\b/, kw: 'bab 7', pts: 100 },
       { slot: 'desember-kesempatan-2026', re: /\b(?:kesempatan|magrib|bab\s*8)\b/, kw: 'bab 8', pts: 100 },
+      { slot: 'puisi-penutup', re: /\b(?:puisi|epilog)\b/, kw: 'puisi', pts: 100 },
       { slot: 'pembuka-2026', re: /^01\b/, kw: '01', pts: 25 },
       { slot: 'april-2026', re: /^02\b/, kw: '02', pts: 25 },
       { slot: 'agustus-2026', re: /^03\b/, kw: '03', pts: 25 },
@@ -1950,22 +2013,31 @@
 
   function cleanTrackDisplayTitle(filename) {
     const raw = String(filename || '').replace(/\.[^/.]+$/, '');
+    const low = raw.toLowerCase().trim();
+    if (low.includes('masa ini, nanti') && low.includes('masa indah')) {
+      return 'Nuca - Masa Ini, Nanti, dan Masa Indah Lainnya';
+    }
+    if (low === 'perayaan mati rasa') {
+      return 'Umay Shahab & Natania Karin - Perayaan Mati Rasa';
+    }
     let cleaned = raw
       .replace(/_/g, ' ')
       .replace(/^\d{2}\s+/, '')
+      .replace(/\s*#\w+/gi, '')
       .replace(/\s*\(mp3\.pm\)/gi, '')
       .replace(
-        /\s*\((?:official\s+(?:music\s+|lyric\s+|live\s+)?video|official\s+audio|lyric\s*(?:&|and)?\s*chord\s+video|lyric\s+video|lyrics|lirik\s*lagu|lirik|audio)\)/gi,
+        /\s*[\(\[]\s*(?:official\s+(?:music\s+|lyric\s+|live\s+)?video|official\s+visualizer|official\s+audio|video\s+lirik\s+official|lyric\s*(?:&|and)?\s*chord\s+video|lyrics?\s+video|lirik\s+lyrics?|lyrics?|lirik\s*lagu|lirik|audio)\s*[\)\]]/gi,
         ''
       )
       .replace(/\s*\([^)]*ost[^)]*\)/gi, '')
       .replace(/\s*ost\.?[^()]*$/gi, '')
       .replace(
-        /\s*\b(?:official\s+(?:music\s+|lyric\s+|live\s+)?video|official\s+audio|lirik\s+terjemahan|lirik\s+lagu|in\s+dope|s\s+a\s+o\s+l\s+a|lisandro\s+polo\s+edit|instrumentalnyj|from\s+the\s+motion\s+picture\s+barbie)\b/gi,
+        /\s*\b(?:official\s+(?:music\s+|lyric\s+|live\s+)?video|official\s+audio|official\s+visualizer|lirik\s+terjemahan|lirik\s+lagu\s+indonesia|lirik\s+lagu|lirik\s+lyrics|lyrics|lirik|in\s+dope|s\s+a\s+o\s+l\s+a|lisandro\s+polo\s+edit|instrumentalnyj|from\s+the\s+motion\s+picture\s+barbie)\b/gi,
         ''
       )
+      .replace(/\bTunggu Apa Lag\b/i, 'Tunggu Apa Lagi')
       .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '')
-      .replace(/\s*\(\s*\)/g, '')
+      .replace(/\s*[\(\[]\s*[\)\]]/g, '')
       .replace(/\s{2,}/g, ' ')
       .replace(/^[\s\-–—]+|[\s\-–—]+$/g, '')
       .trim();
@@ -1991,12 +2063,16 @@
   }
 
   function resolveLocalSlotForPageIndex(pageIdx) {
+    const leftPg = state.pages[pageIdx];
+    const rightPg = isDesktopSpread() ? state.pages[pageIdx + 1] : null;
+    if ((leftPg && leftPg.kind === 'poem') || (rightPg && rightPg.kind === 'poem')) {
+      return 'puisi-penutup';
+    }
+
     const entryId = getSpreadEntryIdAt(pageIdx);
     if (!entryId) {
-      const leftPg = state.pages[pageIdx];
-      const rightPg = isDesktopSpread() ? state.pages[pageIdx + 1] : null;
       const isClosingKind = (pg) =>
-        pg && (pg.kind === 'poem' || pg.kind === 'time-capsule' || pg.kind === 'reader-reply');
+        pg && (pg.kind === 'time-capsule' || pg.kind === 'reader-reply');
       if (isClosingKind(leftPg) || isClosingKind(rightPg)) {
         return 'desember-kesempatan-2026';
       }
@@ -2055,7 +2131,9 @@
 
   function pickTracksForSlot(slotId) {
     let chain;
-    if (slotId === 'oktober-telepon') {
+    if (slotId === 'puisi-penutup') {
+      chain = ['puisi-penutup', 'desember-kesempatan-2026', 'umum'];
+    } else if (slotId === 'oktober-telepon') {
       chain = ['oktober-telepon', 'oktober-awal', 'oktober-jeda', 'umum'];
     } else if (slotId === 'oktober-jeda') {
       chain = ['oktober-jeda', 'oktober-awal', 'untuk-kamu-2026', 'umum'];
@@ -2069,7 +2147,13 @@
       const matched = state.localTracks.filter(
         (t) => getEffectiveTrackSlot(t) === candidateSlot
       );
-      if (matched.length > 0) return matched;
+      if (matched.length > 0) {
+        return matched.slice().sort((a, b) => {
+          const aNew = String(a.url || '').includes('/Terbaru/') ? 0 : 1;
+          const bNew = String(b.url || '').includes('/Terbaru/') ? 0 : 1;
+          return aNew - bNew;
+        });
+      }
     }
     return state.localTracks;
   }
@@ -2602,6 +2686,7 @@
     'terima-kasih-oktober-2026': 'Terima Kasih',
     'desember-2026': 'Desember',
     'desember-kesempatan-2026': '1 Des',
+    'puisi-penutup': 'Puisi Penutup',
     umum: 'Umum',
   };
 

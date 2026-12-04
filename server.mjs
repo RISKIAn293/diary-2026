@@ -71,6 +71,41 @@ function sendJson(res, status, data) {
   res.end(body);
 }
 
+function canonicalSongKey(filename) {
+  return filename
+    .toLowerCase()
+    .replace(/\.[a-z0-9]+$/i, '')
+    .replace(/\(\d+\)\s*$/g, '')
+    .replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
+    .replace(/#\w+/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .replace(/\b(official|music|video|lyric|lyrics|lirik|lagu|audio|visualizer|live|indonesia|mp3|pm)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .split(' ')
+    .filter(Boolean)
+    .sort()
+    .join(' ');
+}
+
+async function collectMusicFilesRecursive(dir, relPrefix = '') {
+  const out = [];
+  const dirents = await fs.readdir(dir, { withFileTypes: true });
+  for (const d of dirents) {
+    const rel = relPrefix ? `${relPrefix}/${d.name}` : d.name;
+    if (d.isDirectory()) {
+      out.push(...(await collectMusicFilesRecursive(path.join(dir, d.name), rel)));
+    } else if (
+      d.isFile() &&
+      AUDIO_EXTS.has(path.extname(d.name).toLowerCase()) &&
+      !/\(\d+\)\.[a-z0-9]+$/i.test(d.name)
+    ) {
+      out.push({ name: d.name, relPath: rel, inSubdir: Boolean(relPrefix) });
+    }
+  }
+  return out;
+}
+
 async function handleApi(req, res, urlPath) {
   if (urlPath === '/api/health' && req.method === 'GET') {
     sendJson(res, 200, { ok: true });
@@ -79,19 +114,28 @@ async function handleApi(req, res, urlPath) {
 
   if (urlPath === '/api/music' && req.method === 'GET') {
     try {
-      const dirents = await fs.readdir(MUSIC_DIR, { withFileTypes: true });
-      const names = dirents
-        .filter(
-          (d) =>
-            d.isFile() && AUDIO_EXTS.has(path.extname(d.name).toLowerCase())
-        )
-        .map((d) => d.name)
-        .sort((a, b) => a.localeCompare(b, 'id', { numeric: true }));
+      const raw = await collectMusicFilesRecursive(MUSIC_DIR);
+      raw.sort((a, b) => {
+        if (a.inSubdir !== b.inSubdir) return a.inSubdir ? 1 : -1;
+        return a.name.localeCompare(b.name, 'id', { numeric: true });
+      });
+      const seen = new Set();
+      const unique = [];
+      for (const item of raw) {
+        const key = canonicalSongKey(item.name);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        unique.push(item);
+      }
+      unique.sort((a, b) => a.name.localeCompare(b.name, 'id', { numeric: true }));
 
       sendJson(res, 200, {
-        files: names.map((name) => ({
+        files: unique.map(({ name, relPath }) => ({
           name,
-          url: `/music/${encodeURIComponent(name)}`,
+          url: `/music/${relPath
+            .split('/')
+            .map((seg) => encodeURIComponent(seg))
+            .join('/')}`,
         })),
       });
     } catch (err) {
@@ -166,18 +210,22 @@ const server = http.createServer(async (req, res) => {
       }
 
       const ext = path.extname(decoded).toLowerCase();
-      if (
+      const segs = decoded.split('/');
+      const hasUnsafeSeg =
         !decoded ||
         decoded.includes('\0') ||
-        path.basename(decoded) !== decoded ||
-        !AUDIO_EXTS.has(ext)
-      ) {
+        decoded.includes('\\') ||
+        segs.some((s) => !s || s === '.' || s === '..');
+      const resolvedMusicRoot = path.resolve(MUSIC_DIR);
+      const audioPath = path.resolve(MUSIC_DIR, ...segs);
+      const isInsideMusicDir =
+        audioPath.startsWith(`${resolvedMusicRoot}${path.sep}`);
+
+      if (hasUnsafeSeg || !isInsideMusicDir || !AUDIO_EXTS.has(ext)) {
         res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Invalid audio path');
         return;
       }
-
-      const audioPath = path.join(MUSIC_DIR, decoded);
       let stat;
       try {
         stat = await fs.stat(audioPath);
