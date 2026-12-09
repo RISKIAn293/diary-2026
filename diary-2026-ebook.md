@@ -842,10 +842,10 @@ Aku tidak ingin terlalu jauh menceritakan seluruh alur film itu di sini. Namun a
 
 Bedanya, hari ini kisah kami menuliskan akhir yang berbeda. Bukan tentang seseorang yang terpaksa mengikhlaskan orang yang dicintainya pergi, melainkan tentang dua orang yang akhirnya memilih untuk melangkah dan melanjutkan perjalanan bersama.
 
-Ada rasa teduh yang sulit kujelaskan setiap kali menyadari betapa mudahnya hati kami saling menemukan kecocokan meski baru benar-benar dekat di penghujung tahun ini—seolah-olah sejak awal memang sudah ada ketetapan baik yang diam-diam mempertemukan dua jiwa yang searah, persis sebagaimana sabda Rasulullah SAW:
+Barangkali memang begitulah hakikat sebuah rasa yang tumbuh tanpa dibuat-buat—tidak butuh skenario yang rumit atau panggung yang megah untuk terasa begitu utuh, sebagaimana kalimat hangat dari sebuah novel yang pernah kubaca:
 
-> "Ruh-ruh itu bagaikan pasukan yang berkelompok-kelompok. Mana saja yang saling mengenal di antara mereka niscaya akan saling bersatu dan akrab, dan mana saja yang saling merasa asing niscaya akan saling berselisih."
-> — Hadis Nabi Muhammad SAW, *HR. Muslim no. 2638*
+> "Cinta sejati selalu sederhana. Pengorbanan yang sederhana, kesetiaan yang tak menuntut apa pun, dan keindahan yang apa adanya."
+> — Tere Liye, *Daun yang Jatuh Tak Pernah Membenci Angin*
 
 ### BUKET BUNGA YANG TERLALU BESAR UNTUK DISEMBUNYIKAN
 
@@ -869,10 +869,10 @@ Dan saat akhirnya buket bunga itu berpindah ke tangannya, ada satu pemandangan y
 
 Yang membuat momen itu terasa berkali-kali lipat lebih istimewa, ternyata buket tersebut adalah **bunga pertama yang pernah ia terima dari seorang laki-laki**. Terdengar sederhana, tetapi entah mengapa fakta itu terasa begitu hangat di hatiku—ada kebahagiaan tersendiri menyadari bahwa tanpa sengaja aku diizinkan menjadi bagian dari sebuah pengalaman pertama yang manis di dalam hidupnya.
 
-Melihat senyum tulusnya saat memeluk buket bunga itu seketika mengingatkanku pada nasihat singkat namun teramat indah dari Rasulullah SAW tentang bagaimana sebuah pemberian yang ikhlas mampu menyuburkan kasih sayang di antara dua hati:
+Melihat senyum tulusnya saat memeluk buket bunga itu seketika mengingatkanku pada satu kalimat klasik dari buku *Pangeran Kecil* tentang mengapa perhatian kecil yang kita luangkan dengan sepenuh hati sanggup membuat sesuatu terasa begitu berarti:
 
-> "Salinglah memberi hadiah, niscaya kalian akan saling mencintai."
-> — Hadis Nabi Muhammad SAW, *HR. Al-Bukhari, Al-Adab Al-Mufrad no. 594*
+> "Waktu yang telah kauhabiskan untuk mawarmulah yang membuat mawarmu begitu penting."
+> — Antoine de Saint-Exupéry, *Pangeran Kecil*
 
 Dan lucunya lagi, ada satu kebetulan kecil yang sempat membuatku terkejut: tepat sebelum aku sempat menyerahkan buket itu, ia justru lebih dulu sempat menyinggung tentang bunga. Aku benar-benar tidak menyangka hal itu bakal keluar dari ucapannya—rasanya seperti kebetulan kecil yang manis sampai membuatku bertanya-tanya bagaimana bisa ia menebak sesuatu yang diam-diam sedang kusiapkan. Haha, beberapa hal memang tidak bisa direncanakan, tetapi selalu indah ketika dikenang.
 
@@ -910,10 +910,10 @@ Hari ini, kedekatan kami akhirnya menemukan namanya.
 
 Kami bukan lagi sekadar dua orang yang sedang saling menebak di tengah perkenalan, bukan pula dua orang yang menghabiskan waktu bersama tanpa kepastian arah. Hari ini, 6 Desember 2026, kami sepakat untuk menjadi sepasang kekasih.
 
-Sore di kedai kopi itu meneguhkan satu pelajaran besar di dalam dadaku: betapa manis buah dari keberanian untuk bersikap jujur atas perasaan dan niat baik sendiri, sebagaimana untaian hikmah Sahabat Rasul yang begitu dalam maknanya:
+Sore di kedai kopi itu meneguhkan satu pelajaran besar di dalam dadaku: betapa banyak hal indah di dunia ini yang hanya terbuka bagi mereka yang berani melangkah melampaui rasa takutnya sendiri, persis seperti pengingat tajam dari sastrawan besar Pramoedya Ananta Toer:
 
-> "Orang yang senantiasa berkata jujur akan memperoleh tiga perkara: kepercayaan, cinta, dan rasa hormat."
-> — Ali bin Abi Thalib r.a., *Untaian Hikmah Sahabat Rasul*
+> "Dalam hidup kita, cuma satu yang kita punya, yaitu keberanian. Kalau tidak punya itu, lantas apa harga hidup kita ini?"
+> — Pramoedya Ananta Toer
 
 Ketika ingatanku kembali melayang pada film *3726 MDPL* yang baru saja kami tonton beberapa jam sebelumnya, rasa syukur di dadaku terasa semakin melimpah. Aku bersyukur karena kisah kami tidak harus berhenti seperti kisah Rangga dan Andini. Tidak ada perpisahan yang terpaksa diterima, tidak ada bayang yang harus direlakan menjauh, dan tidak ada rasa yang harus terus dipendam oleh keadaan. Setidaknya, untuk hari ini, kami diberi kesempatan yang begitu indah untuk saling memilih dan menuliskan lanjutan cerita ini bersama-sama.
 
@@ -923,10 +923,10 @@ Justru karena menyadari itulah aku paham bahwa diterimanya perasaanku bukanlah s
 
 Ia telah menitipkan kepercayaannya kepadaku untuk mengisi ruang khusus di dalam hidupnya. Dan aku sedikit pun tidak ingin memperlakukan kepercayaan itu secara asal-asalan. Aku ingin menjaganya baik-baik, menghargainya dengan tulus, dan membuktikan lewat sikap nyata bahwa keputusannya hari ini tidak akan pernah menjadi sesuatu yang kelak harus ia sesali.
 
-Aku ingin menjaga perasaan dan kepercayaan ini bukan hanya dengan kata-kata manis, melainkan dengan akhlak, ketulusan, dan kesungguhan sikap—persis sebagaimana pesan bijak Buya Hamka tentang hakikat cinta yang tumbuh di atas hati yang baik:
+Aku ingin menjaga perasaan dan kepercayaan ini bukan sekadar mengikuti suasana hati yang mudah berubah, melainkan sebagai pilihan sadar yang kuteguhkan setiap hari—sebagaimana pemikiran mendalam Erich Fromm di dalam buku klasiknya:
 
-> "Cinta itu adalah perasaan yang mesti ada pada tiap-tiap diri manusia; ia laksana setetes embun yang turun dari langit, bersih dan suci. Jika ia jatuh pada tanah yang subur, di sana akan tumbuh kesucian hati, keikhlasan, setia, budi pekerti yang tinggi, dan perangai terpuji."
-> — Buya Hamka, *Tasawuf Modern*
+> "Cinta adalah sebuah keputusan, sebuah penilaian, dan sebuah janji. Andai cinta sekadar perasaan semata, tak akan pernah ada dasar bagi janji untuk saling mencintai selamanya."
+> — Erich Fromm, *The Art of Loving*
 
 Hari ini aku mengikat sebuah janji tenang kepada diriku sendiri. Aku ingin mencintainya dengan tulus, menjaganya dengan kesungguhan, dan menemaninya dengan kesetiaan. Aku ingin terus belajar memahami dirinya, menerima segala hal yang menjadi bagian dari hidupnya, serta bertumbuh bersama di dalam keadaan apa pun yang kelak menghampiri langkah kami.
 
@@ -954,10 +954,10 @@ Aku tidak pernah benar-benar tahu bagaimana caranya satu orang bisa datang lalu 
 
 Terima kasih telah hadir di perjalanan tahun ini, Naila. Terima kasih telah menjadi bagian dari kisah yang suatu hari nanti akan selalu kubaca kembali dengan senyum bahagia yang sama seperti detik ketika aku menuliskannya hari ini.
 
-Menuliskan setiap nama dan kebaikan itu satu per satu adalah caraku menjaga agar hatiku tidak pernah lupa berterima kasih—sebab Rasulullah SAW sendiri telah mengajarkan bahwa kesempurnaan syukur kepada Allah selalu berjalan seiring dengan rasa terima kasih kita kepada sesama manusia:
+Menuliskan setiap nama dan kebaikan itu satu per satu adalah caraku menjaga agar hatiku tidak pernah melupakan hangatnya kehadiran orang-orang baik di sekelilingku—karena sebagaimana ungkapan indah penyair dan penulis Maya Angelou:
 
-> "Tidak bersyukur kepada Allah, barang siapa yang tidak berterima kasih kepada manusia."
-> — Hadis Nabi Muhammad SAW, *HR. Abu Dawud no. 4811 & At-Tirmidzi no. 1954*
+> "Aku belajar bahwa orang mungkin akan melupakan apa yang kaukatakan, orang mungkin akan melupakan apa yang kaulakukan, tetapi orang tidak akan pernah melupakan bagaimana perasaan mereka saat bersamamu."
+> — Maya Angelou
 
 Aku belum tahu sejauh mana kelak perjalanan kami akan melangkah, atau berapa banyak lembar cerita lagi yang menunggu untuk kami tulis bersama. Tetapi satu hal yang pasti: aku ingin menjalani semuanya dengan kesungguhan. Aku ingin menjadikan hubungan ini ruang yang sehat bagi kami berdua untuk saling mengenal lebih dalam, saling menguatkan, dan saling bertumbuh menjadi pribadi yang jauh lebih baik.
 
@@ -1007,10 +1007,10 @@ Sebuah pelabuhan yang membuatku tidak lagi sibuk bertanya-tanya ke mana lagi kap
 
 Kapalku telah menempuh perjalanan yang begitu panjang demi menemukan pelabuhan yang tepat. Di sepanjang lautan itu, tidak sedikit ombak dan badai yang harus kuhadapi. Ada masa-masa ketika kapal ini kehilangan arah, ada kalanya harus bertahan keras di tengah angin kencang, bahkan beberapa kali hampir karam sebelum akhirnya kembali tegak berlayar. Namun dari seluruh perjalanan itulah aku akhirnya mengerti bahwa tidak semua tepian yang pernah disinggahi diciptakan untuk menjadi tempat menetap.
 
-Jika kutengok kembali seluruh ombak yang pernah membuatku belajar bersabar dan kini bermuara pada rasa syukur menemukanmu, aku teringat pada atsar mulia Sahabat Rasul, Umar bin Khattab r.a., yang memandang sabar dan syukur dengan kedudukan yang sama-sama agungnya:
+Jika kutengok kembali seluruh ombak dan perjalanan panjang yang harus kulewati sebelum akhirnya tiba di tepian yang tenang ini, aku baru benar-benar memahami kedalaman sebaris kalimat penyair besar Jalaluddin Rumi:
 
-> "Seandainya kesabaran dan rasa syukur adalah dua ekor kendaraan, aku tidak peduli mana di antara keduanya yang kukendarai."
-> — Umar bin Khattab r.a., *Atsar Sahabat Rasul*
+> "Ribuan cinta separuh hati harus ditinggalkan demi membawa satu hati yang utuh untuk pulang ke rumah."
+> — Jalaluddin Rumi
 
 Sampai akhirnya, aku menemukanmu.
 
@@ -1116,39 +1116,14 @@ Sampai jumpa di cerita-cerita berikutnya. *Mari kita ke sana.*
 
 ---
 
-## HALAMAN KHUSUS — QUOTES RISKI · DIARY 2026
-*Rangkaian Kutipan Pilihan dari Sepanjang Lembaran 2026*
+## HALAMAN TERAKHIR — QUOTES RISKI · YANG KUPELAJARI DARI 2026
+*Catatan Makna & Motivasi dari Sepanjang Perjalanan 2026*
 
-1. **Prolog · Awal 2026**
-   > "Menjadi orang baik bagi dunia di luar sana tidak pernah menuntutku untuk memadamkan kebaikan terhadap diriku sendiri; aku pun berhak menjadi tokoh utama di dalam ceritaku sendiri."
-   > — Riski, *Diary 2026*
-
-2. **April · Berdamai dengan Diri**
-   > "Melepaskan bukan berarti kalah atau menyerah—terkadang ia adalah bentuk paling jujur dari keberanian, memberi ruang lapang agar kebahagiaan yang jauh lebih layak bisa datang menempati tempatnya."
-   > — Riski, *Diary 2026*
-
-3. **Agustus · Rumah Kedua KSE**
-   > "Rumah tidak selalu berupa bangunan batu bata dengan atap dan jendela; rumah adalah tempat di mana kita diterima apa adanya tanpa harus menyamar menjadi orang lain."
-   > — Riski, *Diary 2026*
-
-4. **Oktober · Pertemuan & Hal Sederhana**
-   > "Ketika seseorang memiliki ruang khusus di dalam hati, hal-hal kecil kehilangan kesederhanaannya—sepenggal cerita, sambungan telepon larut malam, hingga semangkuk bakso hangat bisa berubah menjadi monumen kenangan."
-   > — Riski, *Diary 2026*
-
-5. **Jeda & Doa · Menjaga dengan Terhormat**
-   > "Menyayangi seseorang dengan benar bukan soal memaksa untuk selalu memiliki, melainkan menghormati arahnya, menjaga perasaannya, dan menitipkan kebahagiaannya dengan tenang di dalam doa."
-   > — Riski, *Diary 2026*
-
-6. **1 Desember · Berani Memperjuangkan**
-   > "Jangan bersembunyi di balik kata ikhlas hanya karena takut ditolak—sebab kesempatan dan takdir yang baik selalu mencari hati yang berani melangkah dengan niat tulus."
-   > — Riski, *Diary 2026*
-
-7. **6 Desember · Untukmu, Pelabuhanku**
-   > "Menemukan pelabuhan yang tepat bukan sekadar mencari tempat nyaman untuk bersandar saat laut tenang, melainkan kesediaan untuk tetap tinggal, menjaga, dan merawat rumah bersama ketika badai datang."
-   > — Riski, *Diary 2026*
-
-8. **Penutup 2026 · Mari Kita Ke Sana**
-   > "Hidup pada akhirnya bukan hanya tentang seberapa tinggi pencapaian yang diraih, melainkan tentang siapa yang hadir, siapa yang setia menemani, dan kenangan hangat apa yang kita rayakan sebelum melangkah menuju esok."
-   > — Riski, *Diary 2026*
-
-*— Riski, Catatan Penghujung 2026*
+> "Jangan pernah merasa hidupmu tertinggal hanya karena babak-babak awalnya terasa sunyi dan datar. Terkadang, tahun yang semula tampak hambar justru sedang diam-diam membentukmu agar berhenti mengecilkan diri di dalam cerita orang lain—sampai akhirnya kamu sadar bahwa kamu juga berhak menjadi tokoh utama di dalam hidupmu sendiri.
+>
+> Belajarlah berdamai dan melepaskan segala hal yang hanya melelahkan langkahmu. Melepaskan bukan tanda kekalahan; sering kali ia adalah keberanian paling jujur untuk memberi ruang lapang bagi rumah yang hangat, orang-orang baik, dan kebahagiaan yang jauh lebih layak untuk tinggal.
+>
+> Dan kelak, ketika semesta mempertemukanmu dengan seseorang atau kesempatan yang membuat harimu kembali berwarna, jangan bersembunyi di balik kata ikhlas hanya karena takut ditolak. Beranilah melangkah dengan niat yang tulus, jaga kepercayaan yang dititipkan kepadamu dengan kesungguhan, dan rayakan setiap hal sederhana selagi masih sempat.
+>
+> Sebab pada akhirnya, hidup bukan sekadar soal seberapa cepat kita sampai atau seberapa tinggi pencapaian yang kita raih—melainkan tentang keberanian untuk tetap bertumbuh setelah jatuh, ketulusan menjaga rumah dan pelabuhan yang telah kita temukan, serta siapa saja yang setia berjalan di samping kita menuju esok."
+> — Riski, *Diary 2026*

@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v10';
+  const STORAGE_KEY = 'diary_2026_ebook_v11';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v10',
     'diary_2026_ebook_v9',
     'diary_2026_ebook_v8',
     'diary_2026_ebook_v7',
@@ -53,52 +54,15 @@
   };
 
   const AUTHOR_QUOTES_COLLECTION = {
-    kicker: 'Halaman Khusus · Quotes Riski',
-    title: 'Jejak Kata dari Lembaran 2026',
-    subtitle: 'Rangkaian kutipan pribadi yang tumbuh dari setiap bab perjalanan tahun ini.',
-    quotes: [
-      {
-        numeral: 'I',
-        chapter: 'Prolog · Awal 2026',
-        text: 'Menjadi orang baik bagi dunia di luar sana tidak pernah menuntutku untuk memadamkan kebaikan terhadap diriku sendiri; aku pun berhak menjadi tokoh utama di dalam ceritaku sendiri.',
-      },
-      {
-        numeral: 'II',
-        chapter: 'April · Berdamai dengan Diri',
-        text: 'Melepaskan bukan berarti kalah atau menyerah—terkadang ia adalah bentuk paling jujur dari keberanian, memberi ruang lapang agar kebahagiaan yang jauh lebih layak bisa datang menempati tempatnya.',
-      },
-      {
-        numeral: 'III',
-        chapter: 'Agustus · Rumah Kedua KSE',
-        text: 'Rumah tidak selalu berupa bangunan batu bata dengan atap dan jendela; rumah adalah tempat di mana kita diterima apa adanya tanpa harus menyamar menjadi orang lain.',
-      },
-      {
-        numeral: 'IV',
-        chapter: 'Oktober · Hal-Hal Sederhana',
-        text: 'Ketika seseorang memiliki ruang khusus di dalam hati, hal-hal kecil kehilangan kesederhanaannya—sepenggal cerita, sambungan telepon larut malam, hingga semangkuk bakso hangat bisa berubah menjadi monumen kenangan.',
-      },
-      {
-        numeral: 'V',
-        chapter: 'Jeda & Doa · Menjaga dengan Terhormat',
-        text: 'Menyayangi seseorang dengan benar bukan soal memaksa untuk selalu memiliki, melainkan menghormati arahnya, menjaga perasaannya, dan menitipkan kebahagiaannya dengan tenang di dalam doa.',
-      },
-      {
-        numeral: 'VI',
-        chapter: '1 Desember · Berani Memperjuangkan',
-        text: 'Jangan bersembunyi di balik kata ikhlas hanya karena takut ditolak—sebab kesempatan dan takdir yang baik selalu mencari hati yang berani melangkah dengan niat tulus.',
-      },
-      {
-        numeral: 'VII',
-        chapter: '6 Desember · Untukmu, Pelabuhanku',
-        text: 'Menemukan pelabuhan yang tepat bukan sekadar mencari tempat nyaman untuk bersandar saat laut tenang, melainkan kesediaan untuk tetap tinggal, menjaga, dan merawat rumah bersama ketika badai datang.',
-      },
-      {
-        numeral: 'VIII',
-        chapter: 'Penutup 2026 · Mari Kita Ke Sana',
-        text: 'Hidup pada akhirnya bukan hanya tentang seberapa tinggi pencapaian yang diraih, melainkan tentang siapa yang hadir, siapa yang setia menemani, dan kenangan hangat apa yang kita rayakan sebelum melangkah menuju esok.',
-      },
+    kicker: 'Halaman Terakhir · Quotes Riski',
+    title: 'Yang Kupelajari dari 2026',
+    paragraphs: [
+      'Jangan pernah merasa hidupmu tertinggal hanya karena babak-babak awalnya terasa sunyi dan datar. Terkadang, tahun yang semula tampak hambar justru sedang diam-diam membentukmu agar berhenti mengecilkan diri di dalam cerita orang lain—sampai akhirnya kamu sadar bahwa kamu juga berhak menjadi tokoh utama di dalam hidupmu sendiri.',
+      'Belajarlah berdamai dan melepaskan segala hal yang hanya melelahkan langkahmu. Melepaskan bukan tanda kekalahan; sering kali ia adalah keberanian paling jujur untuk memberi ruang lapang bagi rumah yang hangat, orang-orang baik, dan kebahagiaan yang jauh lebih layak untuk tinggal.',
+      'Dan kelak, ketika semesta mempertemukanmu dengan seseorang atau kesempatan yang membuat harimu kembali berwarna, jangan bersembunyi di balik kata ikhlas hanya karena takut ditolak. Beranilah melangkah dengan niat yang tulus, jaga kepercayaan yang dititipkan kepadamu dengan kesungguhan, dan rayakan setiap hal sederhana selagi masih sempat.',
+      'Sebab pada akhirnya, hidup bukan sekadar soal seberapa cepat kita sampai atau seberapa tinggi pencapaian yang kita raih—melainkan tentang keberanian untuk tetap bertumbuh setelah jatuh, ketulusan menjaga rumah dan pelabuhan yang telah kita temukan, serta siapa saja yang setia berjalan di samping kita menuju esok.',
     ],
-    signature: '— Riski, Catatan Penghujung 2026',
+    signature: '— Riski · Diary 2026',
   };
 
   const MOOD_ARC_POINTS = [
@@ -4789,42 +4753,16 @@
     header.innerHTML = `
       <p class="author-quotes-kicker">${escapeHtml(AUTHOR_QUOTES_COLLECTION.kicker)}</p>
       <h2 class="author-quotes-title">${escapeHtml(AUTHOR_QUOTES_COLLECTION.title)}</h2>
-      <p class="author-quotes-subtitle">${escapeHtml(AUTHOR_QUOTES_COLLECTION.subtitle)}</p>
       <div class="author-quotes-rule" aria-hidden="true"></div>
+      <span class="author-quotes-mark" aria-hidden="true">“</span>
     `;
 
-    const quoteNodes = AUTHOR_QUOTES_COLLECTION.quotes.map((item) => {
-      const card = document.createElement('blockquote');
-      card.className = 'author-quote-item';
-
-      const meta = document.createElement('div');
-      meta.className = 'author-quote-item__meta';
-
-      const tag = document.createElement('span');
-      tag.className = 'author-quote-item__tag';
-      tag.textContent = `${item.numeral} · ${item.chapter}`;
-
-      const cardExport = document.createElement('button');
-      cardExport.type = 'button';
-      cardExport.className = 'quote-export-btn author-quote-item__export';
-      cardExport.setAttribute('data-export-card', 'quote');
-      cardExport.setAttribute('data-card-quote', item.text);
-      cardExport.setAttribute('data-card-cite', `— Riski · ${item.chapter}`);
-      cardExport.setAttribute('data-card-kicker', 'QUOTES RISKI · DIARY 2026');
-      cardExport.setAttribute('aria-label', `Simpan kartu PNG kutipan ${item.chapter}`);
-      cardExport.innerHTML =
-        '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>PNG</span>';
-
-      meta.appendChild(tag);
-      meta.appendChild(cardExport);
-
-      const textP = document.createElement('p');
-      textP.className = 'author-quote-item__text';
-      textP.textContent = `“${item.text}”`;
-
-      card.appendChild(meta);
-      card.appendChild(textP);
-      return card;
+    const paragraphNodes = AUTHOR_QUOTES_COLLECTION.paragraphs.map((text, idx) => {
+      const p = document.createElement('p');
+      p.className = 'author-quotes-body-p';
+      const isLast = idx === AUTHOR_QUOTES_COLLECTION.paragraphs.length - 1;
+      p.textContent = isLast ? `${text}”` : text;
+      return p;
     });
 
     const footer = document.createElement('div');
@@ -4844,24 +4782,27 @@
     footer.appendChild(sig);
     footer.appendChild(exportBtn);
 
-    const blocks = [header, ...quoteNodes, footer];
+    const blocks = [header, ...paragraphNodes, footer];
     const pages = [];
     let currentNodes = [];
 
     const flushPage = (isContinuation) => {
       const box = document.createElement('article');
       box.className = 'author-quotes-page';
+      const frame = document.createElement('div');
+      frame.className = 'author-quotes-frame';
       if (isContinuation) {
         const contKicker = document.createElement('p');
         contKicker.className = 'author-quotes-cont-kicker';
         contKicker.textContent = 'Quotes Riski · Lanjutan';
-        box.appendChild(contKicker);
+        frame.appendChild(contKicker);
       }
-      currentNodes.forEach((n) => box.appendChild(n));
+      currentNodes.forEach((n) => frame.appendChild(n));
+      box.appendChild(frame);
       pages.push({
         kind: 'author-quotes',
         headChapter: 'Quotes Riski',
-        headDate: isContinuation ? 'Halaman Penutup' : 'Catatan 2026',
+        headDate: isContinuation ? 'Halaman Terakhir' : 'Catatan 2026',
         entryId: null,
         isEntryStart: false,
         nodes: [box],
@@ -4869,12 +4810,12 @@
     };
 
     for (const node of blocks) {
-      const candidate = [
-        ...currentNodes.map((n) => n.cloneNode(true)),
-        node.cloneNode(true),
-      ];
-      const limitH = pages.length > 0 ? Math.max(120, maxHeight - 24) : maxHeight;
-      if (measureContentOverflow(candidate, limitH) && currentNodes.length > 0) {
+      const candidateWrap = document.createElement('div');
+      candidateWrap.className = 'author-quotes-frame';
+      currentNodes.forEach((n) => candidateWrap.appendChild(n.cloneNode(true)));
+      candidateWrap.appendChild(node.cloneNode(true));
+      const limitH = pages.length > 0 ? Math.max(120, maxHeight - 28) : Math.max(120, maxHeight - 8);
+      if (measureContentOverflow([candidateWrap], limitH) && currentNodes.length > 0) {
         flushPage(pages.length > 0);
         currentNodes = [node];
       } else {
@@ -7968,13 +7909,11 @@
       return;
     }
     if (mode === 'author-quotes') {
-      const highlights = AUTHOR_QUOTES_COLLECTION.quotes
-        .map((q) => `${q.numeral}. “${q.text}”`)
-        .join('\n\n');
+      const unifiedText = `“${AUTHOR_QUOTES_COLLECTION.paragraphs.join('\n\n')}”`;
       exportHeirloomCardPng({
         kicker: AUTHOR_QUOTES_COLLECTION.kicker,
         title: AUTHOR_QUOTES_COLLECTION.title,
-        body: highlights,
+        body: unifiedText,
         footer: AUTHOR_QUOTES_COLLECTION.signature,
         filename: 'quotes-riski-diary-2026.png',
         variant: 'poem',
