@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" fill="none">
+  <rect width="800" height="450" fill="#ffffff" />
+  <defs>
+    <!-- Authentic 2B Graphite Pencil Grain Filter -->
+    <filter id="pencil-grain" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" seed="19" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+
+    <pattern id="hatch-sky" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#62584e" stroke-width="0.48" stroke-opacity="0.22" />
+    </pattern>
+    <pattern id="hatch-light" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+      <line x1="0" y1="0" x2="0" y2="7" stroke="#534940" stroke-width="0.58" stroke-opacity="0.32" />
+    </pattern>
+    <pattern id="hatch-med" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+      <line x1="0" y1="0" x2="0" y2="5.5" stroke="#362f28" stroke-width="0.68" stroke-opacity="0.42" />
+      <line x1="2.8" y1="0" x2="2.8" y2="5.5" stroke="#4d433a" stroke-width="0.42" stroke-opacity="0.24" />
+    </pattern>
+    <pattern id="hatch-dark" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="#28221c" stroke-width="0.72" stroke-opacity="0.46" />
+      <line x1="0" y1="2.5" x2="5" y2="2.5" stroke="#383029" stroke-width="0.5" stroke-opacity="0.3" />
+    </pattern>
+    <radialGradient id="lantern-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#f7f1e3" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <g filter="url(#pencil-grain)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Soft Twilight Sky Vignette & Distant Hills -->
+    <ellipse cx="400" cy="170" rx="330" ry="128" fill="url(#hatch-sky)" opacity="0.65" />
+    <!-- Delicate twilight stars & crescent moon -->
+    <path d="M598 78 C588 82 584 95 591 105 C598 115 612 117 620 111 C608 112 599 104 599 92 C599 86 601 81 606 77 Z" fill="#ffffff" stroke="#2e2720" stroke-width="1.45" />
+    <path d="M168 82 L170 88 L176 90 L170 92 L168 98 L166 92 L160 90 L166 88 Z" fill="#3c342d" opacity="0.7" />
+    <path d="M466 64 L467.8 69 L473 71 L467.8 73 L466 78 L464.2 73 L459 71 L464.2 69 Z" fill="#3c342d" opacity="0.65" />
+    <circle cx="238" cy="68" r="1.6" fill="#463d35" />
+    <circle cx="352" cy="84" r="1.4" fill="#463d35" />
+    <circle cx="520" cy="108" r="1.6" fill="#463d35" />
+    <circle cx="662" cy="126" r="1.5" fill="#463d35" />
+
+    <!-- Soft drifting evening clouds -->
+    <path d="M412 128 Q438 118 468 124 Q492 118 518 128" stroke="#6a6056" stroke-width="1" stroke-opacity="0.45" />
+    <path d="M548 148 Q582 138 620 144 Q648 140 676 149" stroke="#6a6056" stroke-width="0.95" stroke-opacity="0.4" />
+
+    <!-- Distant Coastal Headland Horizon -->
+    <path d="M72 268 Q190 250 326 264 Q490 254 726 266" stroke="#4a4037" stroke-width="1.25" stroke-opacity="0.6" />
+    <path d="M460 262 Q528 232 612 246 Q666 254 714 265" fill="url(#hatch-light)" stroke="#4c4239" stroke-width="1.15" />
+
+    <!-- Cozy Harbor Cottage on Gentle Coastal Bluff (Left-Center) -->
+    <g transform="translate(106, 134)">
+      <!-- Gentle grass & rocky shoreline mound -->
+      <path d="M-24 148 C18 124 88 118 156 126 C214 132 254 140 282 152 L-18 156 Z" fill="url(#hatch-med)" stroke="#2f2821" stroke-width="1.45" />
+      <!-- Slender coastal trees beside house -->
+      <path d="M26 128 L26 62 M26 78 L12 68 M26 90 L40 80" stroke="#2f2821" stroke-width="1.65" />
+      <path d="M4 66 C-2 42 18 28 32 36 C46 30 58 46 48 64 C54 74 36 82 22 78 C8 82 -2 76 4 66 Z" fill="url(#hatch-light)" stroke="#352d26" stroke-width="1.35" />
+      <path d="M230 132 L230 78" stroke="#2f2821" stroke-width="1.5" />
+      <path d="M214 82 C208 62 224 50 238 58 C252 54 258 72 246 86 C234 94 218 92 214 82 Z" fill="url(#hatch-light)" stroke="#352d26" stroke-width="1.25" />
+
+      <!-- Wooden House Body -->
+      <path d="M58 64 L58 134 L198 134 L198 64 Z" fill="#ffffff" stroke="#28211b" stroke-width="1.95" />
+      <path d="M148 64 L198 64 L198 134 L148 134 Z" fill="url(#hatch-light)" />
+      <!-- Horizontal timber plank hints -->
+      <g stroke="#5c5248" stroke-width="0.7" stroke-opacity="0.45">
+        <line x1="60" y1="82" x2="196" y2="82" />
+        <line x1="60" y1="98" x2="196" y2="98" />
+        <line x1="60" y1="114" x2="196" y2="114" />
+      </g>
+      <!-- Pitched Roof & Chimney with gentle cozy smoke -->
+      <path d="M44 68 L128 16 L212 68 L204 72 L128 25 L52 72 Z" fill="url(#hatch-dark)" stroke="#241e18" stroke-width="2" />
+      <path d="M162 34 L162 12 L180 12 L180 45" fill="url(#hatch-med)" stroke="#28211b" stroke-width="1.65" />
+      <path d="M170 8 C164 -6 178 -14 172 -26" stroke="#5d5349" stroke-width="1.05" stroke-opacity="0.48" />
+      <!-- Warm Glowing Windows & Wooden Porch Door -->
+      <rect x="74" y="80" width="26" height="24" fill="url(#lantern-halo)" stroke="#28211b" stroke-width="1.65" />
+      <line x1="87" y1="80" x2="87" y2="104" stroke="#28211b" stroke-width="1.1" />
+      <line x1="74" y1="92" x2="100" y2="92" stroke="#28211b" stroke-width="1.1" />
+      <!-- Front door -->
+      <path d="M116 134 L116 86 C116 80 140 80 140 86 L140 134 Z" fill="url(#hatch-med)" stroke="#28211b" stroke-width="1.7" />
+      <circle cx="135" cy="110" r="1.6" fill="#ffffff" />
+      <!-- Side glowing window -->
+      <rect x="158" y="80" width="26" height="24" fill="url(#lantern-halo)" stroke="#28211b" stroke-width="1.65" />
+      <line x1="171" y1="80" x2="171" y2="104" stroke="#28211b" stroke-width="1.1" />
+      <line x1="158" y1="92" x2="184" y2="92" stroke="#28211b" stroke-width="1.1" />
+      <!-- Warm porch lantern hanging beside door -->
+      <line x1="108" y1="70" x2="108" y2="82" stroke="#28211b" stroke-width="1.2" />
+      <rect x="104" y="82" width="8" height="11" rx="2" fill="#ffffff" stroke="#28211b" stroke-width="1.3" />
+      <circle cx="108" cy="87" r="18" fill="url(#lantern-halo)" />
+    </g>
+
+    <!-- Wooden Harbor Pier Extending Out Into Calm Water -->
+    <g transform="translate(268, 276)">
+      <!-- Pier deck planks -->
+      <path d="M0 6 L208 20 L196 34 L-12 22 Z" fill="url(#hatch-light)" stroke="#2b241d" stroke-width="1.8" />
+      <g stroke="#4a4037" stroke-width="0.95" stroke-opacity="0.72">
+        <line x1="22" y1="8" x2="14" y2="23" />
+        <line x1="48" y1="10" x2="40" y2="25" />
+        <line x1="74" y1="12" x2="66" y2="27" />
+        <line x1="100" y1="13" x2="92" y2="28" />
+        <line x1="126" y1="15" x2="118" y2="30" />
+        <line x1="152" y1="17" x2="144" y2="32" />
+        <line x1="178" y1="18" x2="170" y2="33" />
+      </g>
+      <!-- Wooden pilings standing in the water -->
+      <path d="M18 24 L18 76 M76 28 L76 80 M136 31 L136 82 M190 34 L190 82" stroke="#28211b" stroke-width="3.2" />
+      <path d="M32 23 L32 64 M150 30 L150 68" stroke="#4a4037" stroke-width="2" />
+      <!-- Pier mooring lantern post at end of dock -->
+      <line x1="196" y1="20" x2="196" y2="-28" stroke="#28211b" stroke-width="2.1" />
+      <path d="M196 -26 L208 -26 L208 -18" stroke="#28211b" stroke-width="1.5" />
+      <rect x="203" y="-18" width="10" height="14" rx="2" fill="#ffffff" stroke="#28211b" stroke-width="1.4" />
+      <circle cx="208" cy="-11" r="24" fill="url(#lantern-halo)" />
+      <!-- Mooring rope tying boat gently to the pier -->
+      <path d="M192 22 C214 40 236 42 260 28" stroke="#3c332c" stroke-width="1.25" />
+    </g>
+
+    <!-- Peaceful Sailboat Securely Moored at the Pier (Right) -->
+    <g transform="translate(508, 174)">
+      <!-- Tall wooden mast & boom -->
+      <line x1="88" y1="8" x2="88" y2="128" stroke="#261f19" stroke-width="2.3" />
+      <line x1="88" y1="112" x2="162" y2="108" stroke="#261f19" stroke-width="1.9" />
+      <!-- Gently furled / resting mainsail & jib stays -->
+      <path d="M88 18 C118 42 140 72 154 108 L88 112 Z" fill="url(#hatch-light)" stroke="#2c251f" stroke-width="1.65" />
+      <path d="M88 18 C72 52 54 80 34 114 L88 114 Z" fill="#ffffff" stroke="#2c251f" stroke-width="1.45" />
+      <line x1="88" y1="10" x2="22" y2="120" stroke="#4c4239" stroke-width="1.05" stroke-opacity="0.72" />
+      <line x1="88" y1="10" x2="166" y2="120" stroke="#4c4239" stroke-width="1.05" stroke-opacity="0.72" />
+      <!-- Wooden boat hull resting calmly in harbor water -->
+      <path d="M18 122 L172 120 C164 142 142 150 96 150 C50 150 28 142 18 122 Z" fill="url(#hatch-med)" stroke="#241e18" stroke-width="2.1" />
+      <path d="M24 132 Q96 138 166 131" stroke="#241e18" stroke-width="1.1" />
+      <!-- Cabin & small round porthole -->
+      <path d="M62 122 L68 106 L124 106 L132 121" fill="#ffffff" stroke="#241e18" stroke-width="1.65" />
+      <circle cx="96" cy="114" r="3.6" fill="url(#hatch-dark)" stroke="#241e18" stroke-width="1.1" />
+    </g>
+
+    <!-- Calm Harbor Water Reflections & Ripples -->
+    <g stroke="#4b423a" stroke-width="1.1" stroke-opacity="0.52">
+      <path d="M132 344 Q210 339 294 345" />
+      <path d="M358 352 Q440 348 524 353" />
+      <path d="M498 338 Q592 332 692 339" />
+      <path d="M204 374 Q316 368 426 375" stroke-opacity="0.4" />
+      <path d="M472 378 Q580 374 676 380" stroke-opacity="0.4" />
+      <path d="M266 402 Q402 397 560 403" stroke-opacity="0.3" />
+    </g>
+    <!-- Soft lantern & boat shimmering reflections on water -->
+    <g stroke="#3c342d" stroke-width="0.95" stroke-opacity="0.38">
+      <line x1="464" y1="336" x2="486" y2="336" />
+      <line x1="458" y1="346" x2="492" y2="346" />
+      <line x1="466" y1="358" x2="484" y2="358" />
+      <line x1="566" y1="344" x2="640" y2="344" />
+      <line x1="580" y1="356" x2="626" y2="356" />
+      <line x1="590" y1="368" x2="616" y2="368" />
+    </g>
+  </g>
+</svg>

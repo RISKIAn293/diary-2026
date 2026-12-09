@@ -840,6 +840,8 @@ Film itu berkisah tentang Rangga, seorang pemuda yang mencintai seorang perempua
 
 Aku tidak ingin terlalu jauh menceritakan seluruh alur film itu di sini. Namun ada satu hal yang diam-diam membuatku tersenyum sendiri di dalam ruang gelap bioskop: di tengah cerita Rangga dan Andini yang terbentang di layar, aku justru sedang menjalani kisahku sendiri bersama seseorang yang duduk tepat di sampingku. Jika kisah mereka begitu indah hingga layak dibukukan dan difilmkan, aku merasa kisah kami pun menyimpan keindahannya sendiri. Mungkin tidak dituliskan oleh penulis terkenal, tidak berlatar puncak gunung setinggi 3726 meter, dan tidak dihiasi dialog puitis ala layar lebar. Tetapi bagiku, apa yang sedang kami rajut hari ini sedikit pun tidak kalah berharga.
 
+![Sketsa duduk berdampingan menonton film 3726 MDPL di ruang gelap bioskop](illustrations/desember-bioskop-3726.jpg)
+
 Bedanya, hari ini kisah kami menuliskan akhir yang berbeda. Bukan tentang seseorang yang terpaksa mengikhlaskan orang yang dicintainya pergi, melainkan tentang dua orang yang akhirnya memilih untuk melangkah dan melanjutkan perjalanan bersama.
 
 Barangkali memang begitulah hakikat sebuah rasa yang tumbuh tanpa dibuat-buat—tidak butuh skenario yang rumit atau panggung yang megah untuk terasa begitu utuh, sebagaimana kalimat hangat dari sebuah novel yang pernah kubaca:
@@ -863,11 +865,15 @@ Begitu melihat buket bunga itu secara langsung, ukurannya ternyata jauh lebih be
 
 Alhasil, kejutan yang seharusnya kuberikan setelah selesai menonton justru terpaksa kuberikan sebelum kami berangkat ke bioskop. Haha, kalau kuingat kembali sekarang, rasanya lucu sekali. Sebuah rencana romantis yang sudah dipersiapkan sedemikian matang berubah arah hanya karena aku salah memperkirakan ukuran bunga.
 
+![polaroid:sketch|Buket bunga 6 Desember — ternyata memang terlalu besar untuk disembunyikan, haha](photos/desember-buket-bunga.jpg)
+
 Namun barangkali, memang begitulah cara kenangan terbaik diciptakan. Tidak selalu harus sempurna mengikuti rencana—justru kekikukan dan kejutan kecil di luar dugaan itulah yang kelak membuat kita tersenyum setiap kali mengingatnya kembali.
 
 Dan saat akhirnya buket bunga itu berpindah ke tangannya, ada satu pemandangan yang membuat dadaku terasa penuh oleh bahagia: melihat binar senang di wajahnya ketika menerimanya. Sulit sekali melukiskan perasaanku pada detik itu. Selalu ada kehangatan yang tak ternilai ketika sesuatu yang kita siapkan dengan penuh perhatian ternyata mampu menerbitkan senyum tulus di wajah orang yang kita sayangi.
 
 Yang membuat momen itu terasa berkali-kali lipat lebih istimewa, ternyata buket tersebut adalah **bunga pertama yang pernah ia terima dari seorang laki-laki**. Terdengar sederhana, tetapi entah mengapa fakta itu terasa begitu hangat di hatiku—ada kebahagiaan tersendiri menyadari bahwa tanpa sengaja aku diizinkan menjadi bagian dari sebuah pengalaman pertama yang manis di dalam hidupnya.
+
+![polaroid:sketch|Senyum bahagianya saat memeluk bunga pertama yang kuberikan di tanggal 6 Desember](photos/desember-naila-buket.jpg)
 
 Melihat senyum tulusnya saat memeluk buket bunga itu seketika mengingatkanku pada satu kalimat klasik dari buku *Pangeran Kecil* tentang mengapa perhatian kecil yang kita luangkan dengan sepenuh hati sanggup membuat sesuatu terasa begitu berarti:
 
@@ -895,6 +901,8 @@ Dan hari ini adalah hari itu.
 Aku tidak perlu menuliskan setiap potongan dialog kami secara terperinci di lembaran ini—biarlah sebagian detail hangatnya tetap menjadi kenangan pribadi yang tersimpan manis di antara aku dan dirinya. Tetapi satu hal yang ingin selalu kuabadikan di sini adalah bahwa pada hari ini, aku akhirnya memberanikan diri menyampaikan seluruh perasaanku dan mengajaknya melangkah ke jenjang yang lebih jelas: menjadi sepasang kekasih.
 
 Waktu pun membawa kami singgah di sebuah kedai kopi. Di sore yang tenang dengan suasana yang sederhana itulah aku menarik napas pelan, mengumpulkan seluruh keberanianku, menyusun kata-kata sejujur mungkin, lalu mengutarakan niat yang selama ini tumbuh rapi di dalam hatiku.
+
+![Sketsa sore hangat di kedai kopi saat memberanikan diri mengutarakan perasaan](illustrations/desember-kedai-kopi-sore.jpg)
 
 Lalu, tahukah apa jawabannya?
 
@@ -981,6 +989,8 @@ Sebab pada akhirnya, hidup bukan hanya tentang seberapa tinggi pencapaian yang b
 
 **Untuk diriku di masa depan, jika suatu hari nanti kamu kembali membuka lembaran ini, ingatlah tanggal 6 Desember 2026.**
 
+![Sketsa buku diary terbuka, pena, kalender 6 Desember, dan jendela bintang menuju 2027](illustrations/desember-syukur-2026.svg)
+
 Ingatlah seorang dirimu yang pernah begitu gugup saat hendak menyatakan perasaan, yang hatinya begitu penuh bahagia ketika menerima sebuah jawaban, dan yang pada sore itu merasa hidup sedang menitipkan salah satu hadiah terindahnya. Ingatlah bagaimana kamu memulai semuanya. Jangan pernah lupakan keluargamu, perjuanganmu, orang-orang baik yang pernah menguatkanmu, dan terutama bagaimana kamu pernah begitu bersyukur atas kehadiran seseorang.
 
 Semoga saat kelak kamu membacanya kembali, kamu masih tetap menjadi pribadi yang tidak pernah kehilangan ketulusan dalam mencintai, tidak pernah berhenti memperjuangkan mimpi, dan tidak pernah lupa mensyukuri hal-hal sederhana yang membuat hidup begitu berarti.
@@ -1027,6 +1037,8 @@ Maka melalui tulisan ini, izinkan aku menyampaikan satu pinta kecil kepadamu.
 Kapalku akhirnya telah menemukan tempatnya. Setelah sekian panjang perjalanan yang kulalui, setelah begitu banyak ombak dan badai yang pernah membuatnya hampir menyerah, kini aku ingin menambatkan sauh dan berlabuh lebih lama di sini.
 
 Aku ingin mengenal setiap sudut pelabuhan ini, memahami segala hal yang hidup di dalamnya, lalu perlahan-lahan membangun sebuah rumah yang hangat di kawasan ini. Aku ingin menjadikan tempat ini bukan sekadar persinggahan sementara yang memberi teduh sesaat, melainkan rumah yang ingin kujaga dan kurawat dengan sepenuh hati.
+
+![Sketsa rumah kayu hangat berlentera di tepi dermaga tenang tempat perahu layar berlabuh](illustrations/desember-rumah-pelabuhan.svg)
 
 Jika berkenan, izinkan aku tinggal dan menetap lebih lama di pelabuhan ini. Izinkan aku menjadi bagian dari cerita-cerita baik yang kelak tumbuh di dalamnya. Aku ingin merangkai banyak kenangan, melewati berbagai musim bersamamu, menghadapi ombak yang barangkali suatu hari kembali datang, dan tetap berusaha menjaga kapal ini agar tidak pernah kehilangan arah.
 

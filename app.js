@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v11';
+  const STORAGE_KEY = 'diary_2026_ebook_v12';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v11',
     'diary_2026_ebook_v10',
     'diary_2026_ebook_v9',
     'diary_2026_ebook_v8',
@@ -196,12 +197,28 @@
       src: 'illustrations/desember-kesempatan-kembali.jpg',
     },
     {
+      alt: 'Sketsa duduk berdampingan menonton film 3726 MDPL di ruang gelap bioskop',
+      src: 'illustrations/desember-bioskop-3726.jpg',
+    },
+    {
+      alt: 'Sketsa sore hangat di kedai kopi saat memberanikan diri mengutarakan perasaan',
+      src: 'illustrations/desember-kedai-kopi-sore.jpg',
+    },
+    {
       alt: 'Sketsa buket bunga yang terlalu besar untuk disembunyikan, dua cangkir kopi, dan tiket bioskop di sore 6 Desember',
       src: 'illustrations/desember-buket-kopi.jpg',
     },
     {
+      alt: 'Sketsa buku diary terbuka, pena, kalender 6 Desember, dan jendela bintang menuju 2027',
+      src: 'illustrations/desember-syukur-2026.svg',
+    },
+    {
       alt: 'Sketsa perahu layar yang akhirnya berlabuh tenang di pelabuhan senja bersama rumah hangat di tepian',
       src: 'illustrations/desember-pelabuhanku.jpg',
+    },
+    {
+      alt: 'Sketsa rumah kayu hangat berlentera di tepi dermaga tenang tempat perahu layar berlabuh',
+      src: 'illustrations/desember-rumah-pelabuhan.svg',
     },
     {
       alt: 'Sketsa dua langkah yang berjalan beriringan menyusuri jalan senja menuju cakrawala baru',
@@ -7073,6 +7090,8 @@
     { src: 'photos/wanita-spesial-batik.jpg', caption: 'Tak pernah ada foto kita berdua — hanya potret dari arsip KSE ini yang kusimpan baik-baik' },
     { src: 'photos/desember-kucing-tidur.jpg', caption: 'Teman sunyi di malam-malam Desember — tenang, hangat, dan apa adanya' },
     { src: 'photos/wanita-spesial-blazer.jpg', caption: 'Sosok spesial di balik cerita — tetap kudamba dan kusebut baik-baik dalam doa' },
+    { src: 'photos/desember-buket-bunga.jpg', caption: 'Buket bunga 6 Desember — ternyata memang terlalu besar untuk disembunyikan, haha' },
+    { src: 'photos/desember-naila-buket.jpg', caption: 'Senyum bahagianya saat memeluk bunga pertama yang kuberikan di tanggal 6 Desember' },
   ];
 
   function resolveImageAssetUrl(src) {
