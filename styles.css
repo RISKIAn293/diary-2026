@@ -3637,7 +3637,7 @@ html[data-theme='lamp'] .lightbox-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 5px;
   padding-left: 16px;
 }
 
@@ -3656,7 +3656,7 @@ html[data-theme='lamp'] .lightbox-card {
   display: flex;
   align-items: flex-start;
   text-align: left;
-  padding: 5px 8px;
+  padding: 4px 8px;
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;

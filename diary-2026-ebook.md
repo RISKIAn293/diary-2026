@@ -1,6 +1,6 @@
-# Diary 2026
+# DIARY 2026
 
-*Tentang tahun yang terasa hambar, perjalanan untuk menemukan diri sendiri, dan seseorang yang tanpa sengaja menjadi warna paling indah.*
+*Tentang tahun yang semula terasa hambar, perjalanan menemukan diri sendiri, dan seseorang yang tanpa sengaja menjadi warna paling indah serta pelabuhan di penghujung 2026.*
 
 ---
 
@@ -53,48 +53,42 @@ Dan barangkali, tanpa pernah kusadari sebelumnya, perjalanan panjang untuk menem
 
 ---
 
-## APRIL — KETIKA AKU KEMBALI MEMBUKA HATI
+## APRIL — BERDAMAI DENGAN MASA LALU DAN MEMILIH DIRI SENDIRI
 *April · April 2026*
 
 > "Daun yang jatuh tak pernah membenci angin, dia membiarkan dirinya jatuh begitu saja. Tak melawan, mengikhlaskan semuanya."
 > — Tere Liye, *Daun yang Jatuh Tak Pernah Membenci Angin*
 
-Kalender terus bergerak maju, hingga langkahku tiba di ambang bulan April. Bulan yang menjadi saksi ketika aku memberanikan diri membuka kembali pintu hati yang sempat lama kututup rapat, berharap kali ini aku siap untuk kembali merasakan cinta—meski kelak bulan ini pula yang mengajarkanku bagaimana sehelai daun belajar gugur tanpa pernah membenci angin yang membawanya pergi.
+Kalender terus bergerak maju, hingga langkahku tiba di ambang bulan April. Setelah melewati bulan-bulan awal tahun yang terasa begitu riuh di luar namun sunyi di dalam, April menjadi jeda hening yang mengajarkanku bagaimana sehelai daun belajar gugur tanpa pernah membenci angin—dan bagaimana seseorang belajar melepaskan beban lama agar langkahnya kembali ringan.
 
-Pada bulan itu aku bertemu dengan seseorang. Dari perkenalan yang sederhana, perlahan tumbuh rasa, perhatian, keinginan untuk menjaga, hingga aku benar-benar menaruh hati dan menyayanginya. Saat itu, niatku sangat sederhana: aku ingin menjalani sebuah kedekatan dengan cara yang baik dan dewasa. Aku ingin memberi kesempatan kepada diriku sendiri untuk merasakan hangatnya mencintai seseorang, memiliki teman berbagi cerita sepulang hari yang panjang, dan diam-diam berharap bahwa kali ini semesta mengizinkan semuanya berjalan sejalan dengan doa yang kupanjatkan.
+Di bulan ini, aku memutuskan untuk berhenti sejenak dan duduk jujur dengan diriku sendiri. Terlalu lama rasanya kepalaku dipenuhi oleh hal-hal yang tidak selalu berada di bawah kendaliku: ekspektasi yang terlalu berat, lelah yang selama ini kutahan diam-diam, serta bab-bab lama yang semestinya sudah lama kututup namun tanpa sadar masih kubawa ke mana-mana. Aku sempat beberapa kali mencoba memaksa segala hal berjalan seperti yang kubayangkan, berharap semua celah bisa kutambal sendiri agar terlihat baik-baik saja.
 
-Namun, harapan sering kali harus berhadapan dengan kenyataan bahwa perjalanan dua hati tidak pernah selalu berjalan di atas jalan yang rata dan mulus.
+Namun semakin lama aku menatap ke depan, aku mulai menyadari satu kebenaran yang sederhana namun menenangkan: tidak semua hal yang pernah melelahkan harus terus dipertahankan di dalam kepala.
 
-Seiring waktu, ada banyak rintangan yang bermunculan. Ada masalah-masalah yang datang bertubi-tubi, ada perbedaan yang terasa semakin tajam, dan ada keadaan yang membuat kedekatan kami kian berat untuk dijalani dengan tenang. Kami bukan tidak berusaha. Beberapa kali kami duduk mencoba memperbaiki keadaan yang retak. Ada kata maaf yang diucapkan dengan sungguh-sungguh, ada keinginan untuk saling menambal luka, ada upaya keras agar semuanya bisa kembali seperti semula. Akan tetapi, semakin lama aku menatap ke depan, aku mulai menyadari satu kebenaran yang pahit: tidak semua hal bisa dipertahankan hanya bermodalkan masih ada perasaan.
+Ada terlalu banyak pertimbangan yang selama ini membebani bahu, terlalu banyak overthinking di balik layar, dan terlalu banyak suara dari luar yang justru membuatku lupa mendengar isi hatiku sendiri. Sampai akhirnya aku tiba pada satu persimpangan yang sunyi—di mana aku sadar bahwa terus memaksakan diri memikul sesuatu yang sudah tak lagi searah hanya akan menghambat langkahku menuju hal-hal baik di depan sana.
 
-Ada terlalu banyak pertimbangan yang memberatkan bahu, terlalu banyak hal yang terjadi di balik layar, dan terlalu banyak keadaan yang justru menghambat langkah kami berdua. Sampai akhirnya aku tiba pada satu persimpangan yang sunyi—di mana aku tidak lagi melihat arah yang jelas ke mana kedekatan itu akan berujung. Aku tidak tahu harus melangkah ke sisi mana lagi, dan perlahan aku mulai merasa bahwa memaksakan diri untuk terus bertahan justru hanya akan membuat kami berdua semakin kesulitan menjalani kehidupan masing-masing.
+Akhirnya, dengan kesadaran yang utuh dan napas yang lebih lapang, aku memilih untuk berdamai dan melepaskan.
 
-Akhirnya, dengan kesadaran yang utuh meski dada terasa berat, aku memilih untuk pergi.
+![Sketsa jalan setapak dan daun gugur — belajar melangkah ringan](illustrations/april-melepaskan.jpg)
 
-![Sketsa jalan setapak bercabang dan daun gugur](illustrations/april-melepaskan.jpg)
+Ada banyak hal dan catatan kecil dari fase yang melelahkan itu yang sengaja tidak perlu kujabarkan satu per satu di dalam halaman diary ini. Biarlah sebagian dari proses itu tetap tersimpan rapi antara aku dan waktu yang mendewasakanku. Aku tidak ingin terus menumpuk semua beban lama itu di ruang pikiran. Aku ingin membiarkan hal-hal yang tidak lagi menguatkan luruh secara perlahan—bukan karena semuanya tidak pernah memberi pelajaran, melainkan karena aku tahu hidupku harus terus berjalan maju.
 
-Ada banyak detail dan luka kecil yang sengaja tidak kutuliskan secara utuh di dalam halaman diary ini. Biarlah sebagian dari kisah itu tetap tersimpan rapi sebagai rahasia antara aku dan waktu yang membawanya pergi. Aku tidak ingin terus menumpuk semua kepedihan itu di ruang kepalaku. Aku ingin membiarkan beberapa hal luruh dan menghilang secara perlahan—bukan karena kisah itu tidak pernah berarti, melainkan karena aku tahu aku tetap harus melanjutkan hidup.
+Di tengah proses menata ulang langkah pada bulan April itulah, aku menemukan satu kesadaran yang jauh lebih berharga: ternyata aku juga perlu mencintai dan menghargai diriku sendiri.
 
-Di tengah reruntuhan harapan pada bulan itu, aku justru menemukan satu kesadaran yang jauh lebih berharga: ternyata aku juga sangat mencintai diriku sendiri.
+Aku mulai mengerti bahwa diriku bukanlah sesuatu yang boleh terus-menerus diabaikan demi memenuhi tuntutan keadaan. Masih ada tanggung jawab besar yang menunggu di pundakku, masih ada orang tua dan keluarga yang ingin kubahagiakan, masih ada mimpi yang harus kuperjuangkan dengan sungguh-sungguh, dan masih ada tujuan hidup yang tidak boleh ikut terhenti hanya karena aku terlalu lama terjebak dalam lelahku sendiri.
 
-Aku mulai mengerti bahwa diriku bukanlah sesuatu yang boleh terus-menerus dikorbankan atau diabaikan demi mempertahankan sesuatu yang sudah kehilangan arah. Masih ada tanggung jawab besar yang menunggu di pundakku, masih ada mimpi yang harus kuperjuangkan dengan sungguh-sungguh, dan masih ada tujuan hidup yang tidak boleh ikut terhenti hanya karena sebuah kedekatan gagal berlabuh sebagaimana mestinya.
+Maka aku memilih untuk memutar arah, kembali berjalan menapaki jalan yang memang seharusnya kutuju dengan kepala yang lebih tegak.
 
-Maka aku memilih untuk memutar langkah, kembali berjalan menapaki arah yang memang seharusnya kutuju.
+Bukan berarti fase-fase yang pernah kulewati sebelumnya tidak meninggalkan arti. Aku justru bersyukur atas setiap ujian kecil yang menempaku hingga sampai di titik ini. Ada banyak cermin pelajaran yang kupetik dari rasa jatuh dan ragu itu, dan ada bagian dari diriku yang perlahan tumbuh jauh lebih tenang serta lebih dewasa setelah kabut pikiran itu berlalu.
 
-Bukan berarti perasaan yang pernah tumbuh itu hanyalah ilusi. Aku sungguh bahagia pernah mengenalnya. Aku bersyukur pernah diberi kesempatan untuk merasakan hangatnya kedekatan itu, meski singkat. Namun, aku juga harus belajar menerima dengan lapang dada bahwa terkadang dua orang yang sama-sama memiliki rasa belum tentu berdiri di titik kesiapan yang sama untuk melangkah lebih jauh.
+Ketika aku menoleh kembali pada masa-masa berat itu tanpa rasa marah atau menyesal, aku baru benar-benar memahami makna keikhlasan yang begitu teduh dari kalimat Tere Liye: bahwa daun yang gugur tidak pernah membenci angin; ia sekadar percaya bahwa setelah musim gugur berlalu, akan selalu ada musim baru tempat ranting-ranting kembali menumbuhkan pucuk yang lebih kuat.
 
-Mungkin memang benar adanya: saat itu, kami berdua hanya belum cukup siap dengan diri dan kehidupan kami masing-masing.
+> "Jangan pernah menyesali satu hari pun dalam hidupmu. Hari yang baik memberimu kebahagiaan, hari yang buruk memberimu pengalaman, hari yang terburuk memberimu pelajaran, dan hari yang terbaik memberimu kenangan."
+> — Catatan Refleksi, *April 2026*
 
-Dalam hati, aku tetap berterima kasih kepadanya karena pernah singgah dan menjadi bagian dari kisah hidupku di tahun ini. Ada tawa dan kebahagiaan yang sempat kureguk bersamanya, ada cermin pelajaran yang kupetik dari perpisahan itu, dan ada bagian dari diriku yang tumbuh lebih dewasa setelah badai kecil itu berlalu.
+Barangkali itulah bentuk berdamai yang kupilih pada bulan April ini—mengizinkan diriku sendiri kembali bernapas lega tanpa terus membawa beban yang tak perlu. Dari situ aku belajar bahwa melepaskan bukan berarti kalah atau menyerah. Terkadang, melepaskan adalah bentuk paling jujur dari keberanian: keputusan untuk memberi ruang kosong di dalam hati dan hidup, agar kelak hal-hal baik, rumah yang hangat, dan kebahagiaan yang jauh lebih layak bisa datang menempati tempatnya yang paling tepat.
 
-Ketika aku menoleh kembali pada perpisahan itu tanpa rasa marah, aku baru benar-benar memahami makna sebaris kalimat tentang keikhlasan yang ditulis Fiersa Besari:
-
-> "Cinta bukan melepas tapi merelakan. Bukan memaksa tapi memperjuangkan. Bukan menyerah tapi mengikhlaskan. Bukan merantai tapi memberi sayap."
-> — Fiersa Besari, *Garis Waktu*
-
-Barangkali itulah bentuk memberi sayap yang kupilih pada bulan April ini—mengizinkan kami berdua kembali bernapas lega di jalan masing-masing tanpa saling melukai lebih jauh. Dari situ aku belajar bahwa melepaskan tidak selalu berarti berhenti menyayangi. Terkadang, melepaskan adalah bentuk paling jujur dari keberanian—keputusan yang kita pilih karena kita sadar masih ada kebahagiaan lain yang layak diperjuangkan, baik untuk diriku sendiri maupun untuk seseorang yang pernah singgah di hati.
-
-Dan April akan selalu kuingat sebagai bab yang mengajarkanku dengan lembut bahwa tidak semua cerita harus berakhir dengan kata memiliki. Ada cerita yang memang diciptakan hanya untuk disyukuri karena pernah terjadi, lalu dilepaskan dengan doa yang baik—agar kelak masing-masing dari kami menemukan kebahagiaannya di jalan yang paling tepat.
+Dan April akan selalu kuingat sebagai bab titik balik yang mengajarkanku dengan lembut bahwa sebelum aku siap menyambut cerita-cerita indah yang disiapkan semesta di depan sana, aku harus terlebih dahulu berdamai dengan diriku sendiri—lalu melangkah maju dengan hati yang utuh dan tenang.
 
 ---
 
@@ -815,3 +809,201 @@ Ini masih awal Desember—dan semuanya masih terus berlanjut...
 ---
 
 *— Riski*
+
+---
+
+## 6 DESEMBER — HARI KETIKA SEBUAH KEDEKATAN MENEMUKAN NAMANYA
+*6 Desember · 6 Desember 2026*
+
+> "Aku ingin mencintaimu dengan sederhana; dengan kata yang tak sempat diucapkan kayu kepada api yang menjadikannya abu."
+> — Sapardi Djoko Damono, *Hujan Bulan Juni*
+
+Entah sejak kapan tepatnya, mengenalnya diam-diam menumbuhkan sebuah kebiasaan baru di dalam diriku: keinginan untuk mengabadikan hampir setiap hal tentang dirinya ke dalam lembaran diary ini. Seolah-olah setiap hari yang kulewati bersamanya selalu menyimpan sesuatu yang terlalu berharga untuk sekadar dibiarkan berlalu begitu saja. Ada begitu banyak hal sederhana yang barangkali di mata orang lain tampak biasa, tetapi bagiku, setiap percakapan, setiap pertemuan, setiap tawa, bahkan kejadian-kejadian kecil yang datang tanpa direncanakan selalu memiliki ruang istimewa untuk terus dikenang.
+
+Aku sendiri tidak pernah benar-benar tahu bagaimana cara melukiskan sosoknya dengan kata-kata yang sempurna. Yang jelas, kehadirannya membuatku ingin menyimpan lebih banyak cerita. Aku tidak ingin suatu hari nanti kehilangan satu pun jejak ingatan tentang bagaimana semua ini bermula, bagaimana aku mengenalnya, bagaimana kedekatan ini perlahan tumbuh, dan bagaimana pada akhirnya aku tiba pada sebuah keyakinan yang tenang—bahwa setelah perjalanan panjang tentang hati dan perasaan, barangkali aku akhirnya menemukan seseorang yang tepat untuk menjadi tempatku melabuhkan hati.
+
+Dan hari ini, **6 Desember 2026**, resmi menjadi salah satu tanggal yang akan selalu memiliki tempat paling istimewa sepanjang perjalanan hidupku.
+
+Selepas sore menjelang magrib di tanggal 1 Desember lalu—ketika pintu kesempatan kembali terbuka dan percakapan kami menyambung hangat kembali—hari ini menjadi saksi dari sebuah langkah baru di dalam kisah kami. Untuk pertama kalinya, aku dan dia menghabiskan satu hari penuh dengan rangkaian rencana yang sebelumnya telah kami susun bersama. Sebuah hari yang di awal tampak hanya berisi beberapa agenda sederhana, ternyata menjelma menjadi salah satu hari paling berkesan yang pernah kulalui sepanjang tahun 2026.
+
+Pagi hari diawali dengan kebersamaan di kegiatan KSE, lalu berlanjut ke agenda yang sudah kami nantikan bersama: menonton film di bioskop. Kali ini, film yang kami tonton adalah *3726 MDPL*, sebuah film yang diangkat dari novel berjudul sama. Angka 3726 MDPL merujuk pada ketinggian puncak Gunung Rinjani—sebuah latar megah yang membingkai perjalanan rasa di dalam cerita tersebut.
+
+Film itu berkisah tentang Rangga, seorang pemuda yang mencintai seorang perempuan bernama Andini. Sebuah kisah tentang ketulusan perasaan, perjalanan panjang, dan harapan untuk bisa bersama, namun pada akhirnya harus berhadapan dengan kenyataan bahwa tidak semua cinta selalu berujung seperti yang diinginkan. Ada soal restu, bayang masa lalu, dan seseorang yang pernah menjadi bagian dari hidup Andini yang membuat perjalanan mereka berhenti sebelum sampai di akhir yang diimpikan.
+
+Aku tidak ingin terlalu jauh menceritakan seluruh alur film itu di sini. Namun ada satu hal yang diam-diam membuatku tersenyum sendiri di dalam ruang gelap bioskop: di tengah cerita Rangga dan Andini yang terbentang di layar, aku justru sedang menjalani kisahku sendiri bersama seseorang yang duduk tepat di sampingku. Jika kisah mereka begitu indah hingga layak dibukukan dan difilmkan, aku merasa kisah kami pun menyimpan keindahannya sendiri. Mungkin tidak dituliskan oleh penulis terkenal, tidak berlatar puncak gunung setinggi 3726 meter, dan tidak dihiasi dialog puitis ala layar lebar. Tetapi bagiku, apa yang sedang kami rajut hari ini sedikit pun tidak kalah berharga.
+
+Bedanya, hari ini kisah kami menuliskan akhir yang berbeda. Bukan tentang seseorang yang terpaksa mengikhlaskan orang yang dicintainya pergi, melainkan tentang dua orang yang akhirnya memilih untuk melangkah dan melanjutkan perjalanan bersama.
+
+### BUKET BUNGA YANG TERLALU BESAR UNTUK DISEMBUNYIKAN
+
+Sebelum kami berangkat menuju bioskop, sebenarnya ada satu kejutan kecil yang sudah kupersiapkan secara khusus untuknya: sebuah buket bunga yang sengaja kupesan jauh-jauh hari. Aku ingin memberikan sesuatu yang mampu mewakili bagaimana cara mataku memandang dirinya—sesuatu yang sederhana, namun membawa makna yang jauh lebih dalam daripada sekadar benda yang diberikan dan diterima.
+
+Aku sadar betul, aku bukan tipikal orang yang lihai melakukan hal-hal romantis. Bahkan untuk sekadar merangkai perasaan lewat ucapan saja, aku masih sering gugup sendiri. Namun di dalam hatiku selalu tumbuh satu keinginan sederhana: aku ingin membuat seseorang yang kehadirannya begitu berarti dalam hidupku merasa benar-benar istimewa. Aku ingin ia tahu bahwa kehadirannya tidak pernah kuanggap sebagai sesuatu yang biasa saja.
+
+Buket bunga itu adalah salah satu caraku mengatakannya.
+
+Hanya saja, ada satu kejadian lucu hari itu yang rasanya tidak akan pernah mudah kulupakan. Sejak awal memesan, aku membayangkan ukuran buket bunga itu cukup ringkas sehingga masih mungkin kusembunyikan darinya sampai momen yang tepat tiba. Aku bahkan sudah menyusun skenario manis di kepalaku tentang bagaimana cara memberikan kejutan itu selepas kami keluar dari bioskop.
+
+Sayangnya, kenyataan berkata lain, haha.
+
+Begitu melihat buket bunga itu secara langsung, ukurannya ternyata jauh lebih besar daripada yang kubayangkan! Aku sempat terdiam kaget sambil memutar otak mencari cara bagaimana mungkin membawa buket sebesar itu tanpa membuatnya sadar bahwa ada sesuatu yang sedang kusembunyikan. Rencana yang sudah kususun rapi sejak jauh hari mendadak harus berubah total hanya gara-gara satu hal di luar perkiraan: ukuran buket bunga yang terlalu besar untuk disembunyikan.
+
+Alhasil, kejutan yang seharusnya kuberikan setelah selesai menonton justru terpaksa kuberikan sebelum kami berangkat ke bioskop. Haha, kalau kuingat kembali sekarang, rasanya lucu sekali. Sebuah rencana romantis yang sudah dipersiapkan sedemikian matang berubah arah hanya karena aku salah memperkirakan ukuran bunga.
+
+Namun barangkali, memang begitulah cara kenangan terbaik diciptakan. Tidak selalu harus sempurna mengikuti rencana—justru kekikukan dan kejutan kecil di luar dugaan itulah yang kelak membuat kita tersenyum setiap kali mengingatnya kembali.
+
+Dan saat akhirnya buket bunga itu berpindah ke tangannya, ada satu pemandangan yang membuat dadaku terasa penuh oleh bahagia: melihat binar senang di wajahnya ketika menerimanya. Sulit sekali melukiskan perasaanku pada detik itu. Selalu ada kehangatan yang tak ternilai ketika sesuatu yang kita siapkan dengan penuh perhatian ternyata mampu menerbitkan senyum tulus di wajah orang yang kita sayangi.
+
+Yang membuat momen itu terasa berkali-kali lipat lebih istimewa, ternyata buket tersebut adalah **bunga pertama yang pernah ia terima dari seorang laki-laki**. Terdengar sederhana, tetapi entah mengapa fakta itu terasa begitu hangat di hatiku—ada kebahagiaan tersendiri menyadari bahwa tanpa sengaja aku diizinkan menjadi bagian dari sebuah pengalaman pertama yang manis di dalam hidupnya.
+
+Dan lucunya lagi, ada satu kebetulan kecil yang sempat membuatku terkejut: tepat sebelum aku sempat menyerahkan buket itu, ia justru lebih dulu sempat menyinggung tentang bunga. Aku benar-benar tidak menyangka hal itu bakal keluar dari ucapannya—rasanya seperti kebetulan kecil yang manis sampai membuatku bertanya-tanya bagaimana bisa ia menebak sesuatu yang diam-diam sedang kusiapkan. Haha, beberapa hal memang tidak bisa direncanakan, tetapi selalu indah ketika dikenang.
+
+### SORE DI KEDAI KOPI — DUA KATA YANG MENGUBAH SEGALANYA
+
+Selepas momen manis itu, kami melanjutkan hari dengan menonton film. Semuanya mengalir dengan hangat dan bahagia, persis sebagaimana pertemuan-pertemuan kami sebelumnya. Namun di dalam dadaku, ada sesuatu yang berbeda sejak pagi hari ini. Aku datang bukan hanya untuk menghabiskan akhir pekan bersamanya, bukan sekadar menikmati film, makan bersama, atau tertawa di sela obrolan ringan seperti biasanya.
+
+Hari ini, aku datang membawa sebuah niat.
+
+Sebuah niat yang sudah cukup lama kutimbang, kupikirkan baik-baik, dan kudoakan dengan sungguh-sungguh. Aku ingin membawa langkah kami menuju sesuatu yang lebih jelas dan pasti. Aku tidak ingin kedekatan seindah ini terus berjalan tanpa nama, sementara di dalam hatiku sudah tumbuh perasaan dan keyakinan yang jauh lebih besar daripada sekadar rasa suka.
+
+Aku ingin mengatakan langsung di hadapannya bahwa aku serius.
+
+Jujur saja, baru membayangkan bagaimana cara menyampaikannya saja sudah cukup membuat jantungku berdetak kencang. Ada rasa malu, canggung, sekaligus sedikit takut saat membayangkan kata-kata itu keluar dari mulutku. Aneh memang—sesuatu yang sudah terasa begitu terang dan pasti di dalam hati terkadang justru menjadi kalimat paling sulit ketika harus diucapkan secara langsung.
+
+Namun aku tahu, selalu ada satu waktu ketika seseorang harus berhenti bersembunyi di balik ragu dan berani mengutarakan apa yang selama ini ia simpan di dalam dada.
+
+Dan hari ini adalah hari itu.
+
+Aku tidak perlu menuliskan setiap potongan dialog kami secara terperinci di lembaran ini—biarlah sebagian detail hangatnya tetap menjadi kenangan pribadi yang tersimpan manis di antara aku dan dirinya. Tetapi satu hal yang ingin selalu kuabadikan di sini adalah bahwa pada hari ini, aku akhirnya memberanikan diri menyampaikan seluruh perasaanku dan mengajaknya melangkah ke jenjang yang lebih jelas: menjadi sepasang kekasih.
+
+Waktu pun membawa kami singgah di sebuah kedai kopi. Di sore yang tenang dengan suasana yang sederhana itulah aku menarik napas pelan, mengumpulkan seluruh keberanianku, menyusun kata-kata sejujur mungkin, lalu mengutarakan niat yang selama ini tumbuh rapi di dalam hatiku.
+
+Lalu, tahukah apa jawabannya?
+
+**Aku diterima.**
+
+![Sketsa buket bunga yang terlalu besar untuk disembunyikan, dua cangkir kopi, dan tiket bioskop di sore 6 Desember](illustrations/desember-buket-kopi.jpg)
+
+Haha, mungkin di atas kertas itu hanya dua kata yang amat sederhana—tetapi rasanya ada samudra kebahagiaan yang ikut berlabuh di baliknya.
+
+Aku sungguh tidak tahu ekspresi macam apa yang tergambar di wajahku pada detik itu. Ada rasa lega yang mengalir hangat karena akhirnya berhasil menyampaikannya dengan jujur, ada rasa gugup yang perlahan luruh menjadi senyum, dan ada kebahagiaan mendalam yang bahkan kosakata terbaik pun rasanya belum cukup untuk mewakilinya. Rasanya seperti baru saja menuntaskan perjalanan panjang yang selama ini hanya berani kubayangkan di kepala, lalu tiba-tiba melihat sebuah pintu baru yang terang terbuka tepat di hadapanku.
+
+Hari ini, kedekatan kami akhirnya menemukan namanya.
+
+Kami bukan lagi sekadar dua orang yang sedang saling menebak di tengah perkenalan, bukan pula dua orang yang menghabiskan waktu bersama tanpa kepastian arah. Hari ini, 6 Desember 2026, kami sepakat untuk menjadi sepasang kekasih.
+
+Ketika ingatanku kembali melayang pada film *3726 MDPL* yang baru saja kami tonton beberapa jam sebelumnya, rasa syukur di dadaku terasa semakin melimpah. Aku bersyukur karena kisah kami tidak harus berhenti seperti kisah Rangga dan Andini. Tidak ada perpisahan yang terpaksa diterima, tidak ada bayang yang harus direlakan menjauh, dan tidak ada rasa yang harus terus dipendam oleh keadaan. Setidaknya, untuk hari ini, kami diberi kesempatan yang begitu indah untuk saling memilih dan menuliskan lanjutan cerita ini bersama-sama.
+
+Aku tahu betul, menjadi sepasang kekasih tidak berarti jalan di depan kami akan selalu mulus dan dipenuhi tawa. Kelak pasti akan datang hari-hari yang melelahkan, perbedaan pandangan, kesalahpahaman kecil, serta ujian-ujian baru yang belum pernah kami temui sebelumnya. Aku tidak ingin terlena menganggap bahwa selepas hari ini segalanya akan selalu berjalan sempurna tanpa celah.
+
+Justru karena menyadari itulah aku paham bahwa diterimanya perasaanku bukanlah sekadar kebahagiaan, melainkan juga sebuah **tanggung jawab**.
+
+Ia telah menitipkan kepercayaannya kepadaku untuk mengisi ruang khusus di dalam hidupnya. Dan aku sedikit pun tidak ingin memperlakukan kepercayaan itu secara asal-asalan. Aku ingin menjaganya baik-baik, menghargainya dengan tulus, dan membuktikan lewat sikap nyata bahwa keputusannya hari ini tidak akan pernah menjadi sesuatu yang kelak harus ia sesali.
+
+Hari ini aku mengikat sebuah janji tenang kepada diriku sendiri. Aku ingin mencintainya dengan tulus, menjaganya dengan kesungguhan, dan menemaninya dengan kesetiaan. Aku ingin terus belajar memahami dirinya, menerima segala hal yang menjadi bagian dari hidupnya, serta bertumbuh bersama di dalam keadaan apa pun yang kelak menghampiri langkah kami.
+
+Aku tidak pernah berani menjanjikan bahwa aku akan menjadi sosok yang sempurna tanpa kekurangan. Tetapi aku ingin selalu menjadi seseorang yang tidak pernah berhenti memperbaiki diri—seseorang yang tetap memilihnya bukan hanya ketika langit sedang cerah dan menyenangkan, melainkan juga ketika hidup sedang tidak berjalan sesuai harapan.
+
+Aku ingin menjadi tempat pulang yang nyaman baginya untuk bercerita, seseorang yang selalu bisa ia percaya, dan seseorang yang kehadirannya tidak sekadar membawa tawa sesaat, melainkan juga ketenangan di sepanjang perjalanan hidupnya.
+
+Dan bila suatu hari nanti kami harus melewati hari-hari yang terasa berat, aku berharap kami selalu mengingat bagaimana semuanya dimulai: seorang laki-laki yang gugup setengah mati saat ingin menyatakan perasaan, sebuah buket bunga yang ternyata terlalu besar untuk disembunyikan, sebuah film tentang gunung dan perjalanan rasa yang kami tonton bersama, serta satu sore sederhana di kedai kopi ketika dua orang akhirnya memutuskan untuk saling memiliki.
+
+Barangkali kelak, ketika kami membuka kembali halaman ini bertahun-tahun dari sekarang, kami akan tersenyum hangat mengingat betapa sederhananya awal dari sebuah perjalanan yang begitu berarti.
+
+### TERIMA KASIH 2026, DAN SELAMAT DATANG 2027
+
+Sebelum menutup bab ini, aku ingin menuliskan terima kasih yang sebesar-besarnya kepada setiap orang yang telah hadir dan mewarnai perjalanan hidupku sepanjang tahun 2026.
+
+Terima kasih kepada kedua orang tuaku, yang doa dan kasih sayangnya selalu menjadi penopang paling kokoh di setiap langkahku. Terima kasih kepada abangku, yang juga turut menjadi bagian penting dari perjalanan dan proses pendewasaanku. Terima kasih kepada seluruh keluarga besar KSE—khususnya Paguyuban KSE UINSU—yang selama ini telah memberi begitu banyak pengalaman, pelajaran hidup, kehangatan kebersamaan, serta warna baru dalam hari-hariku. Kalian bukan sekadar rekan di dalam sebuah organisasi, melainkan rumah yang di banyak kesempatan membuatku sungguh merasa memiliki keluarga di luar rumah.
+
+Dan secara khusus, ada satu nama yang ingin kutuliskan dengan penuh rasa syukur di lembaran diary ini.
+
+**Naila Salsabilah Tanjung.**
+
+Seorang perempuan baik hati, periang, cantik, dan seseorang yang kehadirannya telah melukiskan warna paling hangat di sepanjang perjalanan tahun 2026-ku.
+
+Aku tidak pernah benar-benar tahu bagaimana caranya satu orang bisa datang lalu perlahan mengubah cara kita memandang hari-hari yang semula terasa biasa saja. Namun itulah persisnya yang kurasakan sejak mengenalnya. Kini ada begitu banyak hal sederhana yang ingin kunikmati bersamanya, ada begitu banyak cerita yang ingin kubagikan kepadanya, dan ada begitu banyak momen yang ingin kuabadikan di sisinya.
+
+Terima kasih telah hadir di perjalanan tahun ini, Naila. Terima kasih telah menjadi bagian dari kisah yang suatu hari nanti akan selalu kubaca kembali dengan senyum bahagia yang sama seperti detik ketika aku menuliskannya hari ini.
+
+Aku belum tahu sejauh mana kelak perjalanan kami akan melangkah, atau berapa banyak lembar cerita lagi yang menunggu untuk kami tulis bersama. Tetapi satu hal yang pasti: aku ingin menjalani semuanya dengan kesungguhan. Aku ingin menjadikan hubungan ini ruang yang sehat bagi kami berdua untuk saling mengenal lebih dalam, saling menguatkan, dan saling bertumbuh menjadi pribadi yang jauh lebih baik.
+
+Kini aku masih duduk di tanggal 6 Desember 2026 saat merampungkan kalimat-kalimat ini. Tahun 2026 memang belum benar-benar habis, namun rasanya aku sudah mengantongi terlalu banyak kenangan berharga darinya. Tahun ini mengajariku begitu banyak hal tentang kehidupan—tentang pertemuan, proses pendewasaan, keberanian mengambil keputusan, berdamai dengan keadaan, hingga bagaimana seseorang bisa hadir menjadi bagian terpenting dalam hidup kita tanpa pernah kita rencanakan sebelumnya.
+
+Untuk segala hal yang telah terjadi, **terima kasih, 2026.**
+
+Terima kasih telah mempertemukanku dengan begitu banyak orang baik. Terima kasih telah memberiku ruang untuk belajar, jatuh, bangkit, dan mengenal diriku sendiri jauh lebih dalam. Terima kasih untuk setiap bahagia, setiap sedih, setiap pengalaman, bahkan untuk momen-momen yang dahulu sempat membuatku bertanya mengapa harus terjadi—sebab semuanya telah ikut membentuk diriku yang berdiri hari ini.
+
+Dan untuk tahun yang sudah menanti di depan sana: **selamat datang, 2027.**
+
+Aku belum tahu kejutan seperti apa yang menungguku di tahun yang baru nanti. Namun aku berharap segala langkah yang kulalui kelak bisa jauh lebih baik daripada hari-hari sebelumnya. Aku ingin tumbuh menjadi pribadi yang lebih dewasa, lebih kuat, lebih bertanggung jawab, dan kian dekat dengan cita-cita yang selama ini kuperjuangkan. Aku ingin membahagiakan kedua orang tuaku, membanggakan keluargaku, terus mengembangkan diri, meraih kesuksesan, dan membangun kehidupan yang jauh lebih baik.
+
+Dan kini, ada satu nama yang ingin kusertakan dalam perjalanan menuju semua impian itu.
+
+Aku berharap Naila bisa terus menjadi bagian dari perjalanan panjang tersebut—bukan hanya seseorang yang hadir di saat hari sedang penuh tawa, melainkan juga teman melangkah yang saling menemani dalam proses bertumbuh, berjuang, dan meraih kehidupan yang kami impikan bersama.
+
+Aku ingin suatu hari nanti, ketika kami menoleh ke belakang memandang sejauh mana kami telah berjalan, kami bisa tersenyum dan berkata bahwa semuanya pernah dimulai dari sebuah kedekatan sederhana di tahun 2026—lalu dengan kesabaran, usaha, dan ketulusan, kami berhasil melewati begitu banyak musim bersama-sama.
+
+Sebab pada akhirnya, hidup bukan hanya tentang seberapa tinggi pencapaian yang berhasil kita raih, melainkan juga tentang siapa yang hadir, siapa yang setia menemani, dan kenangan hangat apa saja yang berhasil kita ciptakan di sepanjang jalan.
+
+**Untuk diriku di masa depan, jika suatu hari nanti kamu kembali membuka lembaran ini, ingatlah tanggal 6 Desember 2026.**
+
+Ingatlah seorang dirimu yang pernah begitu gugup saat hendak menyatakan perasaan, yang hatinya begitu penuh bahagia ketika menerima sebuah jawaban, dan yang pada sore itu merasa hidup sedang menitipkan salah satu hadiah terindahnya. Ingatlah bagaimana kamu memulai semuanya. Jangan pernah lupakan keluargamu, perjuanganmu, orang-orang baik yang pernah menguatkanmu, dan terutama bagaimana kamu pernah begitu bersyukur atas kehadiran seseorang.
+
+Semoga saat kelak kamu membacanya kembali, kamu masih tetap menjadi pribadi yang tidak pernah kehilangan ketulusan dalam mencintai, tidak pernah berhenti memperjuangkan mimpi, dan tidak pernah lupa mensyukuri hal-hal sederhana yang membuat hidup begitu berarti.
+
+**Terima kasih, 2026. Untuk segala cerita yang telah terjadi dan segala kenangan yang akan menetap selamanya.**
+
+Sampai jumpa di lembaran berikutnya. *Welcome, 2027. Semoga akan ada jauh lebih banyak cerita indah yang bisa kita abadikan bersama.*
+
+### UNTUKMU, PELABUHANKU.
+
+Jika boleh kugambarkan seluruh perjalanan tentang hati dan perasaan yang pernah kulalui selama ini, barangkali aku akan mengibaratkannya seperti sebuah pelayaran panjang. Sebuah perjalanan di atas lautan yang tidak selalu teduh, tidak selalu memiliki kompas yang pasti, dan tidak jarang harus menembus ombak besar hingga membuat kapal yang kutumpangi nyaris kehilangan arah tujuannya.
+
+Aku pernah berlayar cukup jauh—melewati berbagai persimpangan, mengenal banyak kemungkinan, dan beberapa kali merasakan karam pada perjalanan yang tidak berakhir sesuai harapan. Dari setiap gelombang itu aku memetik banyak pelajaran: tentang kehilangan, tentang belajar mengikhlaskan, tentang menerima kenyataan, dan tentang bagaimana seseorang harus kembali mengumpulkan keberanian untuk membentangkan layar meski pernah gagal sebelumnya.
+
+Namun satu hal yang pasti, aku tidak pernah benar-benar berhenti berlayar.
+
+Entah karena aku masih percaya bahwa suatu hari nanti pasti ada satu pelabuhan yang tepat untuk menjadi tempatku menetap, atau karena jauh di dasar hati, aku selalu menyimpan harapan untuk bertemu dengan seseorang yang tidak sekadar datang singgah sebentar, melainkan juga bersedia membangun kehidupan bersama.
+
+Dan kini, setelah pelayaran yang begitu panjang itu, aku merasa akhirnya telah menemukan pelabuhan yang selama ini kucari.
+
+Sebuah pelabuhan yang membuatku tidak lagi sibuk bertanya-tanya ke mana lagi kapal ini harus berlayar berikutnya. Sebuah tempat yang menghadirkan rasa nyaman, ketenangan, dan keyakinan untuk membangun sesuatu yang jauh lebih besar. Bahkan lebih dari sekadar tempat menambatkan sauh, di sanalah aku mulai membayangkan sebuah rumah yang kelak ingin kubangun bersama—rumah tempat kami pulang, berbagi cerita, bertumbuh, dan menyimpan ribuan kenangan baik.
+
+**Untukmu, Naila, pelabuhanku.**
+
+Kapalku telah menempuh perjalanan yang begitu panjang demi menemukan pelabuhan yang tepat. Di sepanjang lautan itu, tidak sedikit ombak dan badai yang harus kuhadapi. Ada masa-masa ketika kapal ini kehilangan arah, ada kalanya harus bertahan keras di tengah angin kencang, bahkan beberapa kali hampir karam sebelum akhirnya kembali tegak berlayar. Namun dari seluruh perjalanan itulah aku akhirnya mengerti bahwa tidak semua tepian yang pernah disinggahi diciptakan untuk menjadi tempat menetap.
+
+Sampai akhirnya, aku menemukanmu.
+
+![Sketsa perahu layar yang akhirnya berlabuh tenang di pelabuhan senja bersama rumah hangat di tepian](illustrations/desember-pelabuhanku.jpg)
+
+Sebuah pelabuhan yang menyalakan begitu banyak harapan, tempat tumbuhnya sebuah ikatan yang hangat, dan ruang tenang yang membuat hatiku berbisik bahwa mungkin inilah tujuan yang selama ini diam-diam kucari. Aku memang tidak pandai merangkai kalimat-kalimat puitis yang serba manis—bahkan sering kali aku justru kehabisan kata saat mencoba menjelaskan seberapa dalam perasaan yang sedang kurasakan.
+
+Namun jika ada satu hal yang paling ingin kusampaikan lewat lembaran sederhana ini, itu adalah betapa berharganya kesempatan yang telah kita miliki hari ini.
+
+Maka melalui tulisan ini, izinkan aku menyampaikan satu pinta kecil kepadamu.
+
+**Untukmu, pelabuhanku,**
+
+Kapalku akhirnya telah menemukan tempatnya. Setelah sekian panjang perjalanan yang kulalui, setelah begitu banyak ombak dan badai yang pernah membuatnya hampir menyerah, kini aku ingin menambatkan sauh dan berlabuh lebih lama di sini.
+
+Aku ingin mengenal setiap sudut pelabuhan ini, memahami segala hal yang hidup di dalamnya, lalu perlahan-lahan membangun sebuah rumah yang hangat di kawasan ini. Aku ingin menjadikan tempat ini bukan sekadar persinggahan sementara yang memberi teduh sesaat, melainkan rumah yang ingin kujaga dan kurawat dengan sepenuh hati.
+
+Jika berkenan, izinkan aku tinggal dan menetap lebih lama di pelabuhan ini. Izinkan aku menjadi bagian dari cerita-cerita baik yang kelak tumbuh di dalamnya. Aku ingin merangkai banyak kenangan, melewati berbagai musim bersamamu, menghadapi ombak yang barangkali suatu hari kembali datang, dan tetap berusaha menjaga kapal ini agar tidak pernah kehilangan arah.
+
+Aku sadar, tidak ada satu pun pelabuhan yang selamanya tenang tanpa riak. Suatu hari nanti pasti akan datang hujan, angin kencang, bahkan badai yang hadir tanpa pernah kita duga. Begitu pula dengan hubungan yang baru saja kita bangun hari ini. Aku tidak ingin berpura-pura bahwa perjalanan kita akan selalu ringan. Namun aku sungguh berharap, kelak ketika badai itu datang, kita tidak memilih saling meninggalkan—melainkan saling menggenggam dan belajar menjaga rumah yang sedang kita bangun bersama.
+
+Aku tidak ingin hanya menjadi seseorang yang hadir di saat semuanya sedang indah dan mudah. Aku ingin belajar untuk tetap berdiri di sisimu ketika keadaan sedang tidak ramah. Sebab bagiku, menemukan pelabuhan yang tepat bukanlah semata-mata tentang mencari tempat nyaman untuk bersandar, melainkan tentang kesediaan untuk sama-sama menjaga dan merawatnya.
+
+Dan bila suatu hari nanti aku kembali membuka lembaran diary ini, aku ingin selalu mengingat bahwa pada tanggal **6 Desember 2026**, pernah ada seorang laki-laki yang begitu bahagia karena akhirnya merasa menemukan tempat untuk melabuhkan hatinya. Seorang laki-laki yang barangkali tidak mahir merangkai kata-kata romantis, tetapi menyimpan begitu banyak doa dan harapan yang ingin diwujudkan bersama seseorang yang dicintainya.
+
+Rasanya tidak pernah ada rangkaian kata yang benar-benar cukup untuk melukiskan betapa indahnya perasaan saat menemukan seseorang yang membuat kita ingin menetap. Tetapi setidaknya, lewat tulisan ini aku ingin mengabadikan satu kenyataan yang begitu membahagiakan: bahwa sejak hari itu, aku tidak lagi hanya berlayar untuk mencari.
+
+Aku ingin mulai membangun sesuatu yang berarti bersama seseorang yang telah kutemukan.
+
+**Dan semoga, pelabuhan ini menjadi tempat yang tidak hanya ingin kutuju, tetapi juga tempat yang akan selalu ingin kita jaga bersama.**
+
+---
+
+*— Untuk Naila, pelabuhan yang kutemukan di penghujung perjalanan tahun 2026-ku.*

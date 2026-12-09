@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v7';
+  const STORAGE_KEY = 'diary_2026_ebook_v8';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v7',
     'diary_2026_ebook_v6',
     'diary_2026_ebook_v5',
     'diary_2026_ebook_v4',
@@ -43,20 +44,21 @@
       'Sebelum kamu singgah, tahun ini hanya kalender yang berjalan pelan,\nriuh di luar, namun menyimpan sunyi yang tak sempat kujelaskan.\nLalu Oktober datang tanpa pernah kubuatkan rencana—\ndi sebuah ruang rapat, saat pandanganku tertambat pada senyum yang sederhana,\ndan seketika, hari-hari yang pucat menemukan kembali warnanya.',
       'Kita tidak pernah merangkai kisah yang serba megah.\nBahagiaku tumbuh dari hal-hal yang barangkali tak pernah kausadari:\nsuaramu di ujung telepon yang meredakan lelah larut malam,\nlayar gelap bioskop dan tawa kecil yang sedikit kikuk,\nhingga semangkuk bakso hangat di sudut meja sederhana\nyang diam-diam kuikat kuat dalam ingatan, agar tak pernah tercecer oleh waktu.',
       'Kita bahkan belum sempat berdiri dalam satu bingkai foto berdua.\nHanya bayangmu yang kutitipkan pada garis-garis pensil di buku ini,\ndan namamu yang kusebut paling tenang di sela doa-doa sunyi.\nSaat jeda sempat menarik jarak di antara langkah kita,\naku belajar bahwa menyayangimu dengan benar bukan soal memaksa tetap tinggal,\nmelainkan menghormati arahmu—seraya menjaga perasaan ini tetap utuh dan terhormat.',
-      'Lalu 1 Desember datang membawa sore menjelang magrib,\ndan dua baris pesan singkatmu kembali mengetuk pintu yang kukira telah tertutup.\nAku tidak tahu halaman apa yang masih disimpan semesta di ujung tahun ini,\natau sejauh mana takdir akan mengizinkan langkah kita berjalan beriringan.',
-      'Namun jika suatu hari kamu sampai di lembar terakhir buku ini, ketahuilah satu hal:\nbertemu denganmu tidak pernah menjadi kebetulan yang kusesali.\nJika Tuhan menulis kelanjutan untuk kita, akan kujaga dengan hati yang lebih dewasa;\ndan jika jalan kita kelak berbeda, kamu akan tetap menetap di sini—\nsebagai warna paling hangat di bulan Oktober-ku,\ndan tokoh paling istimewa dalam catatan tahun 2026.',
+      'Lalu 1 Desember datang membawa sore menjelang magrib,\ndan dua baris pesan singkatmu kembali mengetuk pintu yang kukira telah tertutup.\nHingga 6 Desember menjawab seluruh doa dengan cara paling sederhana—\nsebuah buket bunga yang terlalu besar untuk disembunyikan, film di ruang gelap,\ndan sore di kedai kopi saat dua kata \"aku diterima\" akhirnya memberi nama pada kita.',
+      'Kini, jika suatu hari kamu kembali membuka lembar terakhir buku ini, ketahuilah satu hal:\nkapal yang dulu letih berlayar ini akhirnya menemukan tempat untuk menetap.\nBukan sekadar warna paling hangat di bulan Oktober-ku,\nmelainkan Naila—pelabuhan yang ingin kujaga di penghujung 2026,\ndan rumah paling indah untuk kita rawat bersama menuju 2027.',
     ],
-    signature: '— Riski',
+    signature: '— Riski, untuk Naila',
   };
 
   const MOOD_ARC_POINTS = [
-    { x: 24, y: 118, month: 'Jan', mood: 'Sunyi', label: 'Prolog · Datar & Sepi', entryId: 'pembuka-2026' },
-    { x: 76, y: 126, month: 'Apr', mood: 'Melepaskan', label: 'April · Belajar Ikhlas', entryId: 'april-2026' },
-    { x: 132, y: 66, month: 'Agu', mood: 'Hangat', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
-    { x: 186, y: 28, month: 'Okt I', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
-    { x: 238, y: 98, month: 'Okt II', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
-    { x: 288, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
-    { x: 336, y: 34, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
+    { x: 20, y: 118, month: 'Jan', mood: 'Sunyi', label: 'Prolog · Datar & Sepi', entryId: 'pembuka-2026' },
+    { x: 66, y: 102, month: 'Apr', mood: 'Berdamai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
+    { x: 112, y: 66, month: 'Agu', mood: 'Hangat', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
+    { x: 158, y: 30, month: 'Okt I', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
+    { x: 204, y: 98, month: 'Okt II', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
+    { x: 250, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
+    { x: 296, y: 42, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
+    { x: 342, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
   ];
 
   const MONTHS_ID = [
@@ -131,7 +133,7 @@
       src: 'illustrations/prolog-kesepian.jpg',
     },
     {
-      alt: 'Sketsa jalan setapak bercabang dan daun gugur',
+      alt: 'Sketsa jalan setapak dan daun gugur — belajar melangkah ringan',
       src: 'illustrations/april-melepaskan.jpg',
     },
     {
@@ -161,6 +163,14 @@
     {
       alt: 'Sketsa sore menjelang magrib dan pesan yang menghidupkan kembali harapan',
       src: 'illustrations/desember-kesempatan-kembali.jpg',
+    },
+    {
+      alt: 'Sketsa buket bunga yang terlalu besar untuk disembunyikan, dua cangkir kopi, dan tiket bioskop di sore 6 Desember',
+      src: 'illustrations/desember-buket-kopi.jpg',
+    },
+    {
+      alt: 'Sketsa perahu layar yang akhirnya berlabuh tenang di pelabuhan senja bersama rumah hangat di tepian',
+      src: 'illustrations/desember-pelabuhanku.jpg',
     },
   ];
 
@@ -316,6 +326,7 @@
     'terima-kasih-oktober-2026': 'rindu',
     'desember-2026': 'rindu',
     'desember-kesempatan-2026': 'harapan',
+    'desember-pelabuhanku-2026': 'harapan',
   };
 
   const CURATED_EMBED_TRACKS = [
@@ -374,6 +385,7 @@
     { id: 'terima-kasih-oktober-2026', label: 'Bab 6 · Terima Kasih, Oktober' },
     { id: 'desember-2026', label: 'Bab 7 · Desember' },
     { id: 'desember-kesempatan-2026', label: 'Bab 8 · 1 Des Kesempatan' },
+    { id: 'desember-pelabuhanku-2026', label: 'Bab 9 · 6 Des Pelabuhanku' },
     { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
@@ -579,35 +591,42 @@
     {
       slot: 'desember-kesempatan-2026',
       titles: [
-        'cinta luar biasa',
-        'bukti',
-        'bermuara',
         'salahi aku',
         'ku jatuh cinta lagi',
         'berharap pada timur',
-        'janji setia',
-        'amin paling serius',
         'cahaya',
         'pelangi',
         'seberapa pantas',
-        'pilihanku',
-        'kesempurnaan cinta',
         'nuvole bianche',
         'una mattina',
-        'teman hidup',
-        'you are the reason',
         'seasons',
         'understand',
-        'daylight',
       ],
       artists: [
         'sheila on 7',
-        'maliq',
         'einaudi',
-        'rizky febian',
-        'calum scott',
         'wave to earth',
         'keshi',
+      ],
+    },
+    {
+      slot: 'desember-pelabuhanku-2026',
+      titles: [
+        'bermuara',
+        'amin paling serius',
+        'bukti',
+        'cinta luar biasa',
+        'teman hidup',
+        'janji setia',
+        'kesempurnaan cinta',
+        'pilihanku',
+        'you are the reason',
+        'daylight',
+      ],
+      artists: [
+        'maliq',
+        'calum scott',
+        'rizky febian',
       ],
     },
   ];
@@ -2079,7 +2098,7 @@
       const isClosingKind = (pg) =>
         pg && (pg.kind === 'time-capsule' || pg.kind === 'reader-reply');
       if (isClosingKind(leftPg) || isClosingKind(rightPg)) {
-        return 'desember-kesempatan-2026';
+        return 'desember-pelabuhanku-2026';
       }
       return null;
     }
@@ -2143,11 +2162,11 @@
       'pilu membiru',
     ],
     'april-2026': [
-      'pesan terakhir',
-      'usai',
+      'mengudara',
+      'mesin waktu',
+      'sorai',
       'hati hati di jalan',
-      'sisa rasa',
-      'bertahan terluka',
+      'easy on me',
     ],
     'agustus-2026': [
       'rumah',
@@ -2199,6 +2218,13 @@
       'sampai jadi debu',
     ],
     'desember-kesempatan-2026': [
+      'berharap pada timur',
+      'ku jatuh cinta lagi',
+      'pelangi',
+      'cahaya',
+      'seberapa pantas',
+    ],
+    'desember-pelabuhanku-2026': [
       'bermuara',
       'amin paling serius',
       'bukti',
@@ -2238,7 +2264,9 @@
   function pickTracksForSlot(slotId) {
     let chain;
     if (slotId === 'puisi-penutup') {
-      chain = ['puisi-penutup', 'desember-kesempatan-2026', 'umum'];
+      chain = ['puisi-penutup', 'desember-pelabuhanku-2026', 'desember-kesempatan-2026', 'umum'];
+    } else if (slotId === 'desember-pelabuhanku-2026') {
+      chain = ['desember-pelabuhanku-2026', 'desember-kesempatan-2026', 'umum'];
     } else if (slotId === 'oktober-telepon') {
       chain = ['oktober-telepon', 'oktober-awal', 'oktober-jeda', 'umum'];
     } else if (slotId === 'oktober-jeda') {
@@ -2795,6 +2823,7 @@
     'terima-kasih-oktober-2026': 'Terima Kasih',
     'desember-2026': 'Desember',
     'desember-kesempatan-2026': '1 Des',
+    'desember-pelabuhanku-2026': '6 Des',
     'puisi-penutup': 'Puisi Penutup',
     umum: 'Umum',
   };
@@ -3352,7 +3381,7 @@
       book.timeCapsule = {
         title: 'Surat untuk Aku di Malam 31 Desember 2026',
         message:
-          'Semoga di penghujung tahun nanti, semua luka lama sudah berdamai, langkah kuliah & KSE berjalan lancar, dan siapa pun yang tertulis di halaman Oktober tetap membawa kebahagiaan dalam doa terbaikmu.',
+          'Semoga di penghujung tahun nanti, semua langkah kuliah & KSE berjalan lancar, hati tetap tenang, dan pelabuhan indah yang kutemukan pada 6 Desember bersama Naila selalu dijaga dengan ketulusan serta kedewasaan.',
         unlockDate: '2026-12-31',
         sealedAt: '',
         isSealed: false,
@@ -3360,9 +3389,9 @@
     }
     if (!book.giftConfig || typeof book.giftConfig !== 'object') {
       book.giftConfig = {
-        heading: 'Untuk Kamu, Tokoh di Balik Halaman Oktober',
+        heading: 'Untuk Kamu, Naila — Pelabuhan di Penghujung 2026',
         greeting:
-          'Buku kecil ini ditulis diam-diam sepanjang 2026 — tentang jatuh bangun, rumah kedua di KSE, dan rasa syukur karena pernah mengenalmu.',
+          'Buku kecil ini kutulis diam-diam sepanjang 2026 — tentang belajar berdamai dengan diri sendiri, rumah kedua di KSE, rasa syukur karena mengenalmu di Oktober, hingga sore 6 Desember ketika kedekatan kita menemukan namanya.',
         sender: '— Riski',
         whatsappNumber: '',
       };
@@ -3406,6 +3435,15 @@
           }
           if (oldParsed && oldParsed.timeCapsule && oldParsed.timeCapsule.sealedAt) {
             upgraded.timeCapsule = oldParsed.timeCapsule;
+          }
+          if (oldParsed && oldParsed.giftConfig && oldParsed.giftConfig.whatsappNumber && !upgraded.giftConfig.whatsappNumber) {
+            upgraded.giftConfig.whatsappNumber = oldParsed.giftConfig.whatsappNumber;
+          }
+          if (oldParsed && oldParsed.readerReply && oldParsed.readerReply.message && !upgraded.readerReply.message) {
+            upgraded.readerReply = oldParsed.readerReply;
+          }
+          if (oldParsed && Array.isArray(oldParsed.receivedReplies) && oldParsed.receivedReplies.length && !upgraded.receivedReplies.length) {
+            upgraded.receivedReplies = oldParsed.receivedReplies;
           }
           if (oldParsed && Array.isArray(oldParsed.entries)) {
             for (const entry of oldParsed.entries) {
@@ -4217,8 +4255,8 @@
     },
     {
       period: 'April',
-      title: 'Membuka Hati & Melepaskan',
-      sub: 'Mengakui batas, pergi tanpa marah',
+      title: 'Berdamai & Memilih Diri Sendiri',
+      sub: 'Melepaskan beban lama, menata ulang arah langkah',
       entryId: 'april-2026',
     },
     {
@@ -4250,6 +4288,12 @@
       title: 'Magrib & Pesan yang Mengetuk',
       sub: '“Bangg, minggu ini kse” — harapan tetap menyala',
       entryId: 'desember-kesempatan-2026',
+    },
+    {
+      period: '6 Desember',
+      title: 'Naila · Pelabuhan yang Kutemukan',
+      sub: 'Buket bunga, 3726 MDPL, kedai kopi & “Aku diterima”',
+      entryId: 'desember-pelabuhanku-2026',
     },
   ];
 
@@ -6343,7 +6387,11 @@
     if (slot === 'oktober-telepon' || slot === 'pembuka-2026' || state.rainEnabled) {
       return 'rain';
     }
-    if (slot === 'desember-2026' || slot === 'desember-kesempatan-2026') {
+    if (
+      slot === 'desember-2026' ||
+      slot === 'desember-kesempatan-2026' ||
+      slot === 'desember-pelabuhanku-2026'
+    ) {
       return 'stars';
     }
     return 'dusk';
@@ -6371,7 +6419,7 @@
     if (slot === 'oktober-jeda') return 'oktober-jeda';
     if (slot === 'untuk-kamu-2026' || slot === 'terima-kasih-oktober-2026') return 'surat';
     if (slot === 'desember-2026') return 'desember';
-    if (slot === 'desember-kesempatan-2026') return 'magrib';
+    if (slot === 'desember-kesempatan-2026' || slot === 'desember-pelabuhanku-2026') return 'magrib';
 
     const entryId = getActiveEntryId();
     const entry = entryId ? state.book.entries.find((e) => e.id === entryId) : null;
