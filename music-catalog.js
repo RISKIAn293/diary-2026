@@ -145,6 +145,10 @@ window.DIARY_MUSIC_CATALOG = [
     "url": "music/Fourtwnty%20-%20Zona%20Nyaman%20OST.%20Filosofi%20Kopi%202%20Ben%20%26%20Jody%20(Lyric%20Video).mp3"
   },
   {
+    "name": "Hindia - Kita ke Sana (Official Lyric Video).mp3",
+    "url": "music/Hindia%20-%20Kita%20ke%20Sana%20(Official%20Lyric%20Video).mp3"
+  },
+  {
     "name": "Hindia - Secukupnya Lirik Lagu.mp3",
     "url": "music/Hindia%20-%20Secukupnya%20Lirik%20Lagu.mp3"
   },

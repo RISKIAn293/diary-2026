@@ -1766,7 +1766,10 @@ html[data-theme='lamp'] .curl-under-page .leaf-page-content {
 
 .page-paragraph {
   margin: 0 0 11px;
-  text-align: left;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
   hanging-punctuation: first;
 }
 
@@ -1787,6 +1790,10 @@ html[data-theme='lamp'] .curl-under-page .leaf-page-content {
   border-left: 2px solid var(--accent);
   font-style: italic;
   color: var(--ink-soft);
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
 }
 
 .page-hr {
@@ -3637,7 +3644,7 @@ html[data-theme='lamp'] .lightbox-card {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 3px;
   padding-left: 16px;
 }
 
@@ -3656,7 +3663,7 @@ html[data-theme='lamp'] .lightbox-card {
   display: flex;
   align-items: flex-start;
   text-align: left;
-  padding: 4px 8px;
+  padding: 3px 7px;
   border: 1px solid transparent;
   border-radius: 6px;
   background: transparent;

@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v8';
+  const STORAGE_KEY = 'diary_2026_ebook_v9';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v8',
     'diary_2026_ebook_v7',
     'diary_2026_ebook_v6',
     'diary_2026_ebook_v5',
@@ -133,8 +134,16 @@
       src: 'illustrations/prolog-kesepian.jpg',
     },
     {
+      alt: 'Sketsa menulis di meja kayu ditemani lampu belajar larut malam',
+      src: 'illustrations/prolog-menulis-malam.jpg',
+    },
+    {
       alt: 'Sketsa jalan setapak dan daun gugur — belajar melangkah ringan',
       src: 'illustrations/april-melepaskan.jpg',
+    },
+    {
+      alt: 'Sketsa jendela pagi yang terbuka, secangkir teh hangat, dan buku catatan kosong',
+      src: 'illustrations/april-pagi-tenang.jpg',
     },
     {
       alt: 'Sketsa beranda kebersamaan rumah kedua KSE',
@@ -153,8 +162,16 @@
       src: 'illustrations/oktober-bioskop-bakso.svg',
     },
     {
+      alt: 'Sketsa rintik hujan di kaca jendela senja dan payung terlipat saat jeda',
+      src: 'illustrations/oktober-hujan-jeda.jpg',
+    },
+    {
       alt: 'Sketsa buku diary terbuka dengan bunga kering dan pensil',
       src: 'illustrations/untuk-kamu-surat.jpg',
+    },
+    {
+      alt: 'Sketsa bunga kering dan dedaunan Oktober yang dirawat di antara lembaran diary',
+      src: 'illustrations/terima-kasih-bunga-kering.jpg',
     },
     {
       alt: 'Sketsa menatap senja dan bintang penuh harapan di Desember',
@@ -171,6 +188,14 @@
     {
       alt: 'Sketsa perahu layar yang akhirnya berlabuh tenang di pelabuhan senja bersama rumah hangat di tepian',
       src: 'illustrations/desember-pelabuhanku.jpg',
+    },
+    {
+      alt: 'Sketsa dua langkah yang berjalan beriringan menyusuri jalan senja menuju cakrawala baru',
+      src: 'illustrations/akhir-2026-jalan-berdua.jpg',
+    },
+    {
+      alt: 'Sketsa buku diary yang tertutup tenang di samping lentera hangat dan langit berbintang menjelang 2027',
+      src: 'illustrations/akhir-2026-lentera-2027.jpg',
     },
   ];
 
@@ -327,6 +352,7 @@
     'desember-2026': 'rindu',
     'desember-kesempatan-2026': 'harapan',
     'desember-pelabuhanku-2026': 'harapan',
+    'akhir-2026-kita-ke-sana': 'harapan',
   };
 
   const CURATED_EMBED_TRACKS = [
@@ -386,6 +412,7 @@
     { id: 'desember-2026', label: 'Bab 7 · Desember' },
     { id: 'desember-kesempatan-2026', label: 'Bab 8 · 1 Des Kesempatan' },
     { id: 'desember-pelabuhanku-2026', label: 'Bab 9 · 6 Des Pelabuhanku' },
+    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 10 · Akhir 2026 (Kita Ke Sana)' },
     { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
@@ -397,6 +424,14 @@
         'masa ini nanti',
         'masa indah lainnnya',
         'masa indah lainnya',
+      ],
+      artists: [],
+    },
+    {
+      slot: 'akhir-2026-kita-ke-sana',
+      titles: [
+        'kita ke sana',
+        'kita kesana',
       ],
       artists: [],
     },
@@ -2232,6 +2267,7 @@
       'teman hidup',
       'janji setia',
     ],
+    'akhir-2026-kita-ke-sana': ['kita ke sana', 'kita kesana'],
     'puisi-penutup': ['masa indah lainnnya', 'masa ini nanti'],
   };
 
@@ -2264,7 +2300,9 @@
   function pickTracksForSlot(slotId) {
     let chain;
     if (slotId === 'puisi-penutup') {
-      chain = ['puisi-penutup', 'desember-pelabuhanku-2026', 'desember-kesempatan-2026', 'umum'];
+      chain = ['puisi-penutup', 'akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
+    } else if (slotId === 'akhir-2026-kita-ke-sana') {
+      chain = ['akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
     } else if (slotId === 'desember-pelabuhanku-2026') {
       chain = ['desember-pelabuhanku-2026', 'desember-kesempatan-2026', 'umum'];
     } else if (slotId === 'oktober-telepon') {
@@ -2824,6 +2862,7 @@
     'desember-2026': 'Desember',
     'desember-kesempatan-2026': '1 Des',
     'desember-pelabuhanku-2026': '6 Des',
+    'akhir-2026-kita-ke-sana': 'Akhir 2026',
     'puisi-penutup': 'Puisi Penutup',
     umum: 'Umum',
   };
@@ -4294,6 +4333,12 @@
       title: 'Naila · Pelabuhan yang Kutemukan',
       sub: 'Buket bunga, 3726 MDPL, kedai kopi & “Aku diterima”',
       entryId: 'desember-pelabuhanku-2026',
+    },
+    {
+      period: 'Akhir 2026',
+      title: 'Mari Kita Ke Sana — Menuju 2027',
+      sub: 'Merayakan hari-hari sederhana & melangkah bersama',
+      entryId: 'akhir-2026-kita-ke-sana',
     },
   ];
 
@@ -6390,7 +6435,8 @@
     if (
       slot === 'desember-2026' ||
       slot === 'desember-kesempatan-2026' ||
-      slot === 'desember-pelabuhanku-2026'
+      slot === 'desember-pelabuhanku-2026' ||
+      slot === 'akhir-2026-kita-ke-sana'
     ) {
       return 'stars';
     }
@@ -6419,7 +6465,13 @@
     if (slot === 'oktober-jeda') return 'oktober-jeda';
     if (slot === 'untuk-kamu-2026' || slot === 'terima-kasih-oktober-2026') return 'surat';
     if (slot === 'desember-2026') return 'desember';
-    if (slot === 'desember-kesempatan-2026' || slot === 'desember-pelabuhanku-2026') return 'magrib';
+    if (
+      slot === 'desember-kesempatan-2026' ||
+      slot === 'desember-pelabuhanku-2026' ||
+      slot === 'akhir-2026-kita-ke-sana'
+    ) {
+      return 'magrib';
+    }
 
     const entryId = getActiveEntryId();
     const entry = entryId ? state.book.entries.find((e) => e.id === entryId) : null;

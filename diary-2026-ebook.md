@@ -37,6 +37,8 @@ Di tengah hening malam yang dipenuhi ragu itu, kepalaku teringat pada sebaris ka
 
 Kalimat itu terasa seperti tepukan pelan di bahuku sendiri. Selama ini barangkali aku terlalu lelah berusaha menjadi cukup di mata semua orang, padahal aku belum pernah benar-benar pulang untuk menerima diriku sendiri. Di atas kertas, barisan tanyaku tadi mungkin terdengar seperti rintihan seseorang yang sedang putus asa. Namun sejujurnya, kali ini aku tidak sedang menyerah. Aku tidak sedang membuang harapanku terhadap kehidupan. Aku hanya sedang menepi sejenak, berusaha memungut jawaban yang tercecer, dan mencari jalan pulang agar bisa menjadi pribadi yang lebih lembut serta lebih adil kepada diriku sendiri.
 
+![Sketsa menulis di meja kayu ditemani lampu belajar larut malam](illustrations/prolog-menulis-malam.jpg)
+
 ![polaroid:sketch|Riski, di sela hari-hari awal tahun yang diam-diam kujalani](photos/prolog-riski-jaket.jpg)
 
 Aku ingin belajar menempatkan diriku pada tempat yang semestinya. Aku ingin berhenti menutup telinga setiap kali hatiku sendiri berbisik lelah. Aku ingin benar-benar mengerti bahwa menjadi seseorang yang baik bagi dunia di luar sana tidak pernah menuntutku untuk memadamkan kebaikan terhadap diriku sendiri.
@@ -78,6 +80,8 @@ Di tengah proses menata ulang langkah pada bulan April itulah, aku menemukan sat
 Aku mulai mengerti bahwa diriku bukanlah sesuatu yang boleh terus-menerus diabaikan demi memenuhi tuntutan keadaan. Masih ada tanggung jawab besar yang menunggu di pundakku, masih ada orang tua dan keluarga yang ingin kubahagiakan, masih ada mimpi yang harus kuperjuangkan dengan sungguh-sungguh, dan masih ada tujuan hidup yang tidak boleh ikut terhenti hanya karena aku terlalu lama terjebak dalam lelahku sendiri.
 
 Maka aku memilih untuk memutar arah, kembali berjalan menapaki jalan yang memang seharusnya kutuju dengan kepala yang lebih tegak.
+
+![Sketsa jendela pagi yang terbuka, secangkir teh hangat, dan buku catatan kosong](illustrations/april-pagi-tenang.jpg)
 
 Bukan berarti fase-fase yang pernah kulewati sebelumnya tidak meninggalkan arti. Aku justru bersyukur atas setiap ujian kecil yang menempaku hingga sampai di titik ini. Ada banyak cermin pelajaran yang kupetik dari rasa jatuh dan ragu itu, dan ada bagian dari diriku yang perlahan tumbuh jauh lebih tenang serta lebih dewasa setelah kabut pikiran itu berlalu.
 
@@ -403,6 +407,8 @@ Aku tahu ada potongan penjelasan yang barangkali bisa kusampaikan untuk membela 
 
 Aku melihat dengan jelas bagaimana kejadian itu meninggalkan dampak yang nyata terhadap kedekatan kami.
 
+![Sketsa rintik hujan di kaca jendela senja dan payung terlipat saat jeda](illustrations/oktober-hujan-jeda.jpg)
+
 Dan aku tidak boleh menutup mata atau mengabaikan kenyataan tersebut.
 
 Aku hanya bisa terdiam memandangi jarak yang perlahan tumbuh di antara kami, sementara di kepalaku bergema sebaris kalimat tentang betapa singkatnya sebuah persinggahan:
@@ -564,6 +570,8 @@ Bulan ketika aku melampaui rasa raguku sendiri untuk memberanikan diri memulai s
 Bulan ketika aku mulai mengenal duniamu, mendengar suaramu hampir setiap hari, bertukar cerita, melangkah bersamamu menonton film dan makan bakso bersama, hingga merasakan kembali hangatnya kebahagiaan yang selama ini begitu kurindukan.
 
 Oktober 2026 menjadi bulan yang membuktikan kepadaku bahwa jatuh cinta ternyata masih bisa terasa sebegitu indah dan menghidupkan.
+
+![Sketsa bunga kering dan dedaunan Oktober yang dirawat di antara lembaran diary](illustrations/terima-kasih-bunga-kering.jpg)
 
 Oleh karena itu, meskipun kisah kami tidak berumur panjang, dan meskipun ada keadaan yang memaksa langkah kami berhenti di tengah jalan, aku tidak ingin selamanya mengenang Oktober sebagai bulan ketika aku kehilangan seseorang.
 
@@ -918,7 +926,7 @@ Terima kasih kepada kedua orang tuaku, yang doa dan kasih sayangnya selalu menja
 
 Dan secara khusus, ada satu nama yang ingin kutuliskan dengan penuh rasa syukur di lembaran diary ini.
 
-**Naila Salsabilah Tanjung.**
+**Naila Salsabila Tanjung.**
 
 Seorang perempuan baik hati, periang, cantik, dan seseorang yang kehadirannya telah melukiskan warna paling hangat di sepanjang perjalanan tahun 2026-ku.
 
@@ -1007,3 +1015,66 @@ Aku ingin mulai membangun sesuatu yang berarti bersama seseorang yang telah kute
 ---
 
 *— Untuk Naila, pelabuhan yang kutemukan di penghujung perjalanan tahun 2026-ku.*
+
+---
+
+## PENUTUP 2026 — MARI KITA KE SANA
+*Akhir 2026 · Desember 2026 · Penghujung Tahun*
+
+> "Waktu tidak pernah benar-benar menunggu siapa pun; karena itulah setiap hari sederhana yang kita rayakan bersama hari ini akan menjadi cahaya paling hangat saat kelak kita menoleh ke belakang."
+> — Catatan Penghujung Tahun, *Diary 2026*
+
+Ada satu perasaan yang sulit sekali dijelaskan setiap kali kalender hampir habis dan lembar sebuah buku mulai menyentuh halaman-halaman terakhirnya. Di satu sisi, dada terasa begitu lega karena berhasil berjalan sejauh ini; namun di sisi lain, ada semacam rindu yang aneh terhadap hari-hari yang sebenarnya baru saja kulewati. Seolah-olah aku ingin menahan jarum jam sedikit lebih lama, agar semua hal baik yang akhirnya kutemukan di penghujung tahun ini tidak terburu-buru berubah menjadi sekadar kenangan.
+
+Ketika lagu *Kita Ke Sana* perlahan mengalun menemani halaman-halaman penutup ini, rasanya seluruh potongan tahun 2026 tiba-tiba terputar ulang seperti gulungan film lama di kepalaku—pelan, hangat, dan jujur tanpa satu pun adegan yang ingin kulewati.
+
+Jika aku menoleh ke lembaran paling awal buku ini, rasanya hampir tidak percaya bahwa orang yang menulis di bulan Januari dan orang yang duduk di penghujung Desember adalah sosok yang sama. Di awal tahun, aku pernah berjalan di tengah keramaian dengan perasaan hampa yang bahkan sulit kujelaskan sendiri. Aku pernah terlalu lama sibuk menjadi tokoh pendukung di hidup orang lain, mempertanyakan kelayakanku sendiri, hingga lupa caranya pulang dan mendengarkan isi hatiku.
+
+Lalu musim demi musim bekerja dengan caranya yang paling tenang. Di bulan April, aku belajar meletakkan beban pikiran yang tidak seharusnya terus kupikul seorang diri—berdamai dengan diri sendiri dan memilih melangkah lebih ringan. Di bulan Agustus, keluarga besar KSE UINSU kembali menerimaku pulang, mengingatkanku bahwa setelah kedua orang tuaku dan abangku, aku masih memiliki rumah kedua yang selalu hangat tempat aku bertumbuh dan belajar memberi manfaat.
+
+Dan tepat ketika kukira 2026 hanya akan berakhir sebagai tahun yang biasa-biasa saja, Oktober datang membalikkan segalanya.
+
+### MERAYAKAN HARI-HARI YANG PERNAH KITA LEWATI
+
+Lucu rasanya jika mengingat kembali bagaimana sesuatu yang kelak menjadi sangat berarti di hidup kita sering kali bermula dari hal yang sangat sederhana. Tidak ada kembang api, tidak ada rencana besar yang tersusun rapi—hanya satu pandangan sekilas di ruang rapat PKSE, keberanian yang kikuk untuk menyapa lebih dulu, sambungan telepon yang menemani malam hingga larut, layar bioskop yang sempat membuatku salah tingkah, hingga semangkuk bakso hangat sederhana yang tiba-tiba membuat pundakku terasa jauh lebih ringan.
+
+Bahkan jeda singkat yang sempat menguji langkah kami pun kini terasa memiliki maknanya sendiri. Jeda itu mengajariku arti menghormati perasaan seseorang dengan cara yang terhormat, mendoakannya diam-diam tanpa memaksa, dan membenahi diri agar menjadi versi yang jauh lebih tenang serta dewasa.
+
+Hingga akhirnya Desember datang membawa dua sore yang tidak akan pernah kulupakan seumur hidupku. Sore 1 Desember menjelang magrib, ketika dua baris pesan singkat kembali mengetuk pintu harapan—dan sore 6 Desember, ketika kegiatan KSE, sebuah buket bunga yang ternyata terlalu besar untuk disembunyikan, film *3726 MDPL*, serta dua cangkir kopi di sebuah kedai sederhana bermuara pada dua kata yang mengubah seluruh akhir ceritaku: *aku diterima*.
+
+Di titik ini, rasanya aku benar-benar mengerti mengapa kita perlu merayakan hal-hal kecil selagi masih sempat. Kita sering mengira kebahagiaan hanya bersembunyi di balik pencapaian-pencapaian megah, padahal nyatanya kebahagiaan paling abadi justru tinggal di tawa yang pecah tanpa sengaja, di genggaman yang tenang, di pesan singkat menanyakan kabar, dan di rasa syukur karena masih diberi kesempatan melangkah bersama orang-orang yang kita sayangi.
+
+![Sketsa dua langkah yang berjalan beriringan menyusuri jalan senja menuju cakrawala baru](illustrations/akhir-2026-jalan-berdua.jpg)
+
+Untukmu, **Naila Salsabila Tanjung**, terima kasih karena telah sudi melangkah masuk ke bagian paling hangat di penghujung tahun ini. Terima kasih karena tidak hanya menjadi warna paling indah di bulan Oktober-ku, tetapi juga bersedia menjadi pelabuhan tempat kapalku berhenti mencari dan mulai belajar membangun rumah.
+
+Aku tidak pernah ingin melupakan satu pun hal kecil yang telah kita lalui sejauh ini. Sebab kelak, ketika tahun-tahun terus bertambah dan tanggung jawab hidup terasa semakin berat, kenangan-kenangan sederhana di akhir 2026 inilah yang akan selalu menjadi pengingat lembut bahwa kita pernah memulai perjalanan ini dengan ketulusan yang begitu murni.
+
+### MARI KITA KE SANA — MENUJU 2027
+
+Aku tahu betul, menutup tahun 2026 bukan berarti hidup di depan sana akan selalu datar tanpa hujan dan angin kencang. Tahun 2027 pasti sudah menyiapkan pelajarannya sendiri—hari-hari yang melelahkan, jadwal yang padat, mimpi-mimpi yang harus diperjuangkan dengan keringat, dan mungkin juga beberapa persimpangan yang menuntut kita untuk jauh lebih sabar serta saling mengerti.
+
+Namun kali ini, aku tidak lagi menatap pergantian tahun dengan rasa sunyi atau cemas seperti dulu.
+
+Ada ketenangan baru di dalam dadaku—keyakinan bahwa selama aku menjaga doa kedua orang tuaku, menghargai keluargaku, tetap setia bertumbuh di rumah kedua KSE, terus memperbaiki diriku sendiri, dan berjalan beriringan dengan seseorang yang kupilih sepenuh hati, seberat apa pun perjalanan di depan sana pasti akan selalu menemukan jalannya.
+
+> "Jika hari-hari baik suatu saat nanti memang harus berubah menjadi kenangan, maka biarlah kita merayakannya habis-habisan hari ini—lalu berjalan pelan menuju esok yang lebih tenang, bersama-sama."
+> — Riski, *Penghujung 2026*
+
+Maka, untuk segala mimpi yang masih menunggu untuk diwujudkan, untuk tempat-tempat baru yang belum sempat kita datangi bersama, untuk obrolan-obrolan panjang yang belum selesai kita ceritakan, untuk tawa di sore hari selepas lelah beraktivitas, serta untuk masa depan yang pelan-pelan ingin kita bangun dengan hati yang lebih dewasa—*mari kita ke sana*.
+
+Mari kita melangkah ke sana tanpa tergesa-gesa, namun dengan niat yang sungguh-sungguh. Mari kita jaga hal-hal sederhana yang membuat kita bahagia hari ini, agar suatu saat nanti ketika kita membuka kembali halaman-halaman 2026 ini, kita bisa tersenyum bangga melihat sejauh mana langkah kita telah bertumbuh.
+
+![Sketsa buku diary yang tertutup tenang di samping lentera hangat dan langit berbintang menjelang 2027](illustrations/akhir-2026-lentera-2027.jpg)
+
+Terima kasih kepada setiap halaman yang telah kutulis sepanjang tahun ini. Terima kasih kepada rasa sepi yang mengajariku mengenali diri sendiri, kepada keberanian kecil yang akhirnya membuka begitu banyak pintu kebaikan, kepada keluarga dan sahabat seperjuangan yang selalu menguatkan, dan kepada **Naila Salsabila Tanjung** yang menjadikan penutup 2026 terasa seperti rumah paling teduh.
+
+Tahun 2026 telah menunaikan seluruh tugasnya dengan begitu indah.
+
+Kini saatnya meletakkan pena sejenak, menarik napas dalam penuh syukur, lalu melangkah keluar menyambut pagi pertama di tahun 2027—dengan hati yang penuh, langkah yang mantap, dan keyakinan bahwa perjalanan terbaik kita baru saja benar-benar dimulai.
+
+Sampai jumpa di cerita-cerita berikutnya. *Mari kita ke sana.*
+
+---
+
+*— Riski, di penghujung Desember 2026*
