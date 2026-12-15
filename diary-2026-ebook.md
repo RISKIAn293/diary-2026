@@ -55,6 +55,71 @@ Dan barangkali, tanpa pernah kusadari sebelumnya, perjalanan panjang untuk menem
 
 ---
 
+## 29 MARET — USIA 21 TAHUN, LEBARAN, DAN TIGA KUE YANG MENGHANGATKAN
+*29 Maret · 29 Maret 2026*
+
+> "Berterimakasihlah pada segala yang memberi kehidupan."
+> — Pramoedya Ananta Toer, *Bumi Manusia*
+
+Di antara hari-hari awal tahun yang sebelumnya terasa berjalan datar dan nyaris tanpa warna, penghujung bulan Maret datang membawa sebuah jeda yang begitu hangat—sebuah pengingat lembut bahwa di balik rasa sepi yang sempat singgah di dadaku, sesungguhnya masih ada begitu banyak doa dan kasih sayang yang diam-diam mengelilingiku.
+
+Tepat pada tanggal **29 Maret 2026**, usiaku resmi menginjak **21 tahun**.
+
+Sebuah angka baru di dalam perjalanan hidupku yang menandakan bahwa langkahku semakin jauh meninggalkan masa remaja dan semakin dekat dengan berbagai tanggung jawab sebagai manusia dewasa. Namun lebih dari sekadar bertambahnya angka usia, hari ulang tahunku pada tahun ini terasa jauh lebih istimewa dibandingkan tahun-tahun sebelumnya.
+
+Biasanya, setiap kali tanggal 29 Maret tiba, perayaannya berjalan amat sederhana dan tenang—hanya dirayakan hangat di rumah bersama kedua orang tuaku. Doa yang tulus dari ayah dan ibu saja sebenarnya sudah lebih dari cukup untuk membuatku merasa bersyukur. Akan tetapi, tahun 2026 rupanya menyiapkan sebuah kejutan suasana yang jauh lebih meriah dan membekas di hati.
+
+Tahun ini, hari kelahiranku bertepatan dengan suasana penuh berkah **Hari Raya Idulfitri**.
+
+Rumah yang biasanya hanya terisi oleh percakapan pelan sehari-hari mendadak terasa begitu hidup dan ramai. Abangku beserta istrinya dan para keponakanku sedang pulang kampung untuk merayakan Lebaran bersama. Riuh tawa anak-anak yang berlarian di ruang keluarga, obrolan hangat yang tidak ada habisnya, aroma hidangan khas hari raya, dan suasana berkumpul yang utuh membuat rumah kembali terasa penuh dengan kehidupan.
+
+Di tengah kehangatan pulang kampung itulah aku benar-benar merasakan makna sederhana dari sebuah kalimat tentang pulang yang pernah kubaca:
+
+> "Saat itu terjadi, kau telah pulang. Pulang pada hakikat kehidupan. Pulang, memeluk erat semua kesedihan dan kegembiraan."
+> — Tere Liye, *Pulang*
+
+### KEJUTAN 26 MARET, DAN KUE KEDUA DI HARI KELAHIRANKU
+
+Hal yang sama sekali tidak pernah kuduga terjadi bahkan sebelum tanggal lahirku benar-benar tiba.
+
+Ketika hari perlahan mendekati penghujung Maret, tanpa kusangka-sangka para keponakanku diam-diam menyiapkan sebuah kejutan kecil untuk merayakan ulang tahunku lebih awal. Aku masih mengingat dengan jelas kapan kejutan pertama itu terjadi: tepatnya pada tanggal **26 Maret 2026**.
+
+Sungguh, aku tidak pernah menyangka perhatian semanis itu datang dari mereka. Melihat antusiasme polos wajah keponakan-keponakanku saat memberi kejutan di tengah suasana berkumpulnya keluarga besar seketika menerbitkan senyum hangat yang sulit kusembunyikan. Rasanya sederhana, tetapi justru karena datang tanpa rencana dan penuh ketulusan itulah momen 26 Maret tersebut terasa begitu spesial di hatiku.
+
+Dan ternyata, kejutan dari mereka belum berhenti sampai di situ.
+
+Ketika kalender akhirnya benar-benar menjejak tanggal kelahiranku pada **29 Maret 2026**, mereka kembali merayakannya untukku—kali ini dengan membawakan **kue ulang tahun untuk kedua kalinya**. Lilin-lilin kecil yang menyala di tengah tepuk tangan keluarga besar, senyum kedua orang tuaku, tawa abang dan kakak iparku, serta sorak ceria keponakan-keponakanku membuat hari ulang tahunku yang ke-21 terasa begitu penuh dan ramai oleh cinta.
+
+![Sketsa kehangatan keluarga besar dan keponakan yang merayakan ulang tahun ke-21 di suasana Lebaran](illustrations/maret-ultah-keluarga.jpg)
+
+Untuk pertama kalinya setelah sekian lama, ulang tahunku dirayakan oleh begitu banyak orang tercinta di bawah satu atap yang sama.
+
+### KUE KETIGA — HANGATNYA KELUARGA KECIL DIVISI MC KSE
+
+Ketika kukira kebahagiaan di usia 21 tahun ini sudah cukup sempurna dengan dua perayaan hangat bersama keluarga di rumah, ternyata masih ada satu kejutan manis lagi yang menungguku di luar rumah.
+
+Keluarga kecilku di **Paguyuban KSE — khususnya teman-teman di Divisi MC**—turut merayakan hari ulang tahunku dengan begitu hangat. Momen kebersamaan bersama mereka menjadi perayaan sekaligus **kue ulang tahun ketiga** yang kuterima pada tahun ini.
+
+Tiga kali dirayakan. Tiga kue ulang tahun. Dan begitu banyak senyum serta pelukan doa yang mengalir dari arah yang tidak pernah kutuntut sebelumnya.
+
+![Sketsa kebersamaan hangat keluarga kecil Divisi MC KSE merayakan ulang tahun bersama](illustrations/maret-kue-divisi-mc.jpg)
+
+Barangkali bagi sebagian orang, sebuah kue ulang tahun hanyalah simbol perayaan biasa. Namun bagiku—yang beberapa minggu sebelumnya sempat merasa berjalan sendirian di tengah keramaian—tiga perayaan di usia ke-21 ini terasa seperti jawaban lembut dari semesta bahwa kehadiranku benar-benar dihargai dan disayangi oleh orang-orang di sekelilingku.
+
+Di lembaran khusus tanggal 29 Maret ini, aku ingin menuliskan ucapan terima kasih yang sebesar-besarnya kepada setiap hati yang telah sudi merayakan hari lahirku tahun ini.
+
+Terima kasih kepada kedua orang tuaku yang tidak pernah lelah melangitkan doa terbaik di setiap pertambahan usiaku. Terima kasih kepada abangku, kakak iparku, dan terutama keponakan-keponakanku yang telah menghadirkan kejutan paling manis pada 26 Maret dan 29 Maret di tengah hangatnya suasana Idulfitri. Terima kasih juga kepada keluarga kecilku di **Divisi MC KSE**, yang telah membuatku merasa selalu memiliki sahabat dan tempat pulang yang akrab di luar rumah.
+
+Semoga segala doa baik yang telah kalian panjatkan untukku di usia 21 tahun ini kembali pula kepada kalian semua dengan keberkahan, kesehatan, dan kebahagiaan yang jauh lebih berlipat.
+
+Selamat datang usia 21 tahun. Terima kasih telah membuka babak baru ini dengan begitu banyak tawa, kehangatan keluarga, dan rasa syukur yang tak terhingga.
+
+---
+
+*— Riski, di usia 21 tahun*
+
+---
+
 ## APRIL — BERDAMAI DENGAN MASA LALU DAN MEMILIH DIRI SENDIRI
 *April · April 2026*
 

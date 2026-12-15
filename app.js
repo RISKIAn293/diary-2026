@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v12';
+  const STORAGE_KEY = 'diary_2026_ebook_v13';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v12',
     'diary_2026_ebook_v11',
     'diary_2026_ebook_v10',
     'diary_2026_ebook_v9',
@@ -68,13 +69,14 @@
 
   const MOOD_ARC_POINTS = [
     { x: 20, y: 118, month: 'Jan', mood: 'Sunyi', label: 'Prolog · Datar & Sepi', entryId: 'pembuka-2026' },
-    { x: 66, y: 102, month: 'Apr', mood: 'Berdamai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
-    { x: 112, y: 66, month: 'Agu', mood: 'Hangat', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
-    { x: 158, y: 30, month: 'Okt I', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
-    { x: 204, y: 98, month: 'Okt II', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
-    { x: 250, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
-    { x: 296, y: 42, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
-    { x: 342, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
+    { x: 60, y: 46, month: '29 Mar', mood: 'Hangat', label: '29 Maret · Usia 21 & Tiga Kue', entryId: 'maret-ulang-tahun-2026' },
+    { x: 100, y: 102, month: 'Apr', mood: 'Berdamai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
+    { x: 140, y: 62, month: 'Agu', mood: 'Bersyukur', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
+    { x: 180, y: 30, month: 'Okt I', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
+    { x: 220, y: 98, month: 'Okt II', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
+    { x: 260, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
+    { x: 300, y: 42, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
+    { x: 340, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
   ];
 
   const MONTHS_ID = [
@@ -151,6 +153,14 @@
     {
       alt: 'Sketsa menulis di meja kayu ditemani lampu belajar larut malam',
       src: 'illustrations/prolog-menulis-malam.jpg',
+    },
+    {
+      alt: 'Sketsa kehangatan keluarga besar dan keponakan yang merayakan ulang tahun ke-21 di suasana Lebaran',
+      src: 'illustrations/maret-ultah-keluarga.jpg',
+    },
+    {
+      alt: 'Sketsa kebersamaan hangat keluarga kecil Divisi MC KSE merayakan ulang tahun bersama',
+      src: 'illustrations/maret-kue-divisi-mc.jpg',
     },
     {
       alt: 'Sketsa jalan setapak dan daun gugur — belajar melangkah ringan',
@@ -375,6 +385,7 @@
 
   const CHAPTER_SUITE_MAP = {
     'pembuka-2026': 'sunyi',
+    'maret-ulang-tahun-2026': 'hangat',
     'april-2026': 'sunyi',
     'agustus-2026': 'hangat',
     'oktober-2026': 'senyum',
@@ -433,17 +444,18 @@
 
   const LOCAL_CHAPTER_SLOTS = [
     { id: 'pembuka-2026', label: 'Bab 1 · Prolog' },
-    { id: 'april-2026', label: 'Bab 2 · April' },
-    { id: 'agustus-2026', label: 'Bab 3 · Agustus (KSE)' },
-    { id: 'oktober-awal', label: 'Bab 4 · Oktober (Awal & Kencan)' },
-    { id: 'oktober-telepon', label: 'Bab 4 · Oktober (Telepon Malam)' },
-    { id: 'oktober-jeda', label: 'Bab 4 · Oktober (Kisah Singkat)' },
-    { id: 'untuk-kamu-2026', label: 'Bab 5 · Surat Untuk Kamu' },
-    { id: 'terima-kasih-oktober-2026', label: 'Bab 6 · Terima Kasih, Oktober' },
-    { id: 'desember-2026', label: 'Bab 7 · Desember' },
-    { id: 'desember-kesempatan-2026', label: 'Bab 8 · 1 Des Kesempatan' },
-    { id: 'desember-pelabuhanku-2026', label: 'Bab 9 · 6 Des Pelabuhanku' },
-    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 10 · Akhir 2026 (Kita Ke Sana)' },
+    { id: 'maret-ulang-tahun-2026', label: 'Bab 2 · 29 Maret (Usia 21)' },
+    { id: 'april-2026', label: 'Bab 3 · April' },
+    { id: 'agustus-2026', label: 'Bab 4 · Agustus (KSE)' },
+    { id: 'oktober-awal', label: 'Bab 5 · Oktober (Awal & Kencan)' },
+    { id: 'oktober-telepon', label: 'Bab 5 · Oktober (Telepon Malam)' },
+    { id: 'oktober-jeda', label: 'Bab 5 · Oktober (Kisah Singkat)' },
+    { id: 'untuk-kamu-2026', label: 'Bab 6 · Surat Untuk Kamu' },
+    { id: 'terima-kasih-oktober-2026', label: 'Bab 7 · Terima Kasih, Oktober' },
+    { id: 'desember-2026', label: 'Bab 8 · Desember' },
+    { id: 'desember-kesempatan-2026', label: 'Bab 9 · 1 Des Kesempatan' },
+    { id: 'desember-pelabuhanku-2026', label: 'Bab 10 · 6 Des Pelabuhanku' },
+    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 11 · Akhir 2026 (Kita Ke Sana)' },
     { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
@@ -496,6 +508,17 @@
       ],
     },
     {
+      slot: 'maret-ulang-tahun-2026',
+      titles: [
+        'semua aku dirayakan',
+        'bertaut',
+        'manusia kuat',
+        'home',
+        'castle on the hill',
+      ],
+      artists: ['phillip phillips'],
+    },
+    {
       slot: 'april-2026',
       titles: [
         'april',
@@ -529,15 +552,11 @@
         'patah tumbuh',
         'hilang berganti',
         'zona nyaman',
-        'bertaut',
-        'manusia kuat',
         'kota',
         'one summer',
-        'home',
         'somewhere only we know',
-        'castle on the hill',
       ],
-      artists: ['fourtwnty', 'dere', 'phillip phillips', 'keane', 'suara kayu'],
+      artists: ['fourtwnty', 'dere', 'keane', 'suara kayu'],
     },
     {
       slot: 'oktober-awal',
@@ -621,7 +640,6 @@
         'anugerah terindah',
         'sang dewi',
         'kenangan manis',
-        'semua aku dirayakan',
         'everglow',
         'photograph',
         'merry christmas mr lawrence',
@@ -2237,6 +2255,13 @@
       'diri',
       'pilu membiru',
     ],
+    'maret-ulang-tahun-2026': [
+      'semua aku dirayakan',
+      'bertaut',
+      'manusia kuat',
+      'home',
+      'castle on the hill',
+    ],
     'april-2026': [
       'mengudara',
       'mesin waktu',
@@ -2893,6 +2918,7 @@
 
   const SHORT_SLOT_LABELS = {
     'pembuka-2026': 'Prolog',
+    'maret-ulang-tahun-2026': '29 Maret',
     'april-2026': 'April',
     'agustus-2026': 'Agustus',
     'oktober-awal': 'Okt Awal',
@@ -4335,6 +4361,12 @@
       title: 'Tahun yang Datar & Pulang ke Diri',
       sub: 'Prolog — Belajar menerima sunyi dengan jujur',
       entryId: 'pembuka-2026',
+    },
+    {
+      period: '29 Maret',
+      title: 'Usia 21 Tahun, Lebaran & Tiga Kue',
+      sub: 'Kejutan keponakan 26 & 29 Mar + keluarga Divisi MC KSE',
+      entryId: 'maret-ulang-tahun-2026',
     },
     {
       period: 'April',
@@ -6595,6 +6627,7 @@
 
     const slot = resolveLocalSlotForPageIndex(state.currentPageIndex);
     if (slot === 'pembuka-2026') return 'prolog';
+    if (slot === 'maret-ulang-tahun-2026') return 'agustus';
     if (slot === 'april-2026') return 'april';
     if (slot === 'agustus-2026') return 'agustus';
     if (slot === 'oktober-awal') return 'oktober-awal';
