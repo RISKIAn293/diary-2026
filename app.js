@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v13';
+  const STORAGE_KEY = 'diary_2026_ebook_v14';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v13',
     'diary_2026_ebook_v12',
     'diary_2026_ebook_v11',
     'diary_2026_ebook_v10',
@@ -231,6 +232,14 @@
       src: 'illustrations/desember-rumah-pelabuhan.svg',
     },
     {
+      alt: 'Sketsa dua insan berjalan beriringan di jalan setapak pepohonan yang teduh penuh syukur',
+      src: 'illustrations/desember-takdir-bersama.jpg',
+    },
+    {
+      alt: 'Sketsa meja tulis malam yang hening dengan kalender meja dilingkari pensil, diary terbuka, pena, dan cangkir hangat',
+      src: 'illustrations/desember-20-kalender-malam.jpg',
+    },
+    {
       alt: 'Sketsa dua langkah yang berjalan beriringan menyusuri jalan senja menuju cakrawala baru',
       src: 'illustrations/akhir-2026-jalan-berdua.jpg',
     },
@@ -394,6 +403,7 @@
     'desember-2026': 'rindu',
     'desember-kesempatan-2026': 'harapan',
     'desember-pelabuhanku-2026': 'harapan',
+    'desember-20-2026': 'rindu',
     'akhir-2026-kita-ke-sana': 'harapan',
   };
 
@@ -455,7 +465,8 @@
     { id: 'desember-2026', label: 'Bab 8 · Desember' },
     { id: 'desember-kesempatan-2026', label: 'Bab 9 · 1 Des Kesempatan' },
     { id: 'desember-pelabuhanku-2026', label: 'Bab 10 · 6 Des Pelabuhanku' },
-    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 11 · Akhir 2026 (Kita Ke Sana)' },
+    { id: 'desember-20-2026', label: 'Bab 11 · 20 Desember' },
+    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 12 · Akhir 2026 (Kita Ke Sana)' },
     { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
@@ -647,6 +658,17 @@
       artists: ['sakamoto'],
     },
     {
+      slot: 'desember-20-2026',
+      titles: [
+        'amin paling serius',
+        'teman hidup',
+        'janji setia',
+        'sampai jadi debu',
+        'pelukku untuk pelikmu',
+      ],
+      artists: [],
+    },
+    {
       slot: 'desember-2026',
       titles: [
         'kota ini tak sama tanpamu',
@@ -657,8 +679,6 @@
         'december',
         'back to december',
         'rehat',
-        'sampai jadi debu',
-        'pelukku untuk pelikmu',
         'terbuang dalam waktu',
         'berdua saja',
         'the scientist',
@@ -697,11 +717,8 @@
       slot: 'desember-pelabuhanku-2026',
       titles: [
         'bermuara',
-        'amin paling serius',
         'bukti',
         'cinta luar biasa',
-        'teman hidup',
-        'janji setia',
         'kesempurnaan cinta',
         'pilihanku',
         'you are the reason',
@@ -2327,11 +2344,17 @@
     ],
     'desember-pelabuhanku-2026': [
       'bermuara',
-      'amin paling serius',
       'bukti',
       'cinta luar biasa',
+      'kesempurnaan cinta',
+      'pilihanku',
+    ],
+    'desember-20-2026': [
+      'amin paling serius',
       'teman hidup',
       'janji setia',
+      'sampai jadi debu',
+      'pelukku untuk pelikmu',
     ],
     'akhir-2026-kita-ke-sana': ['kita ke sana', 'kita kesana'],
     'puisi-penutup': ['masa indah lainnnya', 'masa ini nanti'],
@@ -2368,7 +2391,9 @@
     if (slotId === 'puisi-penutup') {
       chain = ['puisi-penutup', 'akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
     } else if (slotId === 'akhir-2026-kita-ke-sana') {
-      chain = ['akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
+      chain = ['akhir-2026-kita-ke-sana', 'desember-20-2026', 'desember-pelabuhanku-2026', 'umum'];
+    } else if (slotId === 'desember-20-2026') {
+      chain = ['desember-20-2026', 'desember-pelabuhanku-2026', 'umum'];
     } else if (slotId === 'desember-pelabuhanku-2026') {
       chain = ['desember-pelabuhanku-2026', 'desember-kesempatan-2026', 'umum'];
     } else if (slotId === 'oktober-telepon') {
@@ -2929,6 +2954,7 @@
     'desember-2026': 'Desember',
     'desember-kesempatan-2026': '1 Des',
     'desember-pelabuhanku-2026': '6 Des',
+    'desember-20-2026': '20 Des',
     'akhir-2026-kita-ke-sana': 'Akhir 2026',
     'puisi-penutup': 'Puisi Penutup',
     umum: 'Umum',
@@ -4409,6 +4435,12 @@
       title: 'Naila · Pelabuhan yang Kutemukan',
       sub: 'Buket bunga, 3726 MDPL, kedai kopi & “Aku diterima”',
       entryId: 'desember-pelabuhanku-2026',
+    },
+    {
+      period: '20 Desember',
+      title: 'Takdir yang Kusyukuri & Belajar Menjaga',
+      sub: 'Tentang sebuah tanggal, hal kecil & memberi ruang',
+      entryId: 'desember-20-2026',
     },
     {
       period: 'Akhir 2026',
@@ -6600,6 +6632,7 @@
       slot === 'desember-2026' ||
       slot === 'desember-kesempatan-2026' ||
       slot === 'desember-pelabuhanku-2026' ||
+      slot === 'desember-20-2026' ||
       slot === 'akhir-2026-kita-ke-sana'
     ) {
       return 'stars';
@@ -6634,7 +6667,7 @@
     if (slot === 'oktober-telepon') return 'oktober-telepon';
     if (slot === 'oktober-jeda') return 'oktober-jeda';
     if (slot === 'untuk-kamu-2026' || slot === 'terima-kasih-oktober-2026') return 'surat';
-    if (slot === 'desember-2026') return 'desember';
+    if (slot === 'desember-2026' || slot === 'desember-20-2026') return 'desember';
     if (
       slot === 'desember-kesempatan-2026' ||
       slot === 'desember-pelabuhanku-2026' ||

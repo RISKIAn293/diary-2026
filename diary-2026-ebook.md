@@ -1130,6 +1130,69 @@ Aku ingin mulai membangun sesuatu yang berarti bersama seseorang yang telah kute
 
 ---
 
+## 20 DESEMBER — TENTANG TAKDIR YANG KUSYUKURI, DAN SEBUAH TANGGAL YANG SEHARUSNYA KUINGAT
+*20 Desember · 20 Desember 2026*
+
+> "Cinta terletak pada hal ini: ketika dua kesunyian saling menjaga, saling memberi batas ruang, dan saling menyapa."
+> — Rainer Maria Rilke, *Letters to a Young Poet*
+
+Hari-hari selepas 6 Desember bergulir dengan rasa yang begitu berbeda. Tanpa terasa, sudah cukup banyak perjalanan kecil yang kami lalui bersama, dan terlalu banyak kebahagiaan sederhana yang diam-diam telah kurasakan di sisinya. Mulai dari obrolan-obrolan ringan yang tidak pernah terasa membosankan, langkah-langkah yang akhirnya berjalan searah, hingga ketenangan baru yang tumbuh setiap kali menyadari bahwa aku kini tidak lagi melangkah sendirian.
+
+Setiap kali aku berhenti sejenak dan menoleh ke belakang—mengingat bagaimana tahun ini semula terasa begitu datar, lalu perlahan dipenuhi oleh kehangatan yang bahkan tidak pernah berani kurencanakan—ada satu rasa syukur yang selalu memenuhi dadaku.
+
+Jika garis takdir benar-benar membawaku ke dalam cerita seindah ini, maka dari lubuk hati yang paling dalam aku ingin mengucapkan terima kasih yang sebesar-besarnya kepada Sang Penciptaku. Terima kasih kepada Allah dan kepada takdir baik ini, yang masih sudi menghadiahkan momen-momen sehangat ini di dalam lembaran hidupku.
+
+Maka, di setiap sujud dan doa-doa sunyiku, selalu ada satu pinta yang pelan-pelan terus kusampaikan: apabila memang dialah takdir terbaik yang telah disiapkan untukku, maka aku akan selalu menantikan, merawat, dan memperjuangkan takdir ini agar kelak berkenan menjadi peneman hidupku selamanya.
+
+![Sketsa dua insan berjalan beriringan di jalan setapak pepohonan yang teduh penuh syukur](illustrations/desember-takdir-bersama.jpg)
+
+Akan tetapi, sebagaimana janji yang pernah kutuliskan sendiri pada sore 6 Desember lalu, berjalan bersama seseorang tidak berarti setiap hari akan selalu mulus tanpa celah. Ada kalanya justru dari kekeliruan kecil di malam yang tenang, kita belajar bagaimana cara mencintai seseorang dengan jauh lebih dewasa.
+
+### 20 DESEMBER 2026 — TENTANG SEBUAH TANGGAL YANG SEHARUSNYA AKU INGAT
+
+Malam ini, ada sesuatu yang membuat perasaanku terasa sedikit berantakan. Sesuatu yang barangkali jika dilihat sepintas tampak sederhana—hanya tentang kekeliruan menyebut hari dan tanggal—tetapi ternyata menyimpan arti yang jauh lebih besar daripada sekadar salah mengingat susunan kalender.
+
+Aku kembali salah menyebut tanggal 4 sebagai hari Minggu.
+
+Entah mengapa, bayangan di dalam kepalaku selalu saja mengira tanggal 4 jatuh pada hari Minggu, padahal kenyataannya tidak demikian. Dan yang membuatku semakin merasa tidak enak hati, ternyata ini bukan kali pertama aku melakukan kesalahan yang serupa. Sebelumnya aku juga pernah keliru menyebut tanggal, seolah-olah selalu ada sudut kecil di ingatanku yang tersandung setiap kali mencoba menyebutkannya dengan tepat.
+
+Aku sedih—bukan semata-mata karena salah menyebut angka di kalender, melainkan karena aku sadar sepenuhnya bahwa tanggal itu bukanlah tanggal biasa. Di sana ada sebuah cerita yang bermula, ada dua orang yang akhirnya saling menemukan, dan ada potongan momen penting yang menjadi bagian dari perjalanan kami sampai hari ini.
+
+Aku mungkin keliru menyebut harinya, tetapi sedikit pun bukan berarti aku melupakan momennya. Aku masih mengingat dengan terang waktu, tempat, suasana, hingga hal-hal kecil yang terjadi pada hari itu. Bahkan sebagian besar detail hangatnya masih terbayang sangat jelas di dalam pikiranku. Aku sendiri tidak sepenuhnya mengerti mengapa lisanku bisa keliru menyebut harinya, sementara begitu banyak kenangan dari hari itu masih tersimpan rapi di ingatanku.
+
+Malam ini, aku kembali memetik satu pelajaran berharga: terkadang sesuatu yang menurut kita sederhana bisa memiliki arti yang teramat besar di hati orang lain. Aku pun semakin sadar bahwa di dalam sebuah hubungan, bukan hanya momen-momen besar yang perlu kita jaga bersama, melainkan juga hal-hal kecil yang mungkin terlihat sepele—karena sering kali justru di sanalah tempat perasaan masing-masing diam-diam berdiam.
+
+Aku sangat memahami mengapa kesalahan itu membuatnya merasa kurang enak hati. Dan sejujurnya, aku sama sekali tidak ingin membuat seseorang yang begitu berarti di dalam hidupku sampai merasa bahwa hari spesial kami tidak cukup penting untuk kuingat.
+
+> "Takkan mulia kau menunggu permintaan maaf. Takkan hina kau meminta maaf terlebih dahulu."
+> — Fiersa Besari, *Garis Waktu*
+
+Maka malam ini, aku ingin memperbaiki kesalahan ini bukan hanya dengan kata maaf yang terucap di permukaan, melainkan dengan sungguh-sungguh belajar menjadi lebih teliti, lebih hadir, dan lebih peka terhadap hal-hal kecil yang berarti bagi kami berdua.
+
+![Sketsa meja tulis malam yang hening dengan kalender meja dilingkari pensil, diary terbuka, pena, dan cangkir hangat](illustrations/desember-20-kalender-malam.jpg)
+
+Ada satu hal lain yang cukup lama membuatku merenung malam ini. Sebenarnya, jauh di dalam hati, aku tidak pernah ingin membiarkannya sendirian ketika ia sedang merasa kurang baik-baik saja. Selalu ada dorongan kuat di dadaku untuk tetap menemani, menjelaskan semuanya dengan tenang, dan memastikan bahwa hatinya kembali terasa baik-baik saja.
+
+Namun malam ini aku juga belajar satu bentuk kedewasaan baru: terkadang, menyayangi seseorang dengan benar berarti berani **memberikan ruang** ketika memang ruang itulah yang sedang ia butuhkan. Meskipun jujur rasanya tidak begitu nyaman membiarkan seseorang yang kita sayangi menghadapi perasaannya sendiri sejenak, aku ingin belajar menghargai apa yang menjadi kebutuhannya tanpa bersikap egois.
+
+Aku sungguh berharap, selepas malam ini berlalu, semuanya bisa kembali tenang dan baik-baik saja. Aku berharap dapat terus tumbuh menjadi seseorang yang lebih baik dalam menjaga perasaannya, lebih memahami detail-detail kecil yang berarti baginya, dan tentu saja tidak lagi mengulangi kekeliruan yang sama di kemudian hari.
+
+Pada akhirnya, 20 Desember ini menjadi pengingat kecil yang hangat untuk diriku sendiri. Bahwa mengingat sebuah hubungan bukan sekadar soal menghafal kapan semuanya dimulai, melainkan tentang bagaimana kita terus menghargai setiap jengkal perjalanan yang sedang kita jalani bersama.
+
+Aku mungkin bukan seseorang yang selalu tepat mengingat setiap angka tanggal, bukan pula seseorang yang selalu pandai merangkai kata untuk menjelaskan seluruh isi hatinya. Akan tetapi, ada satu hal yang akan selalu kuusahakan dengan segenap kesungguhan: aku tidak pernah ingin membuat seseorang yang begitu berarti bagiku merasa bahwa kisah yang sedang kami bangun bersama ini tidak kuhargai.
+
+Semoga, dari hari ke hari, aku bisa terus belajar menjadi versi diri yang lebih baik untuknya.
+
+Aku menyayanginya, dan aku masih ingin menjaga cerita ini jauh lebih lama lagi.
+
+Dan sebagaimana janjiku kepada lembaran-lembaran buku ini, aku akan terus mengabadikan berbagai perjalanan, tawa, pelajaran, serta kenangan kecil tentangnya sepanjang tahun ini di dalam diary ini—agar kelak tidak ada satu pun langkah indah yang hilang ditelan waktu.
+
+---
+
+*— Riski, malam 20 Desember 2026*
+
+---
+
 ## PENUTUP 2026 — MARI KITA KE SANA
 *Akhir 2026 · Desember 2026 · Penghujung Tahun*
 
