@@ -1193,6 +1193,173 @@ Dan sebagaimana janjiku kepada lembaran-lembaran buku ini, aku akan terus mengab
 
 ---
 
+## ORANG TERINDAH DI TAHUN INI JATUH KEPADA KAMU
+*Orang Terindah · Desember 2026 · Persembahan Khusus*
+
+> "Aku mencintaimu tanpa tahu bagaimana, kapan, atau dari mana; aku mencintaimu begitu saja, tanpa kerumitan atau keangkuhan."
+> — Pablo Neruda, *Soneta XVII*
+
+Jika seluruh tiga ratus enam puluh lima hari di tahun 2026 harus diringkas menjadi satu halaman penghormatan paling jujur di dalam hidupku—sebuah penghargaan sunyi yang tidak perlu panggung megah, tidak perlu tepuk tangan riuh, dan tidak perlu saksi siapa-siapa selain ketulusan hatiku sendiri—maka tanpa perlu berpikir dua kali, gelar **orang terindah di tahun ini jatuh kepada kamu**.
+
+Kepadamu, **Naila Salsabila Tanjung**.
+
+Aku sengaja menyediakan lembaran panjang ini khusus untukmu. Bukan karena aku sedang berusaha terdengar berlebihan, dan bukan pula karena aku pandai merangkai kalimat-kalimat puitis seperti para penulis besar yang karyanya sering kita kutip. Justru sebaliknya: karena terlalu sering di dunia nyata aku kalah gugup oleh perasaanku sendiri, terlalu sering aku kehabisan kata saat menatapmu langsung, dan terlalu banyak rasa syukur yang hanya sempat kupeluk di dalam diam—maka di sinilah aku ingin menuliskannya dengan utuh, pelan, dan sejujur-jujurnya.
+
+Agar suatu hari nanti, ketika kamu sedang merasa lelah oleh dunia, ketika harimu terasa panjang dan melelahkan, atau ketika kamu sekadar ingin tahu seberapa dalam seseorang bisa mensyukuri kehadiranmu, kamu cukup membuka lembaran ini. Bacalah pelan-pelan, halaman demi halaman, dan ketahuilah bahwa di dalam tahun yang dulu kukira hanya akan berjalan abu-abu ini, kamulah keajaiban paling hangat yang pernah singgah lalu memilih untuk tinggal.
+
+Aku masih ingat betul bagaimana 2026 dimulai di dalam kepalaku. Di awal tahun, hari-hari seolah hanya berbaris seperti angka-angka kalender yang dingin. Aku berjalan dari satu kesibukan ke kesibukan lain, tersenyum di tengah keramaian, berusaha menjadi bahu yang selalu bisa diandalkan, namun jauh di dalam dada aku menyimpan ruang sunyi yang sulit kujelaskan kepada siapa pun. Aku sempat percaya bahwa barangkali tahun ini memang tidak ditakdirkan membawa kisah yang benar-benar spesial bagiku.
+
+Sampai akhirnya semesta membawa langkahku masuk ke sebuah ruang rapat di bulan Oktober—dan di antara sekian banyak wajah di ruangan itu, pandanganku tertambat pada satu sosok yang tenang, anggun, dan bersinar dengan cara yang sama sekali tidak dibuat-buat.
+
+Saat itu aku belum tahu bahwa satu pandangan sederhana tersebut kelak akan mengubah seluruh arah akhir tahunku. Aku belum tahu bahwa perempuan yang waktu itu hanya berani kukagumi dari jauh akan menjadi seseorang yang suaranya selalu kunantikan di penghujung malam, seseorang yang tawanya sanggup menyulap meja bakso sederhana menjadi kenangan paling mahal, dan seseorang yang kelak pada sore 6 Desember membuat kapalku berhenti mencari lalu menambatkan sauhnya dengan tenang.
+
+### TATAPAN YANG TEDUH, DAN CARA HADIRMU MENGUBAH SUASANA
+
+Ada sesuatu yang sulit sekali kutemukan kosakatanya setiap kali aku melihat matamu. Di antara riuh rendah aktivitas, tumpukan pikiran, dan segala tekanan yang sering kali membuat kepala terasa penuh, caramu menatap dan berbicara selalu menghadirkan keteduhan yang anehnya langsung meredakan gelisahku.
+
+Bukan keteduhan yang dingin atau berjarak, melainkan keteduhan yang terasa seperti berteduh di beranda rumah saat sore mulai turun—tenang, jernih, jujur, dan membuat siapa pun yang berada di dekatmu merasa aman untuk menjadi dirinya sendiri.
+
+![polaroid:sketch|Tatapan teduh yang tanpa kusadari selalu sanggup meredakan riuh di kepalaku](photos/orang-terindah-hijab-biru.jpg)
+
+Barangkali kamu tidak pernah benar-benar menyadari seberapa besar pengaruh kehadiranmu bagi orang-orang di sekitarmu, terutama bagiku. Kamu tidak perlu melakukan hal-hal besar yang dramatis untuk membuat hariku terasa lebih baik. Satu pesan singkat yang menanyakan kabarku di tengah hari yang penat, satu potongan cerita tentang aktivitasmu hari itu, atau sekadar mengetahui bahwa kamu sedang tersenyum dan baik-baik saja, sudah lebih dari cukup untuk memulihkan semangat yang sebelumnya hampir padam.
+
+Aku sering diam-diam tersenyum sendiri ketika menyadari betapa mudahnya suasana hatiku berubah hanya karena satu nama muncul di layar ponselku. Sebelum mengenalmu, aku jarang sekali menanti-nantikan akhir hari dengan perasaan sehangat ini. Kini, bahkan setelah hari yang paling melelahkan sekalipun, selalu ada rasa lega yang tumbuh diam-diam karena aku tahu masih ada kamu—tempatku berbagi cerita tanpa takut dianggap berlebihan, seseorang yang kehadirannya sanggup membuat dunia terasa jauh lebih ramah.
+
+Kamu cantik, Naila. Sangat cantik.
+
+Namun jauh lebih indah daripada sekadar eloknya paras yang pertama kali mencuri perhatianku hari itu, ada aura kebaikan yang memancar alami dari caramu memperlakukan orang lain, dari kelembutan tuturanmu, dan dari cara matamu melihat dunia dengan begitu hangat. Ada kecantikan yang tidak pernah lekang oleh waktu—kecantikan yang membuat seseorang tidak hanya jatuh cinta pada pandangan pertama, melainkan jatuh cinta kembali, dan kembali lagi, setiap kali mengenalmu lebih dalam dari hari sebelumnya.
+
+> "Carilah orang yang tidak perlu meminta apa-apa, tetapi kamu mau memberikan segala-galanya."
+> — Dee Lestari, *Perahu Kertas*
+
+Dan bersamamu, aku akhirnya benar-benar mengerti makna kalimat itu. Kamu tidak pernah menuntutku untuk menjadi orang lain yang serba megah atau serba sempurna. Kamu tidak pernah meminta hal-hal yang muluk-muluk. Akan tetapi, justru karena ketulusan dan kesederhanaan hatimu itulah, di dalam diriku tumbuh keinginan paling murni untuk selalu memberikan versi terbaik dari diriku—memperbaiki kekurangan-kekuranganku, menjaga kepercayaanmu, dan mengusahakan segala hal baik yang pantas kamu terima.
+
+### TENTANG SENYUM MANISMU, DAN HAL-HAL MENGGEMASKAN YANG TAK PERNAH BOSAN KUKENANG
+
+Jika suatu hari nanti seseorang bertanya kepadaku, *"Bagian mana dari Naila yang paling sering membuatmu tersenyum sendiri?"*—aku pasti akan kebingungan memilih satu jawaban saja. Sebab nyatanya, terlalu banyak sisi kecil dari dirimu yang diam-diam menjadi favoritku.
+
+Aku menyukai caramu tertawa lepas ketika kita membicarakan hal-hal remeh yang sebenarnya tidak terlalu penting, tetapi entah mengapa terasa begitu lucu saat dijalani bersamamu. Aku menyukai caramu bercerita dengan antusias tentang hari-harimu, tentang hal-hal kecil yang membuatmu senang, tentang rencana-rencana yang sedang kamu susun, hingga tentang hal-hal sederhana yang menurut orang lain biasa saja namun selalu terdengar begitu hidup ketika keluar dari ceritamu.
+
+Aku juga diam-diam amat menyukai sisi ceria dan menggemaskan yang kamu miliki. Caramu menyukai hal-hal lucu—seperti boneka kucing putih bermata bulat dan kapibara kecil yang kamu pegang dengan begitu manisnya—selalu mengingatkanku bahwa di balik pribadimu yang dewasa, bijak, dan menjaga diri dengan baik, ada hati yang begitu hangat, tulus, dan penuh warna ceria.
+
+![polaroid:sketch|Senyum tipis yang sederhana bersama dua boneka lucumu—cukup untuk membuat hariku terasa utuh](photos/orang-terindah-boneka-senyum.jpg)
+
+Melihat potret senyummu seperti itu selalu menghadirkan rasa hangat yang sulit dijelaskan. Ada kelembutan yang begitu tulus di lengkung senyummu—senyum yang tidak pernah dibuat-buat, senyum yang membuatku merasa sangat beruntung karena diizinkan oleh semesta untuk berada sedekat ini dan ikut menjaga kebahagiaan di balik wajah manis itu.
+
+Pernahkah kamu tahu bahwa aku sering kali mengingat-ingat detail kecil yang barangkali sudah kamu lupakan sendiri? Aku masih ingat bagaimana aku dulu sempat kebingungan setengah mati hanya untuk menyusun satu kalimat sapaan pertama kepadamu di pesan singkat. Aku masih ingat betapa gugupnya aku saat pertama kali mengajakmu pergi bersama ke kegiatan KSE, dan betapa senangnya aku ketika kamu mengiyakan. Aku masih ingat betapa bahagianya aku saat sambungan telepon pertama kita akhirnya tersambung di malam hari, dan bagaimana waktu selalu terasa berlari terlalu cepat tiap kali suaramu menemani malamku.
+
+Aku masih ingat sore kencan pertama kita—layar bioskop *Seporsi Mie Ayam Sebelum Mati* yang sempat membuatku salah tingkah dan tidak enak hati, lalu semangkuk bakso hangat di *Bakso Masa Sekolah* yang mendadak terasa begitu istimewa hanya karena kamu duduk tepat di hadapanku.
+
+Aku masih ingat betapa lucunya pagi 6 Desember ketika buket bunga yang sudah kupesan jauh-jauh hari ternyata ukurannya jauh lebih besar daripada bayanganku sendiri—sampai seluruh rencana kejutan rapi yang kususun hancur berantakan dan terpaksa kuberikan sebelum kita berangkat ke bioskop! Haha, tetapi sungguh, melihat wajahmu yang begitu berbinar memeluk buket bunga pertama yang kamu terima dari seorang laki-laki adalah salah satu pemandangan terindah yang akan kusimpan rapi seumur hidupku.
+
+Hal-hal kecil seperti itulah yang diam-diam membentuk istana kenangan di dalam kepalaku. Kita tidak butuh perjalanan mewah melintasi benua untuk menciptakan kisah yang indah; duduk di kedai kopi sederhana, berbagi cerita di sela kesibukan, atau sekadar melihat senyum manismu di sore yang tenang sudah lebih dari cukup untuk menjadikannya kenangan yang tak tergantikan.
+
+### BAHKAN SAAT SEDIKIT CEMBERUT, KAMU TETAP BAGIAN PALING MANIS DARI HARIKU
+
+Mencintai seseorang dengan tulus tidak pernah hanya tentang merayakan hari-hari ketika ia sedang tersenyum lebar dan semuanya berjalan sesuai rencana. Aku tahu betul, kamu juga manusia biasa. Ada hari-hari ketika pundakmu terasa penat oleh tugas dan kesibukan. Ada kalanya suasana hatimu sedang kurang baik, ada saat kamu ingin sedikit bermanja, ada momen ketika kamu terdiam karena memendam lelah, dan ada pula saat-saat ketika kekeliruan kecilku membuatmu cemberut atau merasa kurang enak hati.
+
+Namun tahukah kamu satu rahasia kecil dari hatiku?
+
+Bahkan ketika kamu sedang sedikit cemberut dengan ekspresi menggemaskanmu, bagiku kamu tetap saja menjadi bagian paling manis dari hari-hariku.
+
+![polaroid:sketch|Bahkan saat ekspresinya sedikit cemberut begini, tetap saja ada manis yang sulit kujelaskan](photos/orang-terindah-boneka-gemas.jpg)
+
+Tentu saja, aku sama sekali tidak pernah ingin menjadi alasan di balik rasa sedih atau kecewamu. Malam 20 Desember lalu sudah menjadi pengingat yang sangat berarti bagiku—bahwa hal-hal kecil yang sempat kuanggap sepele, seperti kekeliruan menyebut hari dari sebuah tanggal yang istimewa, ternyata bisa meninggalkan rasa kurang nyaman di hatimu. Dan aku bersyukur karena malam itu mengajarkanku untuk tidak pernah menganggap remeh perasaanmu sedikit pun.
+
+Aku belajar bahwa menyayangimu berarti mau merendahkan ego ketika aku memang keliru, mau meminta maaf dengan jujur tanpa sibuk membela diri, dan mau belajar lebih teliti mengingat hal-hal kecil yang berarti bagi kita berdua. Aku juga belajar bahwa ketika kamu sedang membutuhkan sedikit ruang untuk menenangkan perasaanmu sendiri, tugas seseorang yang benar-benar mencintaimu bukanlah memaksa masuk dan membuatmu semakin lelah, melainkan menghargai ruangmu dengan penuh kesabaran—sembari tetap berdiri tidak jauh darimu, siap menyambut dan mendengarkan kapan pun hatimu sudah kembali lega.
+
+Jadi, Naila, jangan pernah merasa bahwa kamu harus selalu terlihat ceria atau kuat di hadapanku.
+
+Jika suatu hari nanti duniamu terasa bising dan melelahkan, datanglah dan ceritakan semuanya kepadaku—seberantakan apa pun ceritanya, sekecil apa pun alasannya. Jika kamu sedang kesal, katakan saja. Jika kamu sedang butuh didengarkan tanpa banyak dinasihati, aku akan belajar duduk tenang dan menyimak setiap katamu. Dan jika kamu sedang butuh jeda sebentar untuk menarik napas, aku akan menghormati waktumu tanpa pernah mengurangi sedikit pun rasa sayangku kepadamu.
+
+Sebab aku tidak hanya jatuh cinta pada senyummu yang cerah; aku ingin belajar mencintai seluruh musim yang ada di dalam dirimu—baik saat langitmu sedang terang benderang, maupun saat awan mendung sesekali datang singgah.
+
+### TENTANG KETULUSAN, KELEMBUTAN HATI, DAN DOA-DOA YANG MENEDUHKAN
+
+Semakin lama aku mengenalmu, semakin aku menyadari satu hal yang membuat rasa syukurku kepadamu tidak pernah habis: hatimu sungguh teramat baik.
+
+Di dunia yang kadang terasa terburu-buru dan keras, bertemu dengan perempuan yang lembut tuturnya, terjaga sikapnya, periang pembawaannya, namun tetap memiliki keteguhan hati dan kehangatan kasih sayang seperti dirimu adalah anugerah yang sangat langka. Aku kagum melihat caramu membawa diri dengan anggun. Aku menghormati batasan-batasan baik yang kamu jaga. Aku bersyukur melihat bagaimana kamu memperlakukan orang-orang di sekitarmu dengan ketulusan yang begitu nyata.
+
+Dan ada satu keindahan lain pada dirimu yang tidak pernah gagal membuat hatiku merasa begitu tenang: sisi teduhmu ketika kamu sedang dekat dengan Sang Pencipta, saat ketulusan doa-doamu melangit dengan lembut.
+
+![polaroid:sketch|Sisi paling hangat, manis, dan meneduhkan—semoga segala doa baikmu selalu diaminkan langit](photos/orang-terindah-mukena-heart.jpg)
+
+Melihat potretmu dalam balutan mukena dengan gestur tangan manis berbentuk hati itu selalu menghadirkan rasa haru yang hangat di dalam dadaku. Ia mengingatkanku pada kalimat abadi dari seorang cendekiawan dan sastrawan besar yang pernah kubaca:
+
+> "Kecantikan yang abadi terletak pada keelokan adab dan ketinggian ilmu seseorang; bukan semata-mata terletak pada wajah dan pakaiannya."
+> — Buya Hamka, *Tasawuf Modern*
+
+Dan pada dirimu, aku merasa melihat keduanya berjalan beriringan dengan begitu indah. Wajahmu menyejukkan mata untuk dipandang, sementara kebaikan adab, kelapangan hati, dan kelembutan pribadimu menenangkan jiwa untuk menetap.
+
+Aku tidak akan pernah melupakan betapa lapangnya hatimu pada sore menjelang magrib di tanggal 1 Desember lalu. Setelah jeda yang sempat memisahkan langkah kita akibat keteledoranku sendiri, kamu tetap sudi membuka kembali pintu komunikasi dengan cara yang begitu hangat, mendengarkan penjelasanku dengan tenang, dan kembali memberiku ruang kesempatan untuk memperbaiki semuanya. Tidak semua orang memiliki keluasan hati seperti itu.
+
+Dan terlebih lagi, aku tidak akan pernah melupakan sore 6 Desember di kedai kopi itu—saat kamu mempercayakan hatimu kepadaku lewat jawaban yang sampai hari ini masih membuat dadaku penuh oleh bahagia. Kepercayaan itu adalah salah satu kehormatan terbesar yang pernah kuterima sepanjang hidupku.
+
+Maka, di setiap doa yang kupanjatkan selepas langkah hari ini, namamu selalu ikut kusebut dengan penuh rasa syukur. Aku mendoakan agar langkah-langkah kuliahmu, cita-citamu, kesehatanmu, keluargamu, serta segala harapan diam-diam yang sedang kamu perjuangkan senantiasa dimudahkan dan dilindungi oleh Allah. Semoga senyum manismu tidak pernah kehabisan alasan untuk terus mekar, dan semoga hatimu selalu dikelilingi oleh ketenangan serta kasih sayang yang tulus.
+
+### HAL-HAL YANG MUNGKIN JARANG SEMPAT KUUCAPKAN LANGSUNG KEPADAMU
+
+Aku sadar betul, aku bukan tipe laki-laki yang paling fasih mengucapkan kalimat-kalimat manis secara langsung di depanmu. Sering kali, kata-kata yang sudah tersusun rapi di kepalaku mendadak menguap begitu saja ketika aku duduk tepat di hadapanmu—karena rasa gugup, malu, atau sekadar terlalu sibuk menikmati kehadiranmu.
+
+Oleh karena itu, izinkan lembaran diary ini mewakili semua hal jujur yang mungkin terlalu jarang sempat kuucapkan langsung kepadamu:
+
+**Pertama, terima kasih karena telah menjadi dirimu sendiri.** Kamu tidak pernah perlu berubah menjadi siapa-siapa agar dicintai olehku. Justru caramu tertawa, caramu bercerita, caramu peduli, bahkan caramu sesekali merasa canggung atau sedikit cemberut, semuanya adalah alasan utuh mengapa aku menyayangimu sedalam ini.
+
+**Kedua, terima kasih karena telah mengubah pandanganku tentang tahun 2026.** Sebelum mengenalmu, aku hampir menutup tahun ini dengan perasaan lelah dan datar. Kamu datang tanpa rencana, lalu pelan-pelan mengubah bulan Oktober—yang bertahun-tahun sebelumnya selalu kutandai sebagai bulan yang muram—menjadi Oktober terindah di seluruh perjalanan hidupku. Kamu mengubah Desember dari bulan penantian yang sunyi menjadi bulan tempat aku akhirnya menemukan rumah dan pelabuhan.
+
+**Ketiga, terima kasih karena telah mengajariku arti mencintai dengan jauh lebih dewasa.** Bersamamu, aku belajar bahwa cinta bukan sekadar rasa senang yang meledak sesaat. Cinta adalah keberanian untuk jujur, tanggung jawab untuk menjaga kepercayaan, kesabaran untuk memahami hal-hal kecil, kerendahan hati untuk meminta maaf saat keliru, dan ketulusan untuk tetap bertahan saat keadaan sedang tidak selalu mudah.
+
+**Keempat, ketahuilah bahwa aku amat bangga memilikimu.** Aku bangga mengenal perempuan sebaik, seceria, selembut, dan secantik dirimu. Aku bersyukur karena di antara jutaan persimpangan takdir yang mungkin terjadi di dunia ini, langkahku justru dipertemukan dengan langkahmu di tahun 2026.
+
+![polaroid:sketch|Binar mata yang tenang dan tulus—alasan mengapa aku ingin menjaga cerita ini jauh lebih lama](photos/orang-terindah-boneka-teduh.jpg)
+
+Terkadang aku masih suka terdiam sebentar sambil memikirkan betapa ajaibnya garis pertemuan kita. Dari jutaan manusia yang hidup di waktu yang sama, dari sekian banyak hari yang berlalu begitu saja, takdir memilihkan satu pertemuan sederhana di ruang rapat organisasi untuk mempertemukan aku denganmu—dan yang jauh lebih ajaib lagi, hatimu pun berkenan membalas rasa yang kutumbuhkan untukmu.
+
+> "Bercinta memang mudah, untuk dicintai juga memang mudah. Tapi untuk dicintai oleh orang yang kita cintai itulah yang sukar diperoleh."
+> — Chairil Anwar
+
+Dan hari ini, aku merasa sedang menggenggam hal paling berharga yang pernah disebutkan penyair besar itu: bukan hanya mencintaimu dengan tulus, melainkan juga diizinkan merasakan betapa hangatnya dicintai balik oleh seseorang yang paling ingin kuperjuangkan.
+
+### UNTUK SEMUA HARI YANG MASIH MENUNGGU KITA DI DEPAN SANA
+
+Aku tidak memiliki bola kristal untuk melihat seperti apa rupa hari-hari yang akan kita temui di tahun 2027 dan tahun-tahun setelahnya. Aku tahu hidup di depan sana pasti tetap akan membawa tantangannya sendiri—kesibukan yang kadang menyita waktu, jarak yang mungkin sesekali menguji rindu, perbedaan pendapat yang menuntut kepala dingin, serta ujian-ujian kedewasaan yang belum pernah kita bayangkan hari ini.
+
+Aku tidak akan mengumbar janji kosong bahwa bersamaku hidupmu akan selalu steril dari masalah atau kesedihan. Aku terlalu menyayangimu untuk memberimu janji-janji manis yang tidak masuk akal.
+
+Akan tetapi, ada beberapa janji nyata yang ingin kukunci kuat di dalam hatiku dan kuabadikan di atas kertas ini untukmu:
+
+Aku berjanji untuk tidak pernah berhenti belajar menjadi laki-laki yang lebih baik untukmu—lebih sabar dalam mendengar, lebih teliti dalam mengingat hal-hal yang berarti bagimu, lebih tenang saat kita berbeda pendapat, dan lebih sungguh-sungguh dalam menjaga kepercayaan yang telah kamu titipkan kepadaku.
+
+Aku berjanji untuk selalu menghormati dirimu, menghargai perasaanmu, mendukung mimpi-mimpimu, dan ikut berdiri paling depan bertepuk tangan setiap kali kamu berhasil meraih hal-hal baik yang kamu perjuangkan.
+
+Aku berjanji bahwa ketika hujan atau badai sesekali datang menghampiri perjalanan kita, aku tidak akan memilih pergi dengan mudah. Aku ingin tetap duduk bersamamu, membicarakan semuanya baik-baik, saling menguatkan, dan bersama-sama merawat rumah kecil yang baru saja kita bangun di pelabuhan ini.
+
+Masih ada terlalu banyak hal sederhana yang ingin kulakukan bersamamu di masa depan. Masih banyak film yang ingin kutonton di kursimu di sampingku. Masih banyak kedai kopi dan tempat makan sederhana yang ingin kita datangi sambil tertawa membahas hal-hal remeh. Masih banyak sore yang ingin kuhabiskan bersamamu selepas lelah beraktivitas. Masih banyak foto kebersamaan yang ingin kita simpan—supaya kelak album kenangan kita tidak lagi hanya berisi potret masing-masing, melainkan penuh dengan langkah-langkah nyata yang kita tapaki berdua.
+
+Dan lebih dari semua itu, masih ada satu doa paling serius yang selalu kusimpan rapat di dalam hatiku: semoga perjalanan indah yang dimulai secara sederhana pada tahun 2026 ini tidak hanya berhenti sebagai kenangan manis di masa muda, melainkan terus bertumbuh, diberkahi, dan menemukan jalannya hingga menjadi teman hidup yang menua bersama dalam kebaikan.
+
+### PENUTUP — TERIMA KASIH TELAH MENJADI ORANG TERINDAH DI TAHUN 2026-KU
+
+Jika suatu hari nanti—entah satu tahun, lima tahun, atau sepuluh tahun dari sekarang—kamu kembali membuka buku diary kecil ini dan membaca halaman demi halaman di bab ini, aku berharap senyum hangat yang sama kembali terbit di wajahmu.
+
+Ingatlah selalu bahwa pernah ada seorang laki-laki di penghujung tahun 2026 yang begitu gugup menyapamu, begitu salah tingkah saat buket bunganya ternyata terlalu besar, begitu lega saat mendengar dua kata darimu di kedai kopi, begitu tulus meminta maaf saat keliru menyebut sebuah tanggal, dan begitu bersyukur hingga menulis puluhan halaman penuh hanya demi memastikan kamu tahu betapa berharganya dirimu di dalam hidupnya.
+
+Terima kasih, **Naila Salsabila Tanjung**.
+
+Terima kasih telah hadir di waktu yang paling tepat. Terima kasih telah membawa kembali warna, tawa, ketenangan, dan alasan baru untuk menatap masa depan dengan penuh semangat. Terima kasih telah menjadi warna terhangat di bulan Oktober-ku, menjadi jawaban paling indah di tanggal 6 Desember-ku, menjadi pelabuhan tempat kapalku beristirahat dari segala pencarian, dan menjadi nama paling manis di setiap doaku menjelang 2027.
+
+Di antara segala hal yang datang, pergi, jatuh, dan tumbuh sepanjang tiga ratus enam puluh lima hari ini—tanpa sedikit pun keraguan di dalam hatiku—
+
+**Orang terindah di tahun ini jatuh kepada kamu.**
+
+Dan semoga, bukan hanya di tahun ini saja, melainkan di tahun-tahun panjang yang masih akan kita jalani bersama ke depan.
+
+---
+
+*— Riski, untuk orang terindah di tahun 2026-ku, Naila Salsabila Tanjung*
+
+---
+
 ## PENUTUP 2026 — MARI KITA KE SANA
 *Akhir 2026 · Desember 2026 · Penghujung Tahun*
 

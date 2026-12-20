@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v14';
+  const STORAGE_KEY = 'diary_2026_ebook_v15';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v14',
     'diary_2026_ebook_v13',
     'diary_2026_ebook_v12',
     'diary_2026_ebook_v11',
@@ -45,15 +46,19 @@
 
   const EPILOGUE_POEM = {
     kicker: 'Epilog · Puisi Penutup 2026',
-    title: 'Di Antara Oktober dan Senja Desember',
+    title: 'Untukmu, Orang Terindah di Penghujung 2026',
     stanzas: [
-      'Sebelum kamu singgah, tahun ini hanya kalender yang berjalan pelan,\nriuh di luar, namun menyimpan sunyi yang tak sempat kujelaskan.\nLalu Oktober datang tanpa pernah kubuatkan rencana—\ndi sebuah ruang rapat, saat pandanganku tertambat pada senyum yang sederhana,\ndan seketika, hari-hari yang pucat menemukan kembali warnanya.',
-      'Kita tidak pernah merangkai kisah yang serba megah.\nBahagiaku tumbuh dari hal-hal yang barangkali tak pernah kausadari:\nsuaramu di ujung telepon yang meredakan lelah larut malam,\nlayar gelap bioskop dan tawa kecil yang sedikit kikuk,\nhingga semangkuk bakso hangat di sudut meja sederhana\nyang diam-diam kuikat kuat dalam ingatan, agar tak pernah tercecer oleh waktu.',
-      'Kita bahkan belum sempat berdiri dalam satu bingkai foto berdua.\nHanya bayangmu yang kutitipkan pada garis-garis pensil di buku ini,\ndan namamu yang kusebut paling tenang di sela doa-doa sunyi.\nSaat jeda sempat menarik jarak di antara langkah kita,\naku belajar bahwa menyayangimu dengan benar bukan soal memaksa tetap tinggal,\nmelainkan menghormati arahmu—seraya menjaga perasaan ini tetap utuh dan terhormat.',
-      'Lalu 1 Desember datang membawa sore menjelang magrib,\ndan dua baris pesan singkatmu kembali mengetuk pintu yang kukira telah tertutup.\nHingga 6 Desember menjawab seluruh doa dengan cara paling sederhana—\nsebuah buket bunga yang terlalu besar untuk disembunyikan, film di ruang gelap,\ndan sore di kedai kopi saat dua kata \"aku diterima\" akhirnya memberi nama pada kita.',
-      'Kini, jika suatu hari kamu kembali membuka lembar terakhir buku ini, ketahuilah satu hal:\nkapal yang dulu letih berlayar ini akhirnya menemukan tempat untuk menetap.\nBukan sekadar warna paling hangat di bulan Oktober-ku,\nmelainkan Naila—pelabuhan yang ingin kujaga di penghujung 2026,\ndan rumah paling indah untuk kita rawat bersama menuju 2027.',
+      'Sebelum kamu singgah, tahun ini hanya kalender yang berjalan pelan,\nriuh di luar, namun menyimpan sunyi yang tak sempat kujelaskan.\nAku terlalu lama berdiri di pinggir cerita orang lain,\nsampai nyaris lupa bahwa dadaku sendiri juga berhak memiliki langit yang terang.',
+      'Lalu Maret menghangatkan langkahku lewat tawa keluarga di usia dua puluh satu,\nApril mengajariku meletakkan beban lama dan berdamai dengan diriku,\ndan Agustus membuka kembali pintu rumah kedua yang selalu ramah.\nSemuanya ternyata sedang menyiapkan ruang paling lapang di hatiku—\nsebelum takdir mengetuk pelan membawa namamu.',
+      'Oktober datang tanpa pernah kubuatkan rencana.\nDi sebuah ruang rapat yang ramai oleh suara,\npandanganku mendadak menemukan ketenangan pada satu senyum yang sederhana.\nDari satu keberanian kecil yang canggung untuk menyapa,\nhari-hari yang dulu pucat pelan-pelan menemukan kembali seluruh warnanya.',
+      'Kita tidak pernah merangkai kisah yang serba megah.\nBahagiaku tumbuh dari hal-hal yang barangkali tak pernah kausadari:\nsuaramu di ujung telepon yang meredakan penat di penghujung malam,\nlayar gelap bioskop dan tawa kecil yang sedikit salah tingkah,\nhingga semangkuk bakso hangat di sudut meja sederhana\nyang diam-diam kuikat kuat di ingatan, agar tak pernah tercecer oleh waktu.',
+      'Saat jeda sempat menarik jarak di antara langkah kita,\naku belajar satu arti cinta yang jauh lebih dewasa:\nbahwa menyayangimu dengan benar bukan soal memaksa tetap tinggal,\nmelainkan menghormati arahmu, menjaga batasmu dengan terhormat,\ndan menitipkan namamu paling tenang di sela doa-doa sunyi kepada langit.',
+      'Lalu 1 Desember datang membawa sore menjelang magrib,\ndan dua baris pesan singkatmu kembali menyalakan nyala yang kukira hampir padam.\nHingga 6 Desember menjawab seluruh doa dengan cara yang paling manis:\nsebuah buket bunga yang terlalu besar untuk disembunyikan,\nbinar senyummu saat memeluk bunga pertama yang kuberikan,\nfilm tentang puncak gunung di layar gelap,\ndan sore di kedai kopi saat dua kata "aku diterima" akhirnya memberi nama pada kita.',
+      'Selepas hari itu, aku belajar bahwa mencintai adalah pekerjaan seumur hidup.\nDi malam 20 Desember, bahkan dari kekeliruanku menyebut satu tanggal yang seharusnya kuingat,\naku belajar bahwa hal-hal kecil memiliki ruang yang teramat luas di hatimu.\nAku belajar meminta maaf tanpa gengsi,\nmenghargai ruangmu ketika hatimu butuh jeda sejenak,\ndan tidak pernah berhenti membenahi diri agar pantas menjaga kepercayaanmu.',
+      'Kini aku mengerti mengapa orang terindah di tahun ini jatuh kepada kamu:\nbukan semata karena teduhnya matamu yang selalu meredakan riuh di kepalaku,\nbukan hanya karena senyum manismu atau ekspresi cemberutmu yang selalu menggemaskan,\nmelainkan karena kebaikan hatimu, kelembutan adabmu,\ndan caramu membuatku jatuh cinta berkali-kali pada orang yang sama setiap harinya.',
+      'Maka, jika suatu hari kamu kembali membuka lembar terakhir buku ini, ketahuilah satu hal:\nkapal yang dulu letih berlayar melewati ombak ini akhirnya menemukan tempat untuk menetap.\nBukan sekadar warna paling hangat di bulan Oktober-ku,\nmelainkan Naila Salsabila Tanjung—pelabuhan yang ingin kujaga di penghujung 2026,\ndoa paling serius di setiap sujudku,\ndan rumah paling indah untuk kita rawat bersama menuju 2027 dan selamanya.',
     ],
-    signature: '— Riski, untuk Naila',
+    signature: '— Riski, untuk Naila Salsabila Tanjung',
   };
 
   const AUTHOR_QUOTES_COLLECTION = {
@@ -404,6 +409,7 @@
     'desember-kesempatan-2026': 'harapan',
     'desember-pelabuhanku-2026': 'harapan',
     'desember-20-2026': 'rindu',
+    'orang-terindah-2026': 'harapan',
     'akhir-2026-kita-ke-sana': 'harapan',
   };
 
@@ -466,7 +472,8 @@
     { id: 'desember-kesempatan-2026', label: 'Bab 9 · 1 Des Kesempatan' },
     { id: 'desember-pelabuhanku-2026', label: 'Bab 10 · 6 Des Pelabuhanku' },
     { id: 'desember-20-2026', label: 'Bab 11 · 20 Desember' },
-    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 12 · Akhir 2026 (Kita Ke Sana)' },
+    { id: 'orang-terindah-2026', label: 'Bab 12 · Orang Terindah' },
+    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 13 · Akhir 2026 (Kita Ke Sana)' },
     { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
@@ -646,6 +653,16 @@
       artists: ['yura yunita', 'adhitia sofyan', 'yiruma', 'rex orange county'],
     },
     {
+      slot: 'orang-terindah-2026',
+      titles: [
+        'bukti',
+        'cinta luar biasa',
+        'anugerah terindah yang pernah kumiliki',
+        'you are the reason',
+      ],
+      artists: ['calum scott'],
+    },
+    {
       slot: 'terima-kasih-oktober-2026',
       titles: [
         'anugerah terindah',
@@ -717,16 +734,12 @@
       slot: 'desember-pelabuhanku-2026',
       titles: [
         'bermuara',
-        'bukti',
-        'cinta luar biasa',
         'kesempurnaan cinta',
         'pilihanku',
-        'you are the reason',
         'daylight',
       ],
       artists: [
         'maliq',
-        'calum scott',
         'rizky febian',
       ],
     },
@@ -2344,10 +2357,9 @@
     ],
     'desember-pelabuhanku-2026': [
       'bermuara',
-      'bukti',
-      'cinta luar biasa',
       'kesempurnaan cinta',
       'pilihanku',
+      'daylight',
     ],
     'desember-20-2026': [
       'amin paling serius',
@@ -2355,6 +2367,12 @@
       'janji setia',
       'sampai jadi debu',
       'pelukku untuk pelikmu',
+    ],
+    'orang-terindah-2026': [
+      'bukti',
+      'cinta luar biasa',
+      'anugerah terindah yang pernah kumiliki',
+      'you are the reason',
     ],
     'akhir-2026-kita-ke-sana': ['kita ke sana', 'kita kesana'],
     'puisi-penutup': ['masa indah lainnnya', 'masa ini nanti'],
@@ -2391,7 +2409,9 @@
     if (slotId === 'puisi-penutup') {
       chain = ['puisi-penutup', 'akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
     } else if (slotId === 'akhir-2026-kita-ke-sana') {
-      chain = ['akhir-2026-kita-ke-sana', 'desember-20-2026', 'desember-pelabuhanku-2026', 'umum'];
+      chain = ['akhir-2026-kita-ke-sana', 'orang-terindah-2026', 'desember-20-2026', 'desember-pelabuhanku-2026', 'umum'];
+    } else if (slotId === 'orang-terindah-2026') {
+      chain = ['orang-terindah-2026', 'desember-pelabuhanku-2026', 'umum'];
     } else if (slotId === 'desember-20-2026') {
       chain = ['desember-20-2026', 'desember-pelabuhanku-2026', 'umum'];
     } else if (slotId === 'desember-pelabuhanku-2026') {
@@ -2955,6 +2975,7 @@
     'desember-kesempatan-2026': '1 Des',
     'desember-pelabuhanku-2026': '6 Des',
     'desember-20-2026': '20 Des',
+    'orang-terindah-2026': 'Orang Terindah',
     'akhir-2026-kita-ke-sana': 'Akhir 2026',
     'puisi-penutup': 'Puisi Penutup',
     umum: 'Umum',
@@ -4441,6 +4462,12 @@
       title: 'Takdir yang Kusyukuri & Belajar Menjaga',
       sub: 'Tentang sebuah tanggal, hal kecil & memberi ruang',
       entryId: 'desember-20-2026',
+    },
+    {
+      period: 'Des · Khusus',
+      title: 'Orang Terindah Jatuh Kepada Kamu',
+      sub: 'Persembahan khusus & 5 sketsa potret Naila Salsabila',
+      entryId: 'orang-terindah-2026',
     },
     {
       period: 'Akhir 2026',
@@ -6633,6 +6660,7 @@
       slot === 'desember-kesempatan-2026' ||
       slot === 'desember-pelabuhanku-2026' ||
       slot === 'desember-20-2026' ||
+      slot === 'orang-terindah-2026' ||
       slot === 'akhir-2026-kita-ke-sana'
     ) {
       return 'stars';
@@ -6671,6 +6699,7 @@
     if (
       slot === 'desember-kesempatan-2026' ||
       slot === 'desember-pelabuhanku-2026' ||
+      slot === 'orang-terindah-2026' ||
       slot === 'akhir-2026-kita-ke-sana'
     ) {
       return 'magrib';
@@ -7158,6 +7187,11 @@
     { src: 'photos/wanita-spesial-blazer.jpg', caption: 'Sosok spesial di balik cerita — tetap kudamba dan kusebut baik-baik dalam doa' },
     { src: 'photos/desember-buket-bunga.jpg', caption: 'Buket bunga 6 Desember — ternyata memang terlalu besar untuk disembunyikan, haha' },
     { src: 'photos/desember-naila-buket.jpg', caption: 'Senyum bahagianya saat memeluk bunga pertama yang kuberikan di tanggal 6 Desember' },
+    { src: 'photos/orang-terindah-hijab-biru.jpg', caption: 'Tatapan teduh yang tanpa kusadari selalu sanggup meredakan riuh di kepalaku' },
+    { src: 'photos/orang-terindah-boneka-senyum.jpg', caption: 'Senyum tipis yang sederhana bersama dua boneka lucumu—cukup untuk membuat hariku terasa utuh' },
+    { src: 'photos/orang-terindah-boneka-gemas.jpg', caption: 'Bahkan saat ekspresinya sedikit cemberut begini, tetap saja ada manis yang sulit kujelaskan' },
+    { src: 'photos/orang-terindah-mukena-heart.jpg', caption: 'Sisi paling hangat, manis, dan meneduhkan—semoga segala doa baikmu selalu diaminkan langit' },
+    { src: 'photos/orang-terindah-boneka-teduh.jpg', caption: 'Binar mata yang tenang dan tulus—alasan mengapa aku ingin menjaga cerita ini jauh lebih lama' },
   ];
 
   function resolveImageAssetUrl(src) {
@@ -7882,8 +7916,8 @@
     // 4. Body text with dynamic fit
     const bottomReserve = 210;
     const availableH = H - bottomReserve - curY;
-    let fontSize = variant === 'poem' ? 24 : 40;
-    const minFont = variant === 'poem' ? 17 : 26;
+    let fontSize = variant === 'poem' ? 22 : 40;
+    const minFont = variant === 'poem' ? 12 : 26;
     let lines = [];
     let lineH = fontSize * 1.48;
 
@@ -7893,7 +7927,7 @@
           ? `italic ${fontSize}px Georgia, serif`
           : `italic ${fontSize}px Georgia, serif`;
       lines = wrapCanvasParagraphs(ctx, body, maxTextW);
-      lineH = Math.round(fontSize * (variant === 'poem' ? 1.42 : 1.52));
+      lineH = Math.round(fontSize * (variant === 'poem' ? 1.34 : 1.52));
       const totalH = lines.reduce(
         (acc, l) => acc + (l === '' ? Math.round(lineH * 0.56) : lineH),
         0
