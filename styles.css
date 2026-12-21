@@ -2356,7 +2356,7 @@ html[data-theme='lamp'] .diary-sketch__img {
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 100;
+  z-index: 140;
   padding: 10px 18px;
   border-radius: 999px;
   background: var(--cover-cloth-deep);
@@ -3349,6 +3349,11 @@ html[data-theme='lamp'] .diary-sketch__img {
     width: auto;
     max-height: min(74dvh, 520px);
   }
+
+  .reply-card,
+  .time-capsule-card {
+    padding-bottom: 76px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -3731,12 +3736,13 @@ html[data-theme='lamp'] .lightbox-card {
 }
 
 .time-capsule-card {
-  height: 100%;
+  min-height: 100%;
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  padding: 10px 6px 6px;
+  padding: 10px 6px 24px;
   gap: 8px;
 }
 
@@ -5056,11 +5062,12 @@ html[data-theme='lamp'] .gallery-thumb__img {
 /* Reader Reply Postcard Page */
 .reply-card {
   position: relative;
-  height: 100%;
+  min-height: 100%;
+  height: auto;
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding: 10px 8px 6px;
+  padding: 10px 8px 24px;
   text-align: left;
 }
 
@@ -5112,12 +5119,18 @@ html[data-theme='lamp'] .reply-input {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: 6px;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 3;
 }
 
 .reply-btn {
-  padding: 7px 13px;
+  padding: 8px 14px;
+  min-height: 38px;
   font-size: 12px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(154, 121, 78, 0.22);
 }
 
 .reply-btn--wa {
@@ -5544,9 +5557,27 @@ html[data-theme='lamp'] .reply-inbox-tray__head {
     line-height: 1.48;
   }
 
-  .reply-card {
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+  .reply-card,
+  .time-capsule-card {
+    padding-bottom: 76px;
+  }
+
+  .page-body.is-form-page {
+    padding-bottom: 20px;
+  }
+
+  .reply-input,
+  .reply-textarea,
+  .capsule-textarea {
+    font-size: 16px;
+  }
+
+  .reply-btn,
+  .reply-fullscreen-link,
+  .capsule-seal-btn,
+  .capsule-unseal-btn {
+    min-height: 42px;
+    touch-action: manipulation;
   }
 
   .mini-music-pill {

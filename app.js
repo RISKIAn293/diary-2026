@@ -5034,13 +5034,35 @@
     return wa ? `${base}?mode=hadiah&wa=${wa}` : `${base}?mode=hadiah`;
   }
 
-  function sendReaderReplyViaWhatsApp({ senderName, message }) {
+  function isMobileTouchDevice() {
+    try {
+      return (
+        /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '') ||
+        (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+      );
+    } catch {
+      return false;
+    }
+  }
+
+  function sendReaderReplyViaWhatsApp({ senderName, message, focusEl = null }) {
     const cleanMsg = String(message || '').trim();
     const cleanSender = String(senderName || '').trim();
     if (!cleanMsg) {
       showToast('Tuliskan dulu sepatah kata sebelum mengirim ke WhatsApp.');
-      return;
+      if (focusEl && typeof focusEl.focus === 'function') {
+        try {
+          focusEl.focus();
+        } catch {}
+      }
+      return false;
     }
+
+    ensureBookHeirloomFields(state.book);
+    state.book.readerReply.senderName = cleanSender;
+    state.book.readerReply.message = cleanMsg;
+    state.book.readerReply.updatedAt = todayIsoLocal();
+    saveLocalBook();
 
     const code = encodeReplyPayload({
       senderName: cleanSender,
@@ -5057,19 +5079,31 @@
       'Buka sebagai amplop surat di dalam bukumu:',
       envelopeUrl,
     ];
+    const encodedText = encodeURIComponent(waLines.join('\n'));
     const waNumber = getActiveReplyWhatsappNumber();
-    const waBase = waNumber ? `https://wa.me/${waNumber}` : 'https://wa.me/';
-    const targetUrl = `${waBase}?text=${encodeURIComponent(waLines.join('\n'))}`;
+    const targetUrl = waNumber
+      ? `https://wa.me/${waNumber}?text=${encodedText}`
+      : `https://api.whatsapp.com/send?text=${encodedText}`;
 
-    const opened = window.open(targetUrl, '_blank', 'noopener,noreferrer');
-    if (!opened) {
-      window.location.href = targetUrl;
-    }
     showToast(
       waNumber
         ? 'Membuka WhatsApp Riski beserta tautan amplop surat buku.'
         : 'Membuka WhatsApp — pilih kontak Riski untuk mengirim surat balasan.'
     );
+
+    if (isMobileTouchDevice()) {
+      window.location.assign(targetUrl);
+    } else {
+      const opened = window.open(targetUrl, '_blank');
+      if (opened) {
+        try {
+          opened.opener = null;
+        } catch {}
+      } else {
+        window.location.assign(targetUrl);
+      }
+    }
+    return true;
   }
 
   function updateReplyInboxBadge() {
@@ -5391,8 +5425,17 @@
       } else {
         const tmp = document.createElement('textarea');
         tmp.value = payload;
+        tmp.setAttribute('readonly', '');
+        tmp.style.position = 'fixed';
+        tmp.style.left = '-9999px';
+        tmp.style.top = '0';
+        tmp.style.fontSize = '16px';
         document.body.appendChild(tmp);
+        tmp.focus();
         tmp.select();
+        try {
+          tmp.setSelectionRange(0, payload.length);
+        } catch {}
         document.execCommand('copy');
         tmp.remove();
       }
@@ -5403,12 +5446,16 @@
   }
 
   function bindReaderReplyEvents(container) {
-    const card = container.querySelector('.reply-card');
+    if (!container) return;
+    const card =
+      container.matches && container.matches('.reply-card')
+        ? container
+        : container.querySelector('.reply-card');
     if (!card) return;
     ensureBookHeirloomFields(state.book);
     const rr = state.book.readerReply;
 
-    card.querySelectorAll('button').forEach((ctrl) => {
+    card.querySelectorAll('button, a, input, textarea').forEach((ctrl) => {
       ctrl.addEventListener('pointerdown', (ev) => ev.stopPropagation());
     });
 
@@ -5431,7 +5478,8 @@
     }
 
     card.querySelectorAll('[data-open-reply-idx]').forEach((btn) => {
-      btn.addEventListener('click', () => {
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         const idx = parseInt(btn.getAttribute('data-open-reply-idx'), 10) || 0;
         openReplyNotificationModal(idx, { isNewArrival: false });
       });
@@ -5460,19 +5508,22 @@
 
     const waBtn = card.querySelector('[data-reply-action="whatsapp"]');
     if (waBtn) {
-      waBtn.addEventListener('click', () => {
+      waBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         const text = (msgInput ? msgInput.value : rr.message || '').trim();
         const from = (senderInput ? senderInput.value : rr.senderName || '').trim();
-        sendReaderReplyViaWhatsApp({ senderName: from, message: text });
+        sendReaderReplyViaWhatsApp({ senderName: from, message: text, focusEl: msgInput });
       });
     }
 
     const pngBtn = card.querySelector('[data-reply-action="png"]');
     if (pngBtn) {
-      pngBtn.addEventListener('click', () => {
+      pngBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         const text = (msgInput ? msgInput.value : rr.message || '').trim();
         if (!text) {
           showToast('Tuliskan dulu sepatah kata sebelum menyimpan kartu pos.');
+          if (msgInput) msgInput.focus();
           return;
         }
         const from = (senderInput ? senderInput.value : rr.senderName || '').trim();
@@ -5491,7 +5542,8 @@
 
     const copyBtn = card.querySelector('[data-reply-action="copy"]');
     if (copyBtn) {
-      copyBtn.addEventListener('click', () => {
+      copyBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
         const text = (msgInput ? msgInput.value : rr.message || '').trim();
         const from = (senderInput ? senderInput.value : rr.senderName || '').trim();
         copyReaderReplyPayload({ senderName: from, message: text });
@@ -5659,12 +5711,16 @@
   }
 
   function bindTimeCapsuleEvents(container) {
-    const card = container.querySelector('.time-capsule-card');
+    if (!container) return;
+    const card =
+      container.matches && container.matches('.time-capsule-card')
+        ? container
+        : container.querySelector('.time-capsule-card');
     if (!card) return;
     ensureBookHeirloomFields(state.book);
     const tc = state.book.timeCapsule;
 
-    card.querySelectorAll('button').forEach((ctrl) => {
+    card.querySelectorAll('button, input, textarea').forEach((ctrl) => {
       ctrl.addEventListener('pointerdown', (ev) => ev.stopPropagation());
     });
     card.querySelectorAll('input, textarea').forEach((ctrl) => {
@@ -5917,56 +5973,66 @@
     footNumEl.textContent = `Hal. ${pageNumber}`;
 
     for (const node of pageObj.nodes) {
-      const cloned = node.cloneNode(true);
-      cloned.querySelectorAll('[data-jump-entry]').forEach((btn) => {
-        btn.addEventListener('click', (ev) => {
+      bodyEl.appendChild(node.cloneNode(true));
+    }
+
+    // Bind interactive controls AFTER appending to bodyEl so root nodes (TOC rows,
+    // sketches, reply-card, time-capsule-card, blank-endpaper) are ALWAYS matched!
+    bodyEl.querySelectorAll('[data-jump-entry]').forEach((btn) => {
+      btn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+      btn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        jumpToEntry(btn.getAttribute('data-jump-entry'));
+      });
+      btn.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
           ev.stopPropagation();
           jumpToEntry(btn.getAttribute('data-jump-entry'));
-        });
-        btn.addEventListener('keydown', (ev) => {
-          if (ev.key === 'Enter' || ev.key === ' ') {
-            ev.preventDefault();
-            ev.stopPropagation();
-            jumpToEntry(btn.getAttribute('data-jump-entry'));
-          }
-        });
+        }
       });
-      const blankWriteBtn = cloned.querySelector('.blank-endpaper .btn-action');
-      if (blankWriteBtn) {
-        blankWriteBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          openEditorModal(null);
-        });
-      }
-      cloned.querySelectorAll('[data-lightbox-src]').forEach((cardBtn) => {
-        cardBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          openPhotoLightbox(
-            cardBtn.getAttribute('data-lightbox-src'),
-            cardBtn.getAttribute('data-lightbox-caption') || '',
-            cardBtn.getAttribute('data-lightbox-style') || 'warm',
-            cardBtn.getAttribute('data-lightbox-entry') || ''
-          );
-        });
+    });
+
+    const blankWriteBtn = bodyEl.querySelector('.blank-endpaper .btn-action');
+    if (blankWriteBtn) {
+      blankWriteBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+      blankWriteBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openEditorModal(null);
       });
-      cloned.querySelectorAll('[data-export-card]').forEach((expBtn) => {
-        expBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
-        expBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          handleCardExportTrigger(expBtn);
-        });
-      });
-      cloned.querySelectorAll('[data-launch-recap]').forEach((recapBtn) => {
-        recapBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
-        recapBtn.addEventListener('click', (ev) => {
-          ev.stopPropagation();
-          closeToCover(true, { launchRecap: true });
-        });
-      });
-      bindTimeCapsuleEvents(cloned);
-      bindReaderReplyEvents(cloned);
-      bodyEl.appendChild(cloned);
     }
+
+    bodyEl.querySelectorAll('[data-lightbox-src]').forEach((cardBtn) => {
+      cardBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+      cardBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        openPhotoLightbox(
+          cardBtn.getAttribute('data-lightbox-src'),
+          cardBtn.getAttribute('data-lightbox-caption') || '',
+          cardBtn.getAttribute('data-lightbox-style') || 'warm',
+          cardBtn.getAttribute('data-lightbox-entry') || ''
+        );
+      });
+    });
+
+    bodyEl.querySelectorAll('[data-export-card]').forEach((expBtn) => {
+      expBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+      expBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        handleCardExportTrigger(expBtn);
+      });
+    });
+
+    bodyEl.querySelectorAll('[data-launch-recap]').forEach((recapBtn) => {
+      recapBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+      recapBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        closeToCover(true, { launchRecap: true });
+      });
+    });
+
+    bindTimeCapsuleEvents(bodyEl);
+    bindReaderReplyEvents(bodyEl);
 
     if (pageObj.entryId && !state.giftMode) {
       const editBtn = document.createElement('button');
@@ -8113,7 +8179,7 @@
           document.body.appendChild(a);
           a.click();
           a.remove();
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          setTimeout(() => URL.revokeObjectURL(url), 5000);
           showToast(`Kartu disimpan sebagai ${filename}`);
         }, 'image/png');
       } else {
@@ -8205,7 +8271,7 @@
       if (e.button !== 0 || !state.isOpen || state.isFlipping) return;
       if (
         e.target.closest(
-          'button, a, input, textarea, select, [data-lightbox-src], [data-export-card], [data-launch-recap], [data-jump-entry], .diary-sketch, .diary-polaroid, .gallery-thumb, .mood-arc-node, .timeline-node, .time-capsule-card, .reply-card, .quote-export-btn, .recap-page-btn'
+          'button, a, input, textarea, select, label, form, [data-lightbox-src], [data-export-card], [data-launch-recap], [data-jump-entry], .diary-sketch, .diary-polaroid, .gallery-thumb, .mood-arc-node, .timeline-node, .time-capsule-card, .reply-card, .blank-endpaper, .page-body.is-form-page, .toc-page-item, .page-edit-link, .quote-export-btn, .recap-page-btn'
         )
       ) {
         return;
@@ -8884,8 +8950,17 @@
           } else {
             const tmp = document.createElement('textarea');
             tmp.value = giftLink;
+            tmp.setAttribute('readonly', '');
+            tmp.style.position = 'fixed';
+            tmp.style.left = '-9999px';
+            tmp.style.top = '0';
+            tmp.style.fontSize = '16px';
             document.body.appendChild(tmp);
+            tmp.focus();
             tmp.select();
+            try {
+              tmp.setSelectionRange(0, giftLink.length);
+            } catch {}
             document.execCommand('copy');
             tmp.remove();
           }
@@ -9005,7 +9080,11 @@
         e.preventDefault();
         const from = el.replyModalSenderInput ? el.replyModalSenderInput.value.trim() : '';
         const text = el.replyModalMsgInput ? el.replyModalMsgInput.value.trim() : '';
-        sendReaderReplyViaWhatsApp({ senderName: from, message: text });
+        sendReaderReplyViaWhatsApp({
+          senderName: from,
+          message: text,
+          focusEl: el.replyModalMsgInput,
+        });
       });
     }
     if (el.btnModalReplyPng) {
