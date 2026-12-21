@@ -9,8 +9,10 @@ const PORT = Number(process.env.PORT || 3456);
 const HOST = '127.0.0.1';
 const DATA_DIR = path.join(__dirname, 'data');
 const MUSIC_DIR = path.join(__dirname, 'music');
+const VIDEO_DIR = path.join(__dirname, 'video');
 const ENTRIES_FILE = path.join(DATA_DIR, 'entries.json');
 const AUDIO_EXTS = new Set(['.mp3', '.m4a', '.ogg', '.wav', '.flac', '.aac']);
+const VIDEO_EXTS = new Set(['.mp4', '.webm']);
 const EXCLUDED_TRACK_RE = /laufey|satu\s*bulan/i;
 
 const MIME_TYPES = {
@@ -30,6 +32,8 @@ const MIME_TYPES = {
   '.wav': 'audio/wav',
   '.flac': 'audio/flac',
   '.aac': 'audio/aac',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
 };
 
 const STATIC_ALLOWLIST = new Set([
@@ -202,12 +206,16 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (
-      urlPath.startsWith('/music/') &&
+      (urlPath.startsWith('/music/') || urlPath.startsWith('/video/')) &&
       (req.method === 'GET' || req.method === 'HEAD')
     ) {
+      const isVideoRoute = urlPath.startsWith('/video/');
+      const prefix = isVideoRoute ? '/video/' : '/music/';
+      const mediaRoot = isVideoRoute ? VIDEO_DIR : MUSIC_DIR;
+      const allowedExts = isVideoRoute ? VIDEO_EXTS : AUDIO_EXTS;
       let decoded = '';
       try {
-        decoded = decodeURIComponent(urlPath.slice('/music/'.length));
+        decoded = decodeURIComponent(urlPath.slice(prefix.length));
       } catch {
         res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
         res.end('Invalid filename');
@@ -221,14 +229,14 @@ const server = http.createServer(async (req, res) => {
         decoded.includes('\0') ||
         decoded.includes('\\') ||
         segs.some((s) => !s || s === '.' || s === '..');
-      const resolvedMusicRoot = path.resolve(MUSIC_DIR);
-      const audioPath = path.resolve(MUSIC_DIR, ...segs);
+      const resolvedMusicRoot = path.resolve(mediaRoot);
+      const audioPath = path.resolve(mediaRoot, ...segs);
       const isInsideMusicDir =
         audioPath.startsWith(`${resolvedMusicRoot}${path.sep}`);
 
-      if (hasUnsafeSeg || !isInsideMusicDir || !AUDIO_EXTS.has(ext)) {
+      if (hasUnsafeSeg || !isInsideMusicDir || !allowedExts.has(ext)) {
         res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
-        res.end('Invalid audio path');
+        res.end('Invalid media path');
         return;
       }
       let stat;

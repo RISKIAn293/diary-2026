@@ -5560,6 +5560,319 @@ html[data-theme='lamp'] .reply-inbox-tray__head {
   }
 }
 
+/* ==========================================================================
+   Closing Cinematic Recap Video Overlay (Remotion Film · Suara Riski)
+   ========================================================================== */
+.tool-btn--recap {
+  border-color: rgba(186, 140, 74, 0.45);
+  color: var(--ink);
+  background: rgba(186, 140, 74, 0.1);
+}
+
+.tool-btn--recap:hover {
+  background: rgba(186, 140, 74, 0.2);
+  border-color: var(--accent);
+}
+
+.btn-action--recap {
+  background: linear-gradient(135deg, #2b1f16 0%, #4b3424 100%);
+  color: #f6e4c4;
+  border: 1px solid rgba(217, 181, 120, 0.55);
+  box-shadow: 0 8px 20px rgba(30, 20, 12, 0.22);
+}
+
+.btn-action--recap:hover {
+  background: linear-gradient(135deg, #3a2a1e 0%, #5e422e 100%);
+  color: #fff4df;
+  transform: translateY(-1px);
+}
+
+.recap-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(196, 152, 86, 0.65);
+  background: linear-gradient(135deg, #2b1f16 0%, #4d3524 100%);
+  color: #f7e6c8;
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(34, 22, 12, 0.2);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.recap-page-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+.recap-page-btn .icon {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.recap-cinema-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(8, 7, 6, 0.95);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(14px, env(safe-area-inset-top, 14px)) 14px
+    max(14px, env(safe-area-inset-bottom, 14px));
+  overflow-y: auto;
+  animation: gentleFadeIn 260ms ease;
+}
+
+.recap-cinema-sheet {
+  width: min(940px, 100%);
+  background: linear-gradient(180deg, #171310 0%, #0f0c0a 100%);
+  border: 1px solid rgba(226, 192, 134, 0.28);
+  border-radius: 16px;
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.78);
+  padding: 16px 18px 16px;
+  color: #f6ede0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.recap-cinema-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.recap-cinema-kicker {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #e4c188;
+}
+
+.recap-cinema-title {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.6vw, 1.55rem);
+  font-weight: 600;
+  color: #fbf4e8;
+}
+
+.recap-close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(226, 192, 134, 0.3);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f6ede0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.recap-close-btn:hover {
+  background: rgba(228, 193, 136, 0.2);
+  border-color: #e4c188;
+}
+
+.recap-close-btn .icon {
+  width: 18px;
+  height: 18px;
+}
+
+.recap-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #070605;
+  border: 1px solid rgba(226, 192, 134, 0.22);
+}
+
+.recap-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: #070605;
+}
+
+.recap-play-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(12, 9, 7, 0.56) 0%,
+    rgba(6, 5, 4, 0.84) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 20px;
+  text-align: center;
+  transition: opacity 220ms ease;
+}
+
+.recap-play-overlay.is-hidden {
+  display: none;
+}
+
+.recap-overlay-note {
+  margin: 0;
+  max-width: 480px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(0.92rem, 2vw, 1.08rem);
+  line-height: 1.5;
+  color: #f5e9d6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.recap-start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid #f0cf95;
+  background: linear-gradient(135deg, #c99752 0%, #9c6a32 100%);
+  color: #160f0a;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+  transition: transform 150ms ease, filter 150ms ease;
+}
+
+.recap-start-btn:hover {
+  transform: scale(1.03);
+  filter: brightness(1.08);
+}
+
+.recap-start-btn .icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: none;
+}
+
+.recap-chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+}
+
+.recap-chip {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 192, 134, 0.24);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(246, 237, 224, 0.82);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.recap-chip:hover,
+.recap-chip.is-active {
+  background: rgba(228, 193, 136, 0.22);
+  border-color: #e4c188;
+  color: #fff6e5;
+}
+
+.recap-cinema-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  border-top: 1px solid rgba(226, 192, 134, 0.14);
+}
+
+.recap-foot-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 192, 134, 0.34);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f6ede0;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.recap-foot-btn:hover {
+  background: rgba(228, 193, 136, 0.18);
+  border-color: #e4c188;
+}
+
+.recap-foot-btn--primary {
+  background: rgba(228, 193, 136, 0.22);
+  border-color: rgba(228, 193, 136, 0.58);
+  color: #fff5e3;
+}
+
+.recap-foot-btn .icon {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 600px) {
+  .recap-cinema-sheet {
+    padding: 12px 12px 14px;
+    border-radius: 12px;
+  }
+
+  .recap-chapters {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .recap-chip {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .recap-start-btn {
+    padding: 10px 18px;
+    font-size: 12.5px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

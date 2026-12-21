@@ -830,6 +830,8 @@
     replyDeleteArmed: false,
     lastPaginatedWidth: 0,
     lastPaginatedHeight: 0,
+    hasReachedBookEnd: false,
+    recapCinemaOpen: false,
   };
 
   // DOM References
@@ -881,6 +883,17 @@
     btnResumeReading: document.getElementById('btn-resume-reading'),
     resumeReadingLabel: document.getElementById('resume-reading-label'),
     btnCoverWrite: document.getElementById('btn-cover-write'),
+    btnCoverRecap: document.getElementById('btn-cover-recap'),
+    btnRecapCinema: document.getElementById('btn-recap-cinema'),
+    recapCinemaOverlay: document.getElementById('recap-cinema-overlay'),
+    btnCloseRecap: document.getElementById('btn-close-recap'),
+    recapVideo: document.getElementById('recap-video'),
+    recapPlayOverlay: document.getElementById('recap-play-overlay'),
+    recapOverlayNote: document.getElementById('recap-overlay-note'),
+    btnRecapStart: document.getElementById('btn-recap-start'),
+    recapChapters: document.getElementById('recap-chapters'),
+    btnDownloadRecap: document.getElementById('btn-download-recap'),
+    btnRecapBack: document.getElementById('btn-recap-back'),
     btnToc: document.getElementById('btn-toc'),
     btnCloseToc: document.getElementById('btn-close-toc'),
     tocDrawer: document.getElementById('toc-drawer'),
@@ -4808,8 +4821,16 @@
     exportBtn.innerHTML =
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Simpan Kartu Puisi (PNG)</span>';
 
+    const recapBtn = document.createElement('button');
+    recapBtn.type = 'button';
+    recapBtn.className = 'recap-page-btn';
+    recapBtn.setAttribute('data-launch-recap', 'close-and-play');
+    recapBtn.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Tutup Buku &amp; Putar Film Recap 2026</span>';
+
     footer.appendChild(sig);
     footer.appendChild(exportBtn);
+    footer.appendChild(recapBtn);
 
     const blocks = [header, ...stanzaNodes, footer];
     const pages = [];
@@ -4887,8 +4908,16 @@
     exportBtn.innerHTML =
       '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>Simpan Kartu Quotes (PNG)</span>';
 
+    const recapBtn = document.createElement('button');
+    recapBtn.type = 'button';
+    recapBtn.className = 'recap-page-btn';
+    recapBtn.setAttribute('data-launch-recap', 'close-and-play');
+    recapBtn.innerHTML =
+      '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg><span>Tutup Buku &amp; Putar Film Recap 2026</span>';
+
     footer.appendChild(sig);
     footer.appendChild(exportBtn);
+    footer.appendChild(recapBtn);
 
     const blocks = [header, ...paragraphNodes, footer];
     const pages = [];
@@ -5927,6 +5956,13 @@
           handleCardExportTrigger(expBtn);
         });
       });
+      cloned.querySelectorAll('[data-launch-recap]').forEach((recapBtn) => {
+        recapBtn.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        recapBtn.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          closeToCover(true, { launchRecap: true });
+        });
+      });
       bindTimeCapsuleEvents(cloned);
       bindReaderReplyEvents(cloned);
       bodyEl.appendChild(cloned);
@@ -6033,6 +6069,16 @@
     const canPrev = leftIdx > 0;
     const step = desktop ? 2 : 1;
     const canNext = leftIdx + step < total;
+
+    if (
+      state.isOpen &&
+      total > 0 &&
+      (leftPage?.kind === 'author-quotes' ||
+        rightPage?.kind === 'author-quotes' ||
+        leftIdx + step >= total)
+    ) {
+      state.hasReachedBookEnd = true;
+    }
 
     el.btnPrevPage.disabled = !canPrev;
     el.btnNextPage.disabled = !canNext;
@@ -6912,8 +6958,67 @@
     }
   }
 
-  function closeToCover(withCoverSwing = true) {
+  function syncRecapActiveChapter() {
+    if (!el.recapChapters || !el.recapVideo) return;
+    const sec = Number(el.recapVideo.currentTime) || 0;
+    const chips = Array.from(el.recapChapters.querySelectorAll('.recap-chip'));
+    let activeIdx = 0;
+    chips.forEach((chip, idx) => {
+      const start = Number(chip.getAttribute('data-recap-sec')) || 0;
+      if (sec >= start - 0.2) activeIdx = idx;
+    });
+    chips.forEach((chip, idx) => {
+      chip.classList.toggle('is-active', idx === activeIdx);
+    });
+  }
+
+  function openRecapCinema({ fromBookClose = false, autoplay = false } = {}) {
+    if (!el.recapCinemaOverlay || !el.recapVideo) return;
+    // Pause all background diary audio cleanly so Riski's narration has full stage
+    if (state.localPlaying) {
+      pauseLocalMp3({ userInitiated: true });
+    }
+    if (state.ambientPlaying) {
+      stopAmbientMusic();
+    }
+    if (el.recapOverlayNote) {
+      el.recapOverlayNote.textContent = fromBookClose
+        ? 'Seluruh lembaran 2026 telah selesai dibaca — pasang earphone untuk pengalaman terbaik.'
+        : 'Film Recap Penutup Diary 2026 — perjalanan setahun penuh bersama suara Riski.';
+    }
+    state.recapCinemaOpen = true;
+    el.recapCinemaOverlay.classList.remove('is-hidden');
+    if (el.recapPlayOverlay) {
+      el.recapPlayOverlay.classList.remove('is-hidden');
+    }
+    syncRecapActiveChapter();
+    if (autoplay) {
+      const p = el.recapVideo.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          if (el.recapPlayOverlay) el.recapPlayOverlay.classList.add('is-hidden');
+        }).catch(() => {
+          if (el.recapPlayOverlay) el.recapPlayOverlay.classList.remove('is-hidden');
+        });
+      }
+    }
+  }
+
+  function closeRecapCinema() {
+    if (!el.recapCinemaOverlay) return;
+    if (el.recapVideo && !el.recapVideo.paused) {
+      el.recapVideo.pause();
+    }
+    state.recapCinemaOpen = false;
+    el.recapCinemaOverlay.classList.add('is-hidden');
+  }
+
+  function closeToCover(withCoverSwing = true, opts = {}) {
     if (state.isCoverAnimating || !state.isOpen) return;
+    const shouldTriggerRecap = Boolean(
+      opts.launchRecap || (state.hasReachedBookEnd && !opts.skipRecap)
+    );
+    state.hasReachedBookEnd = false;
     clearFlipAnimation();
     syncLocalMp3ForPageIndex(0, { isBookOpen: false });
     state.localUserPaused = false;
@@ -6949,6 +7054,9 @@
         state.currentPageIndex = 0;
         renderSpread();
         renderCoverResumeButton();
+        if (shouldTriggerRecap) {
+          openRecapCinema({ fromBookClose: true, autoplay: Boolean(opts.launchRecap) });
+        }
       }, waitMs);
     } else {
       state.isOpen = false;
@@ -6958,6 +7066,9 @@
       state.currentPageIndex = 0;
       renderSpread();
       renderCoverResumeButton();
+      if (shouldTriggerRecap) {
+        openRecapCinema({ fromBookClose: true, autoplay: Boolean(opts.launchRecap) });
+      }
     }
   }
 
@@ -8094,7 +8205,7 @@
       if (e.button !== 0 || !state.isOpen || state.isFlipping) return;
       if (
         e.target.closest(
-          'button, a, input, textarea, select, [data-lightbox-src], [data-export-card], [data-jump-entry], .diary-sketch, .diary-polaroid, .gallery-thumb, .mood-arc-node, .timeline-node, .time-capsule-card, .reply-card, .quote-export-btn'
+          'button, a, input, textarea, select, [data-lightbox-src], [data-export-card], [data-launch-recap], [data-jump-entry], .diary-sketch, .diary-polaroid, .gallery-thumb, .mood-arc-node, .timeline-node, .time-capsule-card, .reply-card, .quote-export-btn, .recap-page-btn'
         )
       ) {
         return;
@@ -8317,6 +8428,74 @@
       });
     }
     el.btnCoverWrite.addEventListener('click', () => openEditorModal(null));
+    if (el.btnCoverRecap) {
+      el.btnCoverRecap.addEventListener('click', () =>
+        openRecapCinema({ fromBookClose: false, autoplay: true })
+      );
+    }
+    if (el.btnRecapCinema) {
+      el.btnRecapCinema.addEventListener('click', () =>
+        openRecapCinema({ fromBookClose: false, autoplay: true })
+      );
+    }
+    if (el.btnCloseRecap) {
+      el.btnCloseRecap.addEventListener('click', closeRecapCinema);
+    }
+    if (el.btnRecapBack) {
+      el.btnRecapBack.addEventListener('click', closeRecapCinema);
+    }
+    if (el.recapCinemaOverlay) {
+      el.recapCinemaOverlay.addEventListener('click', (e) => {
+        if (e.target === el.recapCinemaOverlay) closeRecapCinema();
+      });
+    }
+    if (el.btnRecapStart && el.recapVideo) {
+      el.btnRecapStart.addEventListener('click', () => {
+        if (el.recapVideo.ended) el.recapVideo.currentTime = 0;
+        const p = el.recapVideo.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (el.recapPlayOverlay) el.recapPlayOverlay.classList.add('is-hidden');
+          }).catch(() => {});
+        } else if (el.recapPlayOverlay) {
+          el.recapPlayOverlay.classList.add('is-hidden');
+        }
+      });
+    }
+    if (el.recapVideo) {
+      el.recapVideo.addEventListener('play', () => {
+        if (el.recapPlayOverlay) el.recapPlayOverlay.classList.add('is-hidden');
+        if (state.localPlaying) pauseLocalMp3({ userInitiated: true });
+        if (state.ambientPlaying) stopAmbientMusic();
+      });
+      el.recapVideo.addEventListener('timeupdate', syncRecapActiveChapter);
+      el.recapVideo.addEventListener('ended', () => {
+        if (el.recapOverlayNote) {
+          el.recapOverlayNote.textContent =
+            'Terima kasih telah menyimak seluruh perjalanan 2026 sampai detik terakhir.';
+        }
+        if (el.btnRecapStart) {
+          const sp = el.btnRecapStart.querySelector('span');
+          if (sp) sp.textContent = 'Putar Ulang Film Recap 2026';
+        }
+        if (el.recapPlayOverlay) el.recapPlayOverlay.classList.remove('is-hidden');
+      });
+    }
+    if (el.recapChapters && el.recapVideo) {
+      el.recapChapters.addEventListener('click', (e) => {
+        const chip = e.target.closest('.recap-chip[data-recap-sec]');
+        if (!chip) return;
+        const targetSec = Number(chip.getAttribute('data-recap-sec')) || 0;
+        el.recapVideo.currentTime = targetSec;
+        syncRecapActiveChapter();
+        const p = el.recapVideo.play();
+        if (p && typeof p.then === 'function') {
+          p.then(() => {
+            if (el.recapPlayOverlay) el.recapPlayOverlay.classList.add('is-hidden');
+          }).catch(() => {});
+        }
+      });
+    }
 
     el.btnCoverToggle.addEventListener('click', () => {
       if (state.isOpen) closeToCover();
@@ -8983,8 +9162,12 @@
         el.replyComposeModal &&
         !el.replyComposeModal.classList.contains('is-hidden');
 
+      const recapOpen =
+        el.recapCinemaOverlay && !el.recapCinemaOverlay.classList.contains('is-hidden');
+
       if (e.key === 'Escape') {
-        if (lightboxOpen) closePhotoLightbox();
+        if (recapOpen) closeRecapCinema();
+        else if (lightboxOpen) closePhotoLightbox();
         else if (replyComposeOpen) closeReplyComposeModal();
         else if (replyModalOpen) closeReplyNotificationModal();
         else if (pinOpen) el.btnCancelPin.click();

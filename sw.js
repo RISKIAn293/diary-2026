@@ -1,12 +1,12 @@
 /* Diary 2026 — Offline App-Shell Service Worker */
-const CACHE_NAME = 'diary-2026-v28';
+const CACHE_NAME = 'diary-2026-v29';
 const APP_SHELL = [
   './',
   './index.html',
-  './styles.css?v=28',
-  './seed-data.js?v=28',
-  './music-catalog.js?v=28',
-  './app.js?v=28',
+  './styles.css?v=29',
+  './seed-data.js?v=29',
+  './music-catalog.js?v=29',
+  './app.js?v=29',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
@@ -44,7 +44,13 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.includes('/api/')) return;
-  if (request.headers.has('range') || url.pathname.includes('/music/')) return;
+  if (
+    request.headers.has('range') ||
+    url.pathname.includes('/music/') ||
+    url.pathname.includes('/video/')
+  ) {
+    return;
+  }
 
   const isNavigation = request.mode === 'navigate';
   const isImage = /\.(png|jpg|jpeg|webp|svg)$/i.test(url.pathname);

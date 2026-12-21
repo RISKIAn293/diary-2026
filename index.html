@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 </head>
 <body>
   <!-- Dynamic Mood Desk Backdrop (adapts gently to active chapter & mood) -->
@@ -122,6 +122,20 @@
           <span></span><span></span><span></span>
         </span>
         <span class="tool-label" id="music-label">Musik</span>
+      </button>
+
+      <button
+        type="button"
+        id="btn-recap-cinema"
+        class="tool-btn tool-btn--ghost tool-btn--recap"
+        aria-label="Putar Film Recap Penutup Diary 2026"
+        title="Film Recap Penutup 2026 (Suara Riski)"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2" />
+          <polygon points="10 9 16 12 10 15 10 9" />
+        </svg>
+        <span class="tool-label">Film Recap</span>
       </button>
 
       <button
@@ -405,6 +419,12 @@
               <path d="M12 20h9M16.5 3.5a2.121 2.121 0 1 1 3 3L7 19l-4 1 1-4Z" />
             </svg>
             <span>Catat Hari Ini</span>
+          </button>
+          <button type="button" id="btn-cover-recap" class="btn-action btn-action--recap">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Film Recap 2026</span>
           </button>
         </div>
 
@@ -1246,11 +1266,98 @@
     </div>
   </div>
 
+  <!-- Closing Cinematic Recap Modal (Remotion Film with Riski's Voice) -->
+  <div
+    id="recap-cinema-overlay"
+    class="recap-cinema-overlay is-hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="recap-cinema-title"
+  >
+    <div class="recap-cinema-sheet">
+      <header class="recap-cinema-head">
+        <div>
+          <p class="recap-cinema-kicker">EPILOG · FILM RECAP DIARY 2026</p>
+          <h2 id="recap-cinema-title" class="recap-cinema-title">
+            Perjalanan 2026 dalam Suara Riski
+          </h2>
+        </div>
+        <button
+          id="btn-close-recap"
+          class="recap-close-btn"
+          type="button"
+          aria-label="Tutup layar film recap"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </header>
+
+      <div class="recap-stage">
+        <video
+          id="recap-video"
+          class="recap-video"
+          controls
+          playsinline
+          preload="metadata"
+          poster="illustrations/akhir-2026-lentera-2027.jpg"
+        >
+          <source src="video/recap-2026.mp4?v=29" type="video/mp4" />
+          Browser Anda tidak mendukung pemutar video HTML5.
+        </video>
+
+        <div id="recap-play-overlay" class="recap-play-overlay">
+          <p id="recap-overlay-note" class="recap-overlay-note">
+            Seluruh lembaran 2026 telah selesai dibaca — pasang earphone untuk pengalaman terbaik.
+          </p>
+          <button id="btn-recap-start" class="recap-start-btn" type="button">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            <span>Putar Film Recap 2026 (10:50)</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="recap-chapters" class="recap-chapters" aria-label="Lompat ke babak film">
+        <button type="button" class="recap-chip" data-recap-sec="0">Prolog</button>
+        <button type="button" class="recap-chip" data-recap-sec="70">29 Mar · 21 Thn</button>
+        <button type="button" class="recap-chip" data-recap-sec="161">April</button>
+        <button type="button" class="recap-chip" data-recap-sec="188">Agustus · KSE</button>
+        <button type="button" class="recap-chip" data-recap-sec="213">Oktober</button>
+        <button type="button" class="recap-chip" data-recap-sec="284">Jeda &amp; 1 Des</button>
+        <button type="button" class="recap-chip" data-recap-sec="354">6 Des · Pelabuhan</button>
+        <button type="button" class="recap-chip" data-recap-sec="447">20 Des</button>
+        <button type="button" class="recap-chip" data-recap-sec="488">Orang Terindah</button>
+        <button type="button" class="recap-chip" data-recap-sec="543">Menuju 2027</button>
+        <button type="button" class="recap-chip" data-recap-sec="622">Salam Riski</button>
+      </div>
+
+      <footer class="recap-cinema-foot">
+        <a
+          id="btn-download-recap"
+          class="recap-foot-btn"
+          href="video/recap-2026.mp4"
+          download="Diary-2026-Recap-Riski.mp4"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" />
+          </svg>
+          <span>Unduh Video (.mp4)</span>
+        </a>
+        <button id="btn-recap-back" class="recap-foot-btn recap-foot-btn--primary" type="button">
+          <span>Kembali ke Buku</span>
+        </button>
+      </footer>
+    </div>
+  </div>
+
   <!-- Offscreen Full Book Container for @media print / Save PDF -->
   <section id="print-book-root" class="print-book-root" aria-hidden="true"></section>
 
-  <script src="seed-data.js?v=28"></script>
-  <script src="music-catalog.js?v=28"></script>
-  <script src="app.js?v=28"></script>
+  <script src="seed-data.js?v=29"></script>
+  <script src="music-catalog.js?v=29"></script>
+  <script src="app.js?v=29"></script>
 </body>
 </html>
