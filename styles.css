@@ -3628,6 +3628,8 @@ html[data-theme='lamp'] .lightbox-card {
   display: flex;
   flex-direction: column;
   padding-top: 2px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .timeline-spread__kicker {

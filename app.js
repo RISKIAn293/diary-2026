@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v15';
+  const STORAGE_KEY = 'diary_2026_ebook_v16';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v15',
     'diary_2026_ebook_v14',
     'diary_2026_ebook_v13',
     'diary_2026_ebook_v12',
@@ -56,7 +57,9 @@
       'Lalu 1 Desember datang membawa sore menjelang magrib,\ndan dua baris pesan singkatmu kembali menyalakan nyala yang kukira hampir padam.\nHingga 6 Desember menjawab seluruh doa dengan cara yang paling manis:\nsebuah buket bunga yang terlalu besar untuk disembunyikan,\nbinar senyummu saat memeluk bunga pertama yang kuberikan,\nfilm tentang puncak gunung di layar gelap,\ndan sore di kedai kopi saat dua kata "aku diterima" akhirnya memberi nama pada kita.',
       'Selepas hari itu, aku belajar bahwa mencintai adalah pekerjaan seumur hidup.\nDi malam 20 Desember, bahkan dari kekeliruanku menyebut satu tanggal yang seharusnya kuingat,\naku belajar bahwa hal-hal kecil memiliki ruang yang teramat luas di hatimu.\nAku belajar meminta maaf tanpa gengsi,\nmenghargai ruangmu ketika hatimu butuh jeda sejenak,\ndan tidak pernah berhenti membenahi diri agar pantas menjaga kepercayaanmu.',
       'Kini aku mengerti mengapa orang terindah di tahun ini jatuh kepada kamu:\nbukan semata karena teduhnya matamu yang selalu meredakan riuh di kepalaku,\nbukan hanya karena senyum manismu atau ekspresi cemberutmu yang selalu menggemaskan,\nmelainkan karena kebaikan hatimu, kelembutan adabmu,\ndan caramu membuatku jatuh cinta berkali-kali pada orang yang sama setiap harinya.',
-      'Maka, jika suatu hari kamu kembali membuka lembar terakhir buku ini, ketahuilah satu hal:\nkapal yang dulu letih berlayar melewati ombak ini akhirnya menemukan tempat untuk menetap.\nBukan sekadar warna paling hangat di bulan Oktober-ku,\nmelainkan Naila Salsabila Tanjung—pelabuhan yang ingin kujaga di penghujung 2026,\ndoa paling serius di setiap sujudku,\ndan rumah paling indah untuk kita rawat bersama menuju 2027 dan selamanya.',
+      'Maka, jika suatu hari kamu kembali membuka lembar-lembar indah buku ini, ketahuilah satu hal:\nbukan hanya senyum dan hangat 6 Desember yang nyata,\ntetapi juga seluruh kejujuran yang akhirnya menuntutku tumbuh jauh lebih dewasa.',
+      'Tepat 21 Desember, kehangatan yang nyaman pelan-pelan berubah menjadi senyap.\nPeringatanmu yang dulu terlalu sering kuanggap lewat,\nkini pulang sebagai cermin paling jujur tentang kelalaianku sendiri—\nkesalahan yang tak sempat kutebus sebelum pintu perlahan tertutup.',
+      'Dan 22 Desember mengajariku sisi cinta yang paling berat sekaligus paling terhormat:\nmelepaskan permata seindah dirimu tanpa amarah dan tanpa dendam,\nsembari tetap mendoakan langkahmu agar selalu bertumbuh dan bahagia.\nSebab bukankah melepaskan juga bagian dari cinta yang sebenarnya?\nKini kututup fase cinta masa remajaku di sini—dengan janji abadi untuk terus memperbaiki diri,\nterima kasih atas segala momen indah bersama Naila Salsabila Tanjung,\ndan maaf atas segalanya.',
     ],
     signature: '— Riski, untuk Naila Salsabila Tanjung',
   };
@@ -66,23 +69,25 @@
     title: 'Yang Kupelajari dari 2026',
     paragraphs: [
       'Jangan pernah merasa hidupmu tertinggal hanya karena babak-babak awalnya terasa sunyi dan datar. Terkadang, tahun yang semula tampak hambar justru sedang diam-diam membentukmu agar berhenti mengecilkan diri di dalam cerita orang lain—sampai akhirnya kamu sadar bahwa kamu juga berhak menjadi tokoh utama di dalam hidupmu sendiri.',
-      'Belajarlah berdamai dan melepaskan segala hal yang hanya melelahkan langkahmu. Melepaskan bukan tanda kekalahan; sering kali ia adalah keberanian paling jujur untuk memberi ruang lapang bagi rumah yang hangat, orang-orang baik, dan kebahagiaan yang jauh lebih layak untuk tinggal.',
-      'Dan kelak, ketika semesta mempertemukanmu dengan seseorang atau kesempatan yang membuat harimu kembali berwarna, jangan bersembunyi di balik kata ikhlas hanya karena takut ditolak. Beranilah melangkah dengan niat yang tulus, jaga kepercayaan yang dititipkan kepadamu dengan kesungguhan, dan rayakan setiap hal sederhana selagi masih sempat.',
-      'Sebab pada akhirnya, hidup bukan sekadar soal seberapa cepat kita sampai atau seberapa tinggi pencapaian yang kita raih—melainkan tentang keberanian untuk tetap bertumbuh setelah jatuh, ketulusan menjaga rumah dan pelabuhan yang telah kita temukan, serta siapa saja yang setia berjalan di samping kita menuju esok.',
+      'Belajarlah berdamai dan menghargai setiap orang yang datang memberi warna, sekaligus berani mengakui segala kesalahan tanpa sibuk membela diri ketika kelalaianmu melukai hati yang tulus. Sebab mencintai tidak pernah cukup hanya disimpan di dalam niat atau dituliskan indah di atas kertas; ia diuji dari ketelitian menjaga hal-hal kecil, kesabaran mendengarkan peringatan, dan kesungguhan berubah sebelum waktu tak lagi memberi kesempatan kedua.',
+      'Dan ketika pada akhirnya sebuah kisah harus berhenti—bahkan ketika kamu masih begitu menyayanginya—ingatlah bahwa melepaskan dengan penuh hormat juga merupakan bagian dari cinta yang sebenarnya. Kamu tidak perlu membenci agar bisa ikhlas, tidak perlu terburu-buru mencari pengganti agar terlihat kuat, dan tidak perlu menyangkal betapa indahnya kenangan yang pernah ada. Biarkan perasaan itu bersemayam tenang sampai waktu mengikhlaskannya sendiri, sambil mengubah kehilangan yang membekas menjadi tugas nyata untuk terus memperbaiki diri.',
+      'Sebab pada akhirnya, tahun yang baik bukanlah tahun yang steril dari patah hati dan perpisahan—melainkan tahun yang membuatmu selesai sebagai manusia yang lebih jujur, lebih rendah hati, lebih dewasa, dan lebih siap menjaga kebahagiaan apa pun yang kelak dituliskan takdir di hadapanmu.',
     ],
     signature: '— Riski · Diary 2026',
   };
 
   const MOOD_ARC_POINTS = [
     { x: 20, y: 118, month: 'Jan', mood: 'Sunyi', label: 'Prolog · Datar & Sepi', entryId: 'pembuka-2026' },
-    { x: 60, y: 46, month: '29 Mar', mood: 'Hangat', label: '29 Maret · Usia 21 & Tiga Kue', entryId: 'maret-ulang-tahun-2026' },
-    { x: 100, y: 102, month: 'Apr', mood: 'Berdamai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
-    { x: 140, y: 62, month: 'Agu', mood: 'Bersyukur', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
-    { x: 180, y: 30, month: 'Okt I', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
-    { x: 220, y: 98, month: 'Okt II', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
-    { x: 260, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
-    { x: 300, y: 42, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
-    { x: 340, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
+    { x: 52, y: 46, month: 'Mar', mood: 'Hangat', label: '29 Maret · Usia 21 & Tiga Kue', entryId: 'maret-ulang-tahun-2026' },
+    { x: 84, y: 102, month: 'Apr', mood: 'Berdamai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
+    { x: 116, y: 62, month: 'Agu', mood: 'Bersyukur', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
+    { x: 148, y: 30, month: 'Okt', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
+    { x: 180, y: 98, month: 'Jeda', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
+    { x: 212, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
+    { x: 244, y: 42, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
+    { x: 276, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
+    { x: 308, y: 112, month: '21 Des', mood: 'Senyap', label: '21 Des · Hangat Menjadi Diam', entryId: 'desember-21-senyap-2026' },
+    { x: 340, y: 86, month: '22 Des', mood: 'Melepaskan', label: '22 Des · Melepaskan & Janji Diri', entryId: 'desember-22-melepaskan-2026' },
   ];
 
   const MONTHS_ID = [
@@ -252,6 +257,34 @@
       alt: 'Sketsa buku diary yang tertutup tenang di samping lentera hangat dan langit berbintang menjelang 2027',
       src: 'illustrations/akhir-2026-lentera-2027.jpg',
     },
+    {
+      alt: 'Sketsa duduk sunyi di meja belajar menatap layar ponsel yang hening di malam 21 Desember',
+      src: 'illustrations/desember-21-senyap-layar.jpg',
+    },
+    {
+      alt: 'Sketsa dua cangkir kopi yang perlahan mendingin di samping buku diary terbuka dan pena yang terdiam',
+      src: 'illustrations/desember-21-kopi-dingin.jpg',
+    },
+    {
+      alt: 'Sketsa punggung seorang pemuda berdiri sunyi di tepi jendela malam yang dibasahi gerimis',
+      src: 'illustrations/desember-21-cermin-penyesalan.jpg',
+    },
+    {
+      alt: 'Sketsa dua telapak tangan yang terbuka tenang melepaskan permata indah dan kelopak bunga ke langit senja',
+      src: 'illustrations/desember-22-melepaskan-permata.jpg',
+    },
+    {
+      alt: 'Sketsa seorang pemuda berdiri tenang di ujung dermaga senja menyaksikan perahu kecil berlayar menjauh',
+      src: 'illustrations/desember-22-dermaga-sunyi.jpg',
+    },
+    {
+      alt: 'Sketsa seorang pemuda berjalan mantap di jalan setapak pepohonan pagi membawa buku diary tertutup',
+      src: 'illustrations/desember-22-melangkah-tumbuh.jpg',
+    },
+    {
+      alt: 'Sketsa buku diary tebal yang tertutup tenang di meja kayu dengan setangkai bunga kering dan jendela malam berbintang',
+      src: 'illustrations/desember-22-janji-abadi.jpg',
+    },
   ];
 
   const AMBIENT_SUITES = [
@@ -411,6 +444,8 @@
     'desember-20-2026': 'rindu',
     'orang-terindah-2026': 'harapan',
     'akhir-2026-kita-ke-sana': 'harapan',
+    'desember-21-senyap-2026': 'rindu',
+    'desember-22-melepaskan-2026': 'sunyi',
   };
 
   const CURATED_EMBED_TRACKS = [
@@ -474,6 +509,8 @@
     { id: 'desember-20-2026', label: 'Bab 11 · 20 Desember' },
     { id: 'orang-terindah-2026', label: 'Bab 12 · Orang Terindah' },
     { id: 'akhir-2026-kita-ke-sana', label: 'Bab 13 · Akhir 2026 (Kita Ke Sana)' },
+    { id: 'desember-21-senyap-2026', label: 'Bab 14 · 21 Des Senyap' },
+    { id: 'desember-22-melepaskan-2026', label: 'Bab 15 · 22 Des Melepaskan' },
     { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
@@ -493,6 +530,29 @@
       titles: [
         'kita ke sana',
         'kita kesana',
+      ],
+      artists: [],
+    },
+    {
+      slot: 'desember-21-senyap-2026',
+      titles: [
+        'aku yang salah',
+        'pesan terakhir',
+        'bertahan terluka',
+        'sisa rasa',
+        'the scientist',
+      ],
+      artists: [],
+    },
+    {
+      slot: 'desember-22-melepaskan-2026',
+      titles: [
+        'usai',
+        'pilihan yang terbaik',
+        'hati hati di jalan',
+        'let her go',
+        'gonna live forever in me',
+        'back to december',
       ],
       artists: [],
     },
@@ -541,20 +601,12 @@
       titles: [
         'april',
         'pamit',
-        'hati hati di jalan',
         'sorai',
-        'sisa rasa',
         'mesin waktu',
         'let it go',
         'happier',
-        'let her go',
         'easy on me',
-        'pesan terakhir',
-        'aku yang salah',
         'mengudara',
-        'bertahan terluka',
-        'usai',
-        'pilihan yang terbaik',
       ],
       artists: ['mahalini', 'budi doremi', 'james bay', 'passenger', 'adele'],
     },
@@ -694,12 +746,9 @@
         'kisah sempurna',
         'desember',
         'december',
-        'back to december',
         'rehat',
         'terbuang dalam waktu',
         'berdua saja',
-        'the scientist',
-        'gonna live forever in me',
       ],
       artists: [
         'efek rumah kaca',
@@ -2388,6 +2437,21 @@
       'you are the reason',
     ],
     'akhir-2026-kita-ke-sana': ['kita ke sana', 'kita kesana'],
+    'desember-21-senyap-2026': [
+      'aku yang salah',
+      'pesan terakhir',
+      'bertahan terluka',
+      'sisa rasa',
+      'the scientist',
+    ],
+    'desember-22-melepaskan-2026': [
+      'usai',
+      'pilihan yang terbaik',
+      'hati hati di jalan',
+      'let her go',
+      'gonna live forever in me',
+      'back to december',
+    ],
     'puisi-penutup': ['masa indah lainnnya', 'masa ini nanti'],
   };
 
@@ -2420,7 +2484,11 @@
   function pickTracksForSlot(slotId) {
     let chain;
     if (slotId === 'puisi-penutup') {
-      chain = ['puisi-penutup', 'akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
+      chain = ['puisi-penutup', 'desember-22-melepaskan-2026', 'akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
+    } else if (slotId === 'desember-22-melepaskan-2026') {
+      chain = ['desember-22-melepaskan-2026', 'desember-21-senyap-2026', 'april-2026', 'umum'];
+    } else if (slotId === 'desember-21-senyap-2026') {
+      chain = ['desember-21-senyap-2026', 'desember-22-melepaskan-2026', 'desember-2026', 'umum'];
     } else if (slotId === 'akhir-2026-kita-ke-sana') {
       chain = ['akhir-2026-kita-ke-sana', 'orang-terindah-2026', 'desember-20-2026', 'desember-pelabuhanku-2026', 'umum'];
     } else if (slotId === 'orang-terindah-2026') {
@@ -2990,6 +3058,8 @@
     'desember-20-2026': '20 Des',
     'orang-terindah-2026': 'Orang Terindah',
     'akhir-2026-kita-ke-sana': 'Akhir 2026',
+    'desember-21-senyap-2026': '21 Des',
+    'desember-22-melepaskan-2026': '22 Des',
     'puisi-penutup': 'Puisi Penutup',
     umum: 'Umum',
   };
@@ -4487,6 +4557,18 @@
       title: 'Mari Kita Ke Sana — Menuju 2027',
       sub: 'Merayakan hari-hari sederhana & melangkah bersama',
       entryId: 'akhir-2026-kita-ke-sana',
+    },
+    {
+      period: '21 Desember',
+      title: 'Ketika Kehangatan Berubah Senyap',
+      sub: 'Malam sunyi, penyesalan jujur & mengakui kelalaian',
+      entryId: 'desember-21-senyap-2026',
+    },
+    {
+      period: '22 Desember',
+      title: 'Melepaskan Permata & Janji Abadi',
+      sub: 'Akhir fase cinta masa remaja & tekad memperbaiki diri',
+      entryId: 'desember-22-melepaskan-2026',
     },
   ];
 
@@ -6764,7 +6846,12 @@
     if (slot === 'april-2026' || slot === 'untuk-kamu-2026' || slot === 'terima-kasih-oktober-2026') {
       return 'leaves';
     }
-    if (slot === 'oktober-telepon' || slot === 'pembuka-2026' || state.rainEnabled) {
+    if (
+      slot === 'oktober-telepon' ||
+      slot === 'desember-21-senyap-2026' ||
+      slot === 'pembuka-2026' ||
+      state.rainEnabled
+    ) {
       return 'rain';
     }
     if (
@@ -6773,7 +6860,8 @@
       slot === 'desember-pelabuhanku-2026' ||
       slot === 'desember-20-2026' ||
       slot === 'orang-terindah-2026' ||
-      slot === 'akhir-2026-kita-ke-sana'
+      slot === 'akhir-2026-kita-ke-sana' ||
+      slot === 'desember-22-melepaskan-2026'
     ) {
       return 'stars';
     }
@@ -6805,9 +6893,15 @@
     if (slot === 'agustus-2026') return 'agustus';
     if (slot === 'oktober-awal') return 'oktober-awal';
     if (slot === 'oktober-telepon') return 'oktober-telepon';
-    if (slot === 'oktober-jeda') return 'oktober-jeda';
+    if (slot === 'oktober-jeda' || slot === 'desember-21-senyap-2026') return 'oktober-jeda';
     if (slot === 'untuk-kamu-2026' || slot === 'terima-kasih-oktober-2026') return 'surat';
-    if (slot === 'desember-2026' || slot === 'desember-20-2026') return 'desember';
+    if (
+      slot === 'desember-2026' ||
+      slot === 'desember-20-2026' ||
+      slot === 'desember-22-melepaskan-2026'
+    ) {
+      return 'desember';
+    }
     if (
       slot === 'desember-kesempatan-2026' ||
       slot === 'desember-pelabuhanku-2026' ||
