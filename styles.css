@@ -706,6 +706,12 @@ html[data-sound='off'] #btn-sound {
 .book-stage.is-closed .book-spread {
   background: transparent;
   box-shadow: none;
+  transform: translateZ(-36px);
+}
+
+.book-stage.is-closed .book-hardcover-right,
+.book-stage.is-closed .book-stack-right {
+  transform: translateZ(-36px);
 }
 
 /* ==========================================================================
@@ -729,15 +735,15 @@ html[data-sound='off'] #btn-sound {
 
 .book-stage.is-closed .front-cover-leaf.is-tilting {
   transition: transform 140ms ease-out, opacity 240ms ease;
-  transform: rotateX(var(--tilt-x, 0deg)) rotateY(calc(-4deg + var(--tilt-y, 0deg)));
+  transform: translateZ(36px) rotateX(var(--tilt-x, 0deg)) rotateY(calc(-5deg + var(--tilt-y, 0deg)));
 }
 
 .book-stage.is-closed .front-cover-leaf:not(.is-tilting):hover {
-  transform: rotateY(-6deg);
+  transform: translateZ(20px) rotateY(-5deg);
 }
 
 .book-stage.is-closed .front-cover-leaf:active {
-  transform: rotateY(-2deg) scale(0.996);
+  transform: translateZ(12px) rotateY(-2deg) scale(0.996);
 }
 
 .front-cover-leaf.is-open-angle {

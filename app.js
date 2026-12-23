@@ -8592,8 +8592,8 @@
       const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
       const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
       coverTiltTarget = {
-        x: (0.5 - ny) * 6.5,
-        y: (nx - 0.5) * 8.5,
+        x: (0.5 - ny) * 3.4,
+        y: (nx - 0.5) * 4.2,
         sx: nx * 100,
         sy: ny * 100,
       };
