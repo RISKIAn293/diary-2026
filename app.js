@@ -60,20 +60,22 @@
       'Maka, jika suatu hari kamu kembali membuka lembar-lembar indah buku ini, ketahuilah satu hal:\nbukan hanya senyum dan hangat 6 Desember yang nyata,\ntetapi juga seluruh kejujuran yang akhirnya menuntutku tumbuh jauh lebih dewasa.',
       'Tepat 21 Desember, kehangatan yang nyaman pelan-pelan berubah menjadi senyap.\nPeringatanmu yang dulu terlalu sering kuanggap lewat,\nkini pulang sebagai cermin paling jujur tentang kelalaianku sendiri—\nkesalahan yang tak sempat kutebus sebelum pintu perlahan tertutup.',
       'Dan 22 Desember mengajariku sisi cinta yang paling berat sekaligus paling terhormat:\nmelepaskan permata seindah dirimu tanpa amarah dan tanpa dendam,\nsembari tetap mendoakan langkahmu agar selalu bertumbuh dan bahagia.\nSebab bukankah melepaskan juga bagian dari cinta yang sebenarnya?\nKini kututup fase cinta masa remajaku di sini—dengan janji abadi untuk terus memperbaiki diri,\nterima kasih atas segala momen indah bersama Naila Salsabila Tanjung,\ndan maaf atas segalanya.',
+      'Maka, untuk seluruh tahun 2026—terima kasih atas setiap rasa yang sempat singgah.\nTerima kasih untuk tawa yang memeluk, sunyi yang mendidik, dan air mata yang melunakkan hati;\nuntuk keluarga, rumah kedua KSE, setiap kenangan indah, dan setiap kehilangan yang mengajariku berdiri lagi.\nKujadikan semua ini bekal, doa, dan motivasi agar esok aku melangkah lebih bijak, lebih hangat, dan lebih kuat—\nbersyukur tanpa syarat atas siapa diriku hari ini, dan siap menyambut 2027 dengan hati yang lapang.',
     ],
-    signature: '— Riski, untuk Naila Salsabila Tanjung',
+    signature: '— Riski, dengan seluruh rasa syukur atas 2026',
   };
 
   const AUTHOR_QUOTES_COLLECTION = {
-    kicker: 'Halaman Terakhir · Quotes Riski',
+    kicker: 'Halaman Terakhir · Quotes & Syukur Riski',
     title: 'Yang Kupelajari dari 2026',
     paragraphs: [
-      'Jangan pernah merasa hidupmu tertinggal hanya karena babak-babak awalnya terasa sunyi dan datar. Terkadang, tahun yang semula tampak hambar justru sedang diam-diam membentukmu agar berhenti mengecilkan diri di dalam cerita orang lain—sampai akhirnya kamu sadar bahwa kamu juga berhak menjadi tokoh utama di dalam hidupmu sendiri.',
-      'Belajarlah berdamai dan menghargai setiap orang yang datang memberi warna, sekaligus berani mengakui segala kesalahan tanpa sibuk membela diri ketika kelalaianmu melukai hati yang tulus. Sebab mencintai tidak pernah cukup hanya disimpan di dalam niat atau dituliskan indah di atas kertas; ia diuji dari ketelitian menjaga hal-hal kecil, kesabaran mendengarkan peringatan, dan kesungguhan berubah sebelum waktu tak lagi memberi kesempatan kedua.',
-      'Dan ketika pada akhirnya sebuah kisah harus berhenti—bahkan ketika kamu masih begitu menyayanginya—ingatlah bahwa melepaskan dengan penuh hormat juga merupakan bagian dari cinta yang sebenarnya. Kamu tidak perlu membenci agar bisa ikhlas, tidak perlu terburu-buru mencari pengganti agar terlihat kuat, dan tidak perlu menyangkal betapa indahnya kenangan yang pernah ada. Biarkan perasaan itu bersemayam tenang sampai waktu mengikhlaskannya sendiri, sambil mengubah kehilangan yang membekas menjadi tugas nyata untuk terus memperbaiki diri.',
-      'Sebab pada akhirnya, tahun yang baik bukanlah tahun yang steril dari patah hati dan perpisahan—melainkan tahun yang membuatmu selesai sebagai manusia yang lebih jujur, lebih rendah hati, lebih dewasa, dan lebih siap menjaga kebahagiaan apa pun yang kelak dituliskan takdir di hadapanmu.',
+      'Jika suatu hari aku kembali membuka seluruh halaman buku ini, aku ingin selalu bersyukur bahwa 2026 tidak pernah hadir dengan satu warna saja. Ada bulan-bulan yang sunyi dan datar di awal tahun yang mengajariku berhenti mengecilkan diri di dalam cerita orang lain—sampai akhirnya aku sadar bahwa hidupku sendiri juga pantas diperjuangkan, dirayakan, dan ditulis dengan jujur.',
+      'Aku bersyukur atas tawa dan kebahagiaan yang pernah datang tanpa pamrih: tiga kue ulang tahun di usia dua puluh satu saat Idulfitri bersama keluarga dan kawan-kawan Divisi MC KSE, keberanian untuk berdamai dengan masa lalu di bulan April, kehangatan rumah kedua di KSE UINSU pada bulan Agustus, hingga hadirnya momen-momen manis di Oktober sampai awal Desember—tawa di ruang rapat, sambungan telepon malam, layar bioskop, semangkuk bakso hangat, buket bunga pertama, dan sore kedai kopi yang sempat memberi nama indah bagi sebuah harapan.',
+      'Dan dengan dada yang lapang, aku juga belajar mensyukuri rasa sedih, kelalaian, dan perpisahan yang mengetuk di penghujung Desember. Malam 20 Desember mengingatkanku bahwa hal-hal kecil—bahkan satu tanggal—bisa memiliki ruang yang teramat besar di hati seseorang. Lalu 21 dan 22 Desember menjadi guru paling jujur dalam hidupku: bahwa mencintai tidak pernah cukup hanya disimpan di dalam niat, melainkan dibuktikan lewat kepekaan mendengarkan, kesungguhan memperbaiki diri, dan keberanian melepaskan dengan penuh hormat ketika jalan memang harus usai.',
+      'Dari seluruh bahagia dan sedih sepanjang tahun ini, aku mengambil satu pegangan untuk melangkah ke 2027: jangan pernah membenci kenangan yang pernah membuatmu tersenyum, dan jangan pernah membiarkan penyesalan berubah menjadi alasan untuk berhenti bertumbuh. Biarkan rasa yang belum sepenuhnya reda bersemayam tenang sampai waktu mengikhlaskannya, sementara aku terus membenahi diri agar suatu hari nanti menjadi pribadi yang lebih matang, lebih lembut, lebih rendah hati, dan jauh lebih siap menjaga kebahagiaan.',
+      'Terima kasih, 2026—untuk setiap syukur yang memenuhi dada, setiap bahagia yang mengajarkan cara menikmati hidup, setiap sedih yang mendewasakan jiwa, dan setiap pelajaran yang membentukku menjadi manusia yang lebih kuat. Aku tidak menutup tahun ini dengan rasa kalah; aku menutupnya dengan hati yang penuh syukur, kepala yang tegak, dan keyakinan bahwa perjalanan terbaikku baru akan dimulai.',
     ],
-    signature: '— Riski · Diary 2026',
+    signature: '— Riski · Terima kasih, 2026. Selamat datang, 2027.',
   };
 
   const MOOD_ARC_POINTS = [
@@ -1979,9 +1981,9 @@
     }
 
     const step = (now) => {
-      const t = Math.min(1, (now - fadeStart) / fadeDuration);
+      const t = Math.max(0, Math.min(1, (now - fadeStart) / fadeDuration));
       if (localDeck && state.localPlaying) {
-        localDeck.volume = Math.max(0, localStartVol * (1 - t));
+        localDeck.volume = Math.max(0, Math.min(1, localStartVol * (1 - t)));
       }
       if (t < 1) {
         state.sleepFadeRaf = requestAnimationFrame(step);
@@ -2669,10 +2671,10 @@
       const startTime = performance.now();
       const durationMs = shouldFade ? 1100 : fadeInMs;
       const step = (now) => {
-        const t = Math.min(1, (now - startTime) / durationMs);
-        newDeck.volume = state.localMp3Volume * t;
+        const t = Math.max(0, Math.min(1, (now - startTime) / durationMs));
+        newDeck.volume = Math.max(0, Math.min(1, state.localMp3Volume * t));
         if (shouldFade) {
-          oldDeck.volume = Math.max(0, oldStartVol * (1 - t));
+          oldDeck.volume = Math.max(0, Math.min(1, oldStartVol * (1 - t)));
         }
         if (t < 1 && state.localActiveDeck === newIdx) {
           state.localCrossfadeRaf = requestAnimationFrame(step);
@@ -3958,7 +3960,7 @@
         } else {
           blocks.push({ type: 'quote', text: quoteLines.join(' ') });
         }
-      } else if (/^\*[^*]+\*$/.test(line) && line.length < 48) {
+      } else if (/^\*[^*]+\*$/.test(line) && (line.length < 48 || /^\*—\s+/.test(line))) {
         blocks.push({ type: 'signature', text: line.slice(1, -1).trim() });
         i += 1;
       } else {
