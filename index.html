@@ -21,7 +21,7 @@
     href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="styles.css?v=37" />
 </head>
 <body>
   <!-- Dynamic Mood Desk Backdrop (adapts gently to active chapter & mood) -->
@@ -343,49 +343,50 @@
             <div class="cover-spine" aria-hidden="true">
               <span class="spine-hub"></span>
               <span class="spine-hub"></span>
+              <span class="spine-hub"></span>
+              <span class="spine-hub"></span>
+              <span class="spine-hub"></span>
             </div>
 
             <div class="cover-board">
               <div class="cover-sheen" aria-hidden="true"></div>
-              <div class="cover-stars" aria-hidden="true">
-                <span class="cover-star cover-star--a"></span>
-                <span class="cover-star cover-star--b"></span>
-                <span class="cover-star cover-star--c"></span>
-                <span class="cover-star cover-star--d"></span>
-              </div>
               <div class="cover-frame">
+                <img
+                  class="cover-gold-etching"
+                  src="illustrations/cover-gold-sketch.png"
+                  alt=""
+                  aria-hidden="true"
+                />
+                <svg class="corner-filigree corner-filigree--tl" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M2 26V8C2 4.7 4.7 2 8 2h18M6 20V10c0-2.2 1.8-4 4-4h10M11 11h5m-5 0v5" />
+                </svg>
+                <svg class="corner-filigree corner-filigree--tr" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M2 26V8C2 4.7 4.7 2 8 2h18M6 20V10c0-2.2 1.8-4 4-4h10M11 11h5m-5 0v5" />
+                </svg>
+                <svg class="corner-filigree corner-filigree--bl" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M2 26V8C2 4.7 4.7 2 8 2h18M6 20V10c0-2.2 1.8-4 4-4h10M11 11h5m-5 0v5" />
+                </svg>
+                <svg class="corner-filigree corner-filigree--br" viewBox="0 0 32 32" aria-hidden="true">
+                  <path d="M2 26V8C2 4.7 4.7 2 8 2h18M6 20V10c0-2.2 1.8-4 4-4h10M11 11h5m-5 0v5" />
+                </svg>
+
                 <div class="cover-top">
+                  <span class="cover-edition">EDISI MEMOAR &amp; SASTRA</span>
                   <span class="cover-year">MMXXVI</span>
+                  <span class="cover-ornament" aria-hidden="true">✦</span>
                 </div>
 
                 <div class="cover-center">
-                  <svg class="cover-emblem" viewBox="0 0 64 40" aria-hidden="true">
-                    <path
-                      d="M34.5 7.5a12.5 12.5 0 1 0 11.2 18 10 10 0 1 1-11.2-18Z"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.35"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                    <circle cx="44" cy="11" r="1.2" fill="currentColor" />
-                    <circle cx="20" cy="27" r="0.9" fill="currentColor" opacity="0.65" />
-                  </svg>
-                  <h1 class="cover-title">
-                    <span class="cover-title__word">Diary</span>
-                    <span class="cover-title__year">2026</span>
-                  </h1>
-                  <div class="cover-rule" aria-hidden="true"></div>
-                  <p class="cover-tagline">Memoar Pribadi</p>
-                  <p class="cover-subtitle sr-only" id="cover-subtitle">
+                  <h1 class="cover-title">DIARY 2026</h1>
+                  <p class="cover-subtitle" id="cover-subtitle">
                     Tentang tahun yang terasa hambar, perjalanan untuk menemukan diri sendiri, dan seseorang yang tanpa sengaja menjadi warna paling indah.
                   </p>
                 </div>
 
                 <div class="cover-bottom">
-                  <p class="cover-author">RISKI</p>
+                  <div class="cover-rule" aria-hidden="true"></div>
+                  <p class="cover-author">RISKI · CATATAN PRIBADI</p>
                   <p class="cover-stats" id="cover-stats">15 bab · 2026</p>
-                  <span class="cover-open-hint" aria-hidden="true">Ketuk untuk membuka →</span>
                 </div>
               </div>
               <div class="cover-ribbon" aria-hidden="true"></div>
@@ -1361,8 +1362,8 @@
   <!-- Offscreen Full Book Container for @media print / Save PDF -->
   <section id="print-book-root" class="print-book-root" aria-hidden="true"></section>
 
-  <script src="seed-data.js?v=36"></script>
-  <script src="music-catalog.js?v=36"></script>
-  <script src="app.js?v=36"></script>
+  <script src="seed-data.js?v=37"></script>
+  <script src="music-catalog.js?v=37"></script>
+  <script src="app.js?v=37"></script>
 </body>
 </html>

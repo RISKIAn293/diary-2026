@@ -4326,8 +4326,8 @@
       replyPage,
     ];
 
-    if ((beforeQuotes.length + authorQuotesPages.length) % 2 === 1) {
-      beforeQuotes.push(buildBlankInvitationPage());
+    if ((beforeQuotes.length + authorQuotesPages.length) % 2 === 1 && isDesktopSpread()) {
+      beforeQuotes.push(buildColophonPage());
     }
 
     const allPages = [...beforeQuotes, ...authorQuotesPages];
@@ -4386,16 +4386,86 @@
     return pages;
   }
 
+  function buildColophonPage() {
+    const totalWords = state.book.entries.reduce(
+      (sum, e) => sum + countWords(e.content),
+      0
+    );
+    const totalSketches = collectAllSketches().length;
+    const totalSongs = (state.localTracks && state.localTracks.length) || 116;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'colophon-page blank-endpaper';
+
+    wrap.innerHTML = `
+      <div class="colophon-ornament" aria-hidden="true">✦ · ✦</div>
+      <p class="colophon-kicker">Kolofon · Akhir Edisi 2026</p>
+      <h2 class="colophon-title">Jejak Satu Tahun</h2>
+      <div class="colophon-rule" aria-hidden="true"></div>
+      <p class="colophon-body">
+        Buku ini ditulis sebagai ruang pulang yang jujur sepanjang 2026—menyimpan hari-hari yang datar, perayaan kecil, keberanian untuk menyayangi, hingga kedewasaan untuk belajar menerima dan melepaskan dengan tenang.
+      </p>
+      <div class="colophon-stats">
+        <div class="colophon-stat">
+          <span class="colophon-stat__val">${state.book.entries.length}</span>
+          <span class="colophon-stat__lbl">Bab Kisah</span>
+        </div>
+        <div class="colophon-stat">
+          <span class="colophon-stat__val">${formatNumberId(totalWords)}</span>
+          <span class="colophon-stat__lbl">Kata Tertulis</span>
+        </div>
+        <div class="colophon-stat">
+          <span class="colophon-stat__val">${totalSketches}</span>
+          <span class="colophon-stat__lbl">Sketsa &amp; Foto</span>
+        </div>
+        <div class="colophon-stat">
+          <span class="colophon-stat__val">${totalSongs}</span>
+          <span class="colophon-stat__lbl">Lagu Pengiring</span>
+        </div>
+      </div>
+      <p class="colophon-dedication">
+        Terima kasih sudah membaca sampai lembaran ini. Di halaman sebelah kanan tersimpan intisari pelajaran dari seluruh perjalanan 2026.
+      </p>
+    `;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn-action btn-action--primary';
+    btn.textContent = 'Tulis Catatan Baru';
+    wrap.appendChild(btn);
+
+    return {
+      kind: 'colophon',
+      headChapter: 'Catatan Edisi',
+      headDate: 'Kolofon 2026',
+      entryId: null,
+      isEntryStart: false,
+      nodes: [wrap],
+    };
+  }
+
   function paginateSingleEntry(entry, maxHeight) {
     const blocks = parseEntryBlocks(entry);
     const pages = [];
 
     let currentNodes = [createEntryHeaderElement(entry)];
+    let currentTypes = ['entry-header'];
     let isFirstPageOfEntry = true;
     let lastWasSubheading = false;
     let lastWasQuoteLeadIn = false;
 
-    const pushCurrentPage = () => {
+    const pushCurrentPage = ({ trimTrailingHr = true } = {}) => {
+      if (trimTrailingHr) {
+        while (currentTypes.length > 0 && currentTypes[currentTypes.length - 1] === 'hr') {
+          currentNodes.pop();
+          currentTypes.pop();
+        }
+      }
+      if (currentNodes.length === 0) {
+        lastWasSubheading = false;
+        lastWasQuoteLeadIn = false;
+        return;
+      }
       pages.push({
         kind: 'entry',
         headChapter: entry.chapterTag || 'Catatan',
@@ -4403,9 +4473,11 @@
         entryId: entry.id,
         isEntryStart: isFirstPageOfEntry,
         nodes: currentNodes,
+        _blockTypes: currentTypes,
       });
       isFirstPageOfEntry = false;
       currentNodes = [];
+      currentTypes = [];
       lastWasSubheading = false;
       lastWasQuoteLeadIn = false;
     };
@@ -4413,6 +4485,13 @@
     let idx = 0;
     while (idx < blocks.length) {
       const block = blocks[idx];
+
+      // Never start a page with a horizontal rule
+      if (currentNodes.length === 0 && block.type === 'hr') {
+        idx += 1;
+        continue;
+      }
+
       const node = buildBlockNode(block);
 
       const candidate = [
@@ -4423,6 +4502,7 @@
 
       if (!overflows) {
         currentNodes.push(node);
+        currentTypes.push(block.type);
         lastWasSubheading = block.type === 'subheading';
         lastWasQuoteLeadIn =
           block.type === 'paragraph' && block.text.trim().endsWith(':');
@@ -4430,10 +4510,21 @@
         continue;
       }
 
+      // If a divider overflows, the page break already separates sections cleanly
+      if (block.type === 'hr') {
+        if (currentNodes.length > 0) {
+          pushCurrentPage();
+        }
+        idx += 1;
+        continue;
+      }
+
       if (lastWasSubheading && currentNodes.length > 1) {
         const orphanedSubheading = currentNodes.pop();
+        const orphanedType = currentTypes.pop();
         pushCurrentPage();
         currentNodes.push(orphanedSubheading);
+        currentTypes.push(orphanedType);
         lastWasSubheading = true;
         continue;
       }
@@ -4444,8 +4535,10 @@
         currentNodes.length > 1
       ) {
         const orphanedLeadIn = currentNodes.pop();
+        const orphanedType = currentTypes.pop();
         pushCurrentPage();
         currentNodes.push(orphanedLeadIn);
+        currentTypes.push(orphanedType);
         lastWasQuoteLeadIn = true;
         continue;
       }
@@ -4464,7 +4557,8 @@
           (currentNodes.length === 0 || fitText.split(/\s+/).length >= 12)
         ) {
           currentNodes.push(makeNode(fitText));
-          pushCurrentPage();
+          currentTypes.push(block.type);
+          pushCurrentPage({ trimTrailingHr: false });
           blocks[idx] = { type: block.type, text: restText };
           continue;
         }
@@ -4474,12 +4568,45 @@
         pushCurrentPage();
       } else {
         currentNodes.push(node);
+        currentTypes.push(block.type);
         idx += 1;
       }
     }
 
     if (currentNodes.length > 0) {
       pushCurrentPage();
+    }
+
+    // Fold any trailing sparse page that holds only hr / signature back onto the previous page
+    const substantiveTypes = new Set([
+      'entry-header',
+      'paragraph',
+      'quote',
+      'literary-quote',
+      'subheading',
+      'sketch',
+      'polaroid',
+      'epigraph',
+    ]);
+    while (pages.length >= 2) {
+      const last = pages[pages.length - 1];
+      const types = last._blockTypes || [];
+      const hasSubstance = types.some((t) => substantiveTypes.has(t));
+      if (hasSubstance) break;
+      const prev = pages[pages.length - 2];
+      last.nodes.forEach((n, i) => {
+        if (types[i] !== 'hr') {
+          prev.nodes.push(n);
+          prev._blockTypes = prev._blockTypes || [];
+          prev._blockTypes.push(types[i]);
+        }
+      });
+      pages.pop();
+    }
+
+    // Strip internal _blockTypes metadata
+    for (const p of pages) {
+      delete p._blockTypes;
     }
 
     return pages;
@@ -4942,6 +5069,14 @@
     }
 
     if (currentNodes.length > 0) {
+      // Never orphan the closing footer alone on its own page
+      if (currentNodes.length === 1 && currentNodes[0] === footer && pages.length > 0) {
+        const prevBox = pages[pages.length - 1].nodes[0];
+        const prevStanzas = prevBox.querySelectorAll('.poem-stanza');
+        if (prevStanzas.length >= 2) {
+          currentNodes.unshift(prevStanzas[prevStanzas.length - 1]);
+        }
+      }
       const box = document.createElement('article');
       box.className = 'poem-page';
       currentNodes.forEach((n) => box.appendChild(n));
@@ -5043,6 +5178,13 @@
     }
 
     if (currentNodes.length > 0) {
+      if (currentNodes.length === 1 && currentNodes[0] === footer && pages.length > 0) {
+        const prevFrame = pages[pages.length - 1].nodes[0].querySelector('.author-quotes-frame');
+        const prevParas = prevFrame ? prevFrame.querySelectorAll('.author-quotes-body-p') : [];
+        if (prevParas.length >= 2) {
+          currentNodes.unshift(prevParas[prevParas.length - 1]);
+        }
+      }
       flushPage(pages.length > 0);
     }
 
