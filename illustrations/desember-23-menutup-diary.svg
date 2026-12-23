@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#ffffff" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Dawn window horizon behind desk -->
+    <rect x="210" y="42" width="380" height="196" stroke="#6f675d" stroke-width="1.5" />
+    <line x1="400" y1="42" x2="400" y2="238" stroke="#8d8479" stroke-width="1.1" />
+    <!-- Gentle sunrise rays breaking over calm clouds -->
+    <path d="M352 194 A48 48 0 0 1 448 194" stroke="#4f483f" stroke-width="1.4" />
+    <line x1="400" y1="120" x2="400" y2="136" stroke="#7c7469" stroke-width="1.1" />
+    <line x1="348" y1="138" x2="360" y2="150" stroke="#8d8479" stroke-width="1" />
+    <line x1="452" y1="138" x2="440" y2="150" stroke="#8d8479" stroke-width="1" />
+    <line x1="316" y1="176" x2="334" y2="180" stroke="#9e958a" stroke-width="1" />
+    <line x1="484" y1="176" x2="466" y2="180" stroke="#9e958a" stroke-width="1" />
+    <path d="M222 196 Q290 186 356 196 Q400 202 444 196 Q510 184 578 196" stroke="#696157" stroke-width="1.2" />
+    <path d="M236 162 Q272 146 310 160 Q328 156 340 164" stroke="#9e958a" stroke-width="1" />
+    <path d="M472 152 Q504 138 538 152 Q554 148 566 158" stroke="#9e958a" stroke-width="1" />
+    <!-- Distant birds flying calmly into dawn -->
+    <path d="M294 114 Q302 106 310 114 Q318 106 326 114" stroke="#6c645a" stroke-width="1.1" />
+    <path d="M486 98 Q492 92 498 98 Q504 92 510 98" stroke="#7d756b" stroke-width="1" />
+
+    <!-- Desk surface edge -->
+    <line x1="100" y1="242" x2="700" y2="242" stroke="#302b26" stroke-width="1.8" />
+    <line x1="112" y1="250" x2="688" y2="250" stroke="#b6afa6" stroke-width="1" />
+
+    <!-- Small potted green sprout on windowsill left -->
+    <path d="M240 242 L245 212 L275 212 L280 242 Z" fill="#ffffff" stroke="#3b352f" stroke-width="1.5" />
+    <path d="M260 212 Q256 190 242 182 Q256 182 260 198" stroke="#3b352f" stroke-width="1.35" />
+    <path d="M260 206 Q268 186 282 180 Q272 194 260 202" stroke="#3b352f" stroke-width="1.35" />
+    <path d="M260 212 L260 176" stroke="#4f483f" stroke-width="1.1" />
+
+    <!-- Thick closed hardcover Diary 2026 resting peacefully center desk -->
+    <!-- Soft shadow -->
+    <path d="M254 360 L542 360 L562 346 L278 346 Z" fill="#efece6" stroke="none" />
+    <!-- Bottom page block -->
+    <path d="M276 332 L542 332 L542 350 L276 350 Z" fill="#fcfbfa" stroke="#3b352f" stroke-width="1.5" />
+    <line x1="286" y1="338" x2="536" y2="338" stroke="#a69e94" stroke-width="0.9" />
+    <line x1="286" y1="344" x2="536" y2="344" stroke="#a69e94" stroke-width="0.9" />
+    <!-- Spine rounded edge on left -->
+    <path d="M276 332 Q258 318 272 292 L292 262" stroke="#2f2a25" stroke-width="2" />
+    <path d="M276 350 Q254 334 268 302" stroke="#2f2a25" stroke-width="2" />
+    <!-- Top clothbound cover -->
+    <path d="M292 262 L526 262 L546 332 L276 332 Z" fill="#ffffff" stroke="#2c2722" stroke-width="2" />
+    <!-- Subtle inner double frame embossed on closed cover -->
+    <path d="M312 274 L512 274 L526 320 L298 320 Z" stroke="#6f675d" stroke-width="1.1" />
+    <path d="M372 294 L452 294" stroke="#7d756b" stroke-width="1.2" />
+    <path d="M392 304 L432 304" stroke="#9e958a" stroke-width="1" />
+    <!-- Bookmark ribbon peeking cleanly from bottom page edge -->
+    <path d="M476 350 L476 384 L486 374 L496 384 L496 350" fill="#f3f0ea" stroke="#3b352f" stroke-width="1.35" />
+
+    <!-- Calm hands gently resting on / closing the diary cover -->
+    <!-- Left hand -->
+    <path d="M180 398 C206 368 232 340 260 318 C276 306 296 294 316 288 C326 286 332 294 322 302 L302 316 C312 310 326 304 332 312 C336 318 326 326 314 332 C292 344 270 364 252 398" fill="#fefefe" stroke="#302b26" stroke-width="1.65" />
+    <!-- Right hand -->
+    <path d="M620 398 C596 366 568 338 540 316 C524 304 504 294 484 288 C474 286 468 294 478 302 L498 316 C488 310 474 304 468 312 C464 318 474 326 486 332 C508 344 530 364 548 398" fill="#fefefe" stroke="#302b26" stroke-width="1.65" />
+
+    <!-- Capped fountain pen laid horizontally beside book -->
+    <path d="M562 318 L664 318" stroke="#302b26" stroke-width="2" />
+    <path d="M562 325 L664 325" stroke="#302b26" stroke-width="1.5" />
+    <path d="M562 318 Q554 321.5 562 325" stroke="#302b26" stroke-width="1.4" />
+    <path d="M664 318 L674 321.5 L664 325" stroke="#302b26" stroke-width="1.4" />
+    <line x1="600" y1="318" x2="600" y2="325" stroke="#302b26" stroke-width="1.2" />
+
+    <!-- Tiny quiet stars fading into dawn sky -->
+    <path d="M262 72 L264 78 L270 80 L264 82 L262 88 L260 82 L254 80 L260 78 Z" stroke="#9e958a" stroke-width="0.9" />
+    <circle cx="536" cy="76" r="1.6" fill="#a89f94" stroke="none" />
+    <circle cx="344" cy="72" r="1.3" fill="#bcb5ab" stroke="none" />
+
+    <!-- Bottom calm desk hairline -->
+    <line x1="120" y1="400" x2="680" y2="400" stroke="#7c7469" stroke-width="1" stroke-dasharray="14 8" />
+  </g>
+</svg>

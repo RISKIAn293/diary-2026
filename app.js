@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v16';
+  const STORAGE_KEY = 'diary_2026_ebook_v17';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v16',
     'diary_2026_ebook_v15',
     'diary_2026_ebook_v14',
     'diary_2026_ebook_v13',
@@ -75,21 +76,22 @@
       'Dari seluruh bahagia dan sedih sepanjang tahun ini, aku mengambil satu pegangan untuk melangkah ke 2027: jangan pernah membenci kenangan yang pernah membuatmu tersenyum, dan jangan pernah membiarkan penyesalan berubah menjadi alasan untuk berhenti bertumbuh. Biarkan rasa yang belum sepenuhnya reda bersemayam tenang sampai waktu mengikhlaskannya, sementara aku terus membenahi diri agar suatu hari nanti menjadi pribadi yang lebih matang, lebih lembut, lebih rendah hati, dan jauh lebih siap menjaga kebahagiaan.',
       'Terima kasih, 2026—untuk setiap syukur yang memenuhi dada, setiap bahagia yang mengajarkan cara menikmati hidup, setiap sedih yang mendewasakan jiwa, dan setiap pelajaran yang membentukku menjadi manusia yang lebih kuat. Aku tidak menutup tahun ini dengan rasa kalah; aku menutupnya dengan hati yang penuh syukur, kepala yang tegak, dan keyakinan bahwa perjalanan terbaikku baru akan dimulai.',
     ],
-    signature: '— Riski · Terima kasih, 2026. Selamat datang, 2027.',
+    signature: '— Riski Ananda · Terima kasih, 2026. Selamat datang, 2027.',
   };
 
   const MOOD_ARC_POINTS = [
     { x: 20, y: 118, month: 'Jan', mood: 'Sunyi', label: 'Prolog · Datar & Sepi', entryId: 'pembuka-2026' },
-    { x: 52, y: 46, month: 'Mar', mood: 'Hangat', label: '29 Maret · Usia 21 & Tiga Kue', entryId: 'maret-ulang-tahun-2026' },
-    { x: 84, y: 102, month: 'Apr', mood: 'Berdamai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
-    { x: 116, y: 62, month: 'Agu', mood: 'Bersyukur', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
-    { x: 148, y: 30, month: 'Okt', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
-    { x: 180, y: 98, month: 'Jeda', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
-    { x: 212, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
-    { x: 244, y: 42, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
-    { x: 276, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
-    { x: 308, y: 112, month: '21 Des', mood: 'Senyap', label: '21 Des · Hangat Menjadi Diam', entryId: 'desember-21-senyap-2026' },
-    { x: 340, y: 86, month: '22 Des', mood: 'Melepaskan', label: '22 Des · Melepaskan & Janji Diri', entryId: 'desember-22-melepaskan-2026' },
+    { x: 49, y: 46, month: 'Mar', mood: 'Hangat', label: '29 Maret · Usia 21 & Tiga Kue', entryId: 'maret-ulang-tahun-2026' },
+    { x: 78, y: 102, month: 'Apr', mood: 'Berdamai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
+    { x: 107, y: 62, month: 'Agu', mood: 'Bersyukur', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
+    { x: 136, y: 30, month: 'Okt', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
+    { x: 165, y: 98, month: 'Jeda', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
+    { x: 194, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
+    { x: 223, y: 42, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
+    { x: 252, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
+    { x: 281, y: 112, month: '21 Des', mood: 'Senyap', label: '21 Des · Hangat Menjadi Diam', entryId: 'desember-21-senyap-2026' },
+    { x: 310, y: 92, month: '22 Des', mood: 'Melepaskan', label: '22 Des · Melepaskan & Janji Diri', entryId: 'desember-22-melepaskan-2026' },
+    { x: 340, y: 48, month: '23 Des', mood: 'Syukur', label: '23 Des · Penutup Resmi Diary 2026', entryId: 'desember-23-penutup-2026' },
   ];
 
   const MONTHS_ID = [
@@ -448,6 +450,7 @@
     'akhir-2026-kita-ke-sana': 'harapan',
     'desember-21-senyap-2026': 'rindu',
     'desember-22-melepaskan-2026': 'sunyi',
+    'desember-23-penutup-2026': 'harapan',
   };
 
   const CURATED_EMBED_TRACKS = [
@@ -513,6 +516,7 @@
     { id: 'akhir-2026-kita-ke-sana', label: 'Bab 13 · Akhir 2026 (Kita Ke Sana)' },
     { id: 'desember-21-senyap-2026', label: 'Bab 14 · 21 Des Senyap' },
     { id: 'desember-22-melepaskan-2026', label: 'Bab 15 · 22 Des Melepaskan' },
+    { id: 'desember-23-penutup-2026', label: 'Bab 16 · 23 Des Penutup Resmi' },
     { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
@@ -543,6 +547,17 @@
         'bertahan terluka',
         'sisa rasa',
         'the scientist',
+      ],
+      artists: [],
+    },
+    {
+      slot: 'desember-23-penutup-2026',
+      titles: [
+        'yang patah tumbuh',
+        'untungnya hidup harus tetap berjalan',
+        'diri',
+        'gonna live forever in me',
+        'everglow',
       ],
       artists: [],
     },
@@ -620,9 +635,6 @@
         'lihat kebunku',
         'taman bunga',
         'bahagia lagi',
-        'yang patah tumbuh',
-        'patah tumbuh',
-        'hilang berganti',
         'zona nyaman',
         'kota',
         'one summer',
@@ -2451,8 +2463,14 @@
       'pilihan yang terbaik',
       'hati hati di jalan',
       'let her go',
-      'gonna live forever in me',
       'back to december',
+    ],
+    'desember-23-penutup-2026': [
+      'yang patah tumbuh',
+      'untungnya hidup harus tetap berjalan',
+      'diri',
+      'gonna live forever in me',
+      'everglow',
     ],
     'puisi-penutup': ['masa indah lainnnya', 'masa ini nanti'],
   };
@@ -2486,7 +2504,9 @@
   function pickTracksForSlot(slotId) {
     let chain;
     if (slotId === 'puisi-penutup') {
-      chain = ['puisi-penutup', 'desember-22-melepaskan-2026', 'akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
+      chain = ['puisi-penutup', 'desember-23-penutup-2026', 'desember-22-melepaskan-2026', 'akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
+    } else if (slotId === 'desember-23-penutup-2026') {
+      chain = ['desember-23-penutup-2026', 'desember-22-melepaskan-2026', 'akhir-2026-kita-ke-sana', 'umum'];
     } else if (slotId === 'desember-22-melepaskan-2026') {
       chain = ['desember-22-melepaskan-2026', 'desember-21-senyap-2026', 'april-2026', 'umum'];
     } else if (slotId === 'desember-21-senyap-2026') {
@@ -3062,6 +3082,7 @@
     'akhir-2026-kita-ke-sana': 'Akhir 2026',
     'desember-21-senyap-2026': '21 Des',
     'desember-22-melepaskan-2026': '22 Des',
+    'desember-23-penutup-2026': '23 Des',
     'puisi-penutup': 'Puisi Penutup',
     umum: 'Umum',
   };
@@ -4698,6 +4719,12 @@
       title: 'Melepaskan Permata & Janji Abadi',
       sub: 'Akhir fase cinta masa remaja & tekad memperbaiki diri',
       entryId: 'desember-22-melepaskan-2026',
+    },
+    {
+      period: '23 Desember',
+      title: 'Penutup Resmi Diary 2026',
+      sub: 'Syukur, KSE Aksantara & Abhyudaya, Naila & langkah ke 2027',
+      entryId: 'desember-23-penutup-2026',
     },
   ];
 
@@ -7005,7 +7032,8 @@
       slot === 'desember-20-2026' ||
       slot === 'orang-terindah-2026' ||
       slot === 'akhir-2026-kita-ke-sana' ||
-      slot === 'desember-22-melepaskan-2026'
+      slot === 'desember-22-melepaskan-2026' ||
+      slot === 'desember-23-penutup-2026'
     ) {
       return 'stars';
     }
@@ -7042,7 +7070,8 @@
     if (
       slot === 'desember-2026' ||
       slot === 'desember-20-2026' ||
-      slot === 'desember-22-melepaskan-2026'
+      slot === 'desember-22-melepaskan-2026' ||
+      slot === 'desember-23-penutup-2026'
     ) {
       return 'desember';
     }

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#ffffff" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle soft desk shadow beneath book and envelope -->
+    <path d="M138 352 Q400 374 662 350" stroke="#cfc9bf" stroke-width="2" />
+    <line x1="168" y1="364" x2="628" y2="364" stroke="#e2ddd5" stroke-width="1.2" />
+
+    <!-- Open Vintage Hardcover Diary Book -->
+    <path d="M142 152 Q264 128 386 154 L386 336 Q264 314 142 338 Z" fill="#fefefe" stroke="#302b26" stroke-width="1.9" />
+    <path d="M386 154 Q508 128 630 152 L630 338 Q508 314 386 336 Z" fill="#fcfbfa" stroke="#302b26" stroke-width="1.9" />
+    <!-- Hardcover outer edges -->
+    <path d="M130 162 L130 348 Q264 328 386 346 Q508 328 642 348 L642 162" stroke="#4f483f" stroke-width="1.5" />
+    <path d="M142 338 L130 348 M630 338 L642 348" stroke="#4f483f" stroke-width="1.3" />
+    <!-- Center spine shadow -->
+    <line x1="386" y1="154" x2="386" y2="346" stroke="#3b352f" stroke-width="1.6" />
+    <path d="M376 154 L376 336 M396 154 L396 336" stroke="#c8c2b8" stroke-width="1" />
+
+    <!-- Soft handwritten-style lines on left page -->
+    <path d="M178 184 Q246 174 344 184" stroke="#aba298" stroke-width="1.1" />
+    <path d="M178 202 Q256 194 340 202" stroke="#b9b1a7" stroke-width="1" />
+    <path d="M178 220 Q238 214 334 220" stroke="#aba298" stroke-width="1.1" />
+    <path d="M178 238 Q264 230 346 238" stroke="#b9b1a7" stroke-width="1" />
+    <path d="M178 256 Q230 250 318 256" stroke="#aba298" stroke-width="1" />
+    <path d="M178 282 Q242 276 332 282" stroke="#c2bbb1" stroke-width="1" />
+    <path d="M178 300 Q220 296 296 300" stroke="#c2bbb1" stroke-width="1" />
+
+    <!-- Bookmark ribbon draping gracefully over bottom of spine -->
+    <path d="M386 154 C392 224 380 286 382 362 C382 374 374 386 368 394 L382 384 L394 396 C398 380 398 360 396 346 C394 282 400 220 390 154" fill="#f3f0ea" stroke="#453f37" stroke-width="1.35" />
+
+    <!-- Delicate dried flower stem resting across the right page -->
+    <path d="M436 308 C468 272 504 224 544 176" stroke="#36302a" stroke-width="1.6" />
+    <path d="M484 252 C464 244 454 232 456 222 C468 224 478 238 484 252 Z" fill="#f8f6f2" stroke="#4f483f" stroke-width="1.15" />
+    <path d="M506 224 C526 220 538 208 538 196 C524 198 512 210 506 224 Z" fill="#f8f6f2" stroke="#4f483f" stroke-width="1.15" />
+    <path d="M466 274 C448 270 438 258 440 248 C452 252 462 262 466 274 Z" fill="#f8f6f2" stroke="#5e564d" stroke-width="1.1" />
+    <!-- Dried flower petals -->
+    <path d="M544 176 C532 158 538 136 550 138 C560 140 560 162 544 176 Z" fill="#ffffff" stroke="#302b26" stroke-width="1.4" />
+    <path d="M544 176 C552 156 572 142 578 154 C584 166 566 178 544 176 Z" fill="#ffffff" stroke="#302b26" stroke-width="1.4" />
+    <path d="M544 176 C526 164 512 148 522 140 C532 132 544 154 544 176 Z" fill="#faf9f6" stroke="#464038" stroke-width="1.25" />
+    <path d="M544 176 C558 172 576 176 574 186 C570 194 552 186 544 176 Z" fill="#faf9f6" stroke="#464038" stroke-width="1.2" />
+    <circle cx="546" cy="170" r="3" fill="#5b544c" stroke="none" />
+
+    <!-- Subtle ribbon-tied sealed letter envelope resting beside lower right -->
+    <g transform="translate(506, 286) rotate(-7)">
+      <rect x="0" y="0" width="156" height="96" rx="3" fill="#ffffff" stroke="#302b26" stroke-width="1.65" />
+      <path d="M0 0 L78 56 L156 0" stroke="#4f483f" stroke-width="1.3" />
+      <path d="M0 96 L58 46 M156 96 L98 46" stroke="#8c8479" stroke-width="0.95" />
+      <!-- Horizontal thin ribbon band -->
+      <line x1="0" y1="48" x2="156" y2="48" stroke="#625a50" stroke-width="1.2" />
+      <!-- Wax seal circle -->
+      <circle cx="78" cy="52" r="13" fill="#f4f1ec" stroke="#302b26" stroke-width="1.4" />
+      <circle cx="78" cy="52" r="8.5" stroke="#6f675d" stroke-width="0.9" stroke-dasharray="2 2" />
+    </g>
+
+    <!-- Classic fountain pen resting calmly at lower left -->
+    <g transform="translate(154, 344) rotate(-8)">
+      <path d="M0 6 L124 2 L152 6 L124 10 L0 6 Z" fill="#ffffff" stroke="#302b26" stroke-width="1.5" />
+      <line x1="22" y1="5" x2="22" y2="7" stroke="#302b26" stroke-width="1.2" />
+      <path d="M124 2 L124 10" stroke="#302b26" stroke-width="1.2" />
+      <path d="M108 3 L108 9" stroke="#625a50" stroke-width="1" />
+      <path d="M14 5 L56 1" stroke="#4f483f" stroke-width="1" />
+    </g>
+
+    <!-- Tiny floating botanical sparkles / gratitude motes -->
+    <path d="M402 100 L405 110 L415 113 L405 116 L402 126 L399 116 L389 113 L399 110 Z" stroke="#7c7469" stroke-width="1" />
+    <circle cx="290" cy="108" r="1.8" fill="#9e958a" stroke="none" />
+    <circle cx="512" cy="96" r="1.6" fill="#9e958a" stroke="none" />
+    <circle cx="622" cy="128" r="1.4" fill="#b4aca2" stroke="none" />
+  </g>
+</svg>

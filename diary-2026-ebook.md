@@ -1824,3 +1824,304 @@ Dan ketika pada akhirnya sebuah kisah harus berhenti—bahkan ketika kamu masih 
 Sebab pada akhirnya, tahun yang baik bukanlah tahun yang steril dari patah hati dan perpisahan—melainkan tahun yang membuatmu selesai sebagai manusia yang lebih jujur, lebih rendah hati, lebih dewasa, dan lebih siap menjaga kebahagiaan apa pun yang kelak dituliskan takdir di hadapanmu.
 
 *— Riski · Diary 2026*
+
+---
+
+## 23 DESEMBER 2026 — PAGI SETELAH SEMUANYA USAI, DAN PENUTUP RESMI DIARY 2026
+
+*23 Desember 2026 · Penutup Resmi Diary 2026 · Suasana: Bersyukur*
+
+> "Ada pertemuan yang hadir hanya sekejap, namun cahaya dan pelajarannya cukup terang untuk menemani kita berjalan lebih dewasa selama bertahun-tahun setelahnya."
+> — Riski Ananda, *Epilog Diary 2026*
+
+Tepat di tanggal **23 Desember 2026**, aku terbangun dari tidur yang tidak benar-benar terasa mengistirahatkan.
+
+Tidak ada getaran halus di dalam dada yang biasanya muncul paling dulu sebelum mataku terbuka penuh. Tidak ada dorongan kecil untuk segera meraih ponsel dengan senyum tipis sambil menunggu satu sapaan pagi yang sederhana. Pagi ini hadir dengan ritme yang terasa asing—terlalu tenang, terlalu rapi, dan sedikit terlalu sunyi untuk ukuran seseorang yang baru kemarin merasakan hangat yang begitu nyata.
+
+Aku hanya duduk sejenak di tepi ranjang, membiarkan cahaya pagi yang pucat merambat pelan melalui celah tirai jendela. Udara kamar terasa biasa saja, suara di luar rumah berjalan seperti hari-hari sebelumnya, kendaraan tetap melintas, dunia tetap berputar tanpa sedikit pun memperlambat langkahnya untuk memberi tahu bahwa ada satu babak penting dalam hidupku yang baru saja selesai semalam.
+
+Barangkali itulah salah satu kenyataan paling jujur yang baru benar-benar kupahami pagi ini: ketika sebuah kisah di dalam hidup kita berakhir, dunia tidak pernah ikut berhenti. Pagi tetap datang tepat waktu. Tanggung jawab tetap menunggu untuk dikerjakan. Nama kita tetap dipanggil untuk menjalani peran-peran yang seharusnya. Dan tubuh yang terasa kurang bersemangat ini tetap harus belajar berdiri, membuka jendela, membasuh wajah, lalu kembali berjalan pelan.
+
+Hari ini aku bangun tanpa semangat sebesar kemarin ketika semuanya masih terasa bersama. Aku tidak ingin membohongi diriku sendiri dengan pura-pura baik-baik saja seolah tidak pernah terjadi apa-apa. Di halaman-halaman terakhir *Diary 2026* ini, aku ingin tetap setia pada kebiasaan paling penting yang kupelajari sepanjang tahun: menjadi jujur—bahkan ketika kejujuran itu terasa agak perih untuk dibaca kembali.
+
+Ya, rasanya masih berat. Ada bagian kecil di dalam dadaku yang belum sepenuhnya terbiasa menyebut kenangan-kenangan hangat itu dalam bentuk lampau. Ada refleks yang masih sering keliru, seolah tangan masih bisa memutar ulang hari, memperbaiki satu kekeliruan kecil, mendengarkan satu peringatan lebih sungguh-sungguh, atau menahan satu sore agar tidak terburu-buru berubah menjadi perpisahan.
+
+Namun, seberapa pun lelahnya pagi ini, aku tetap harus menerima semua kejadian dan takdir yang telah dituliskan untuk hidupku di tahun 2026.
+
+![Sketsa jendela pagi yang terbuka tenang dengan cahaya tipis, cangkir hangat, dan kamar hening pada 23 Desember 2026](illustrations/desember-23-pagi-sunyi.svg)
+
+Penerimaan bukan berarti rasa sedih langsung hilang begitu matahari naik lebih tinggi. Penerimaan bukan pula berarti aku sudah melupakan setiap tawa, setiap perhatian, setiap langkah kecil yang pernah membuat bulan-bulan terakhir terasa jauh lebih hidup. Bagiku, menerima takdir di pagi 23 Desember ini adalah keberanian yang sangat sederhana: mengakui bahwa segala yang terjadi memang sudah menjadi bagian dari ceritaku, berhenti melawan kenyataan yang sudah selesai diputuskan, lalu pelan-pelan belajar menata napas agar esok tetap bisa kulalui dengan baik.
+
+> "Di tengah musim dingin yang paling sunyi, akhirnya kutemukan bahwa di dalam diriku terdapat musim panas yang tak terkalahkan."
+> — Albert Camus, *Return to Tipasa*
+
+Aku ingin mengingat kutipan itu setiap kali bangun di pagi-pagi berikutnya dan merasa langkahku masih agak berat. Bahwa kehilangan satu musim hangat bukan berarti seluruh kemampuan kita untuk bertumbuh ikut membeku. Ada kekuatan kecil yang diam-diam disimpan Tuhan di dalam setiap manusia—kekuatan yang sering kali baru kita sadari justru ketika kita tidak punya pilihan lain selain bangkit dan melangkah lagi.
+
+### BANGKIT DI TENGAH PERASAAN YANG BELUM SELESAI
+
+Ada satu kalimat yang sejak subuh tadi terus berputar pelan di kepalaku: *bagaimana caranya menjalani hari dengan baik, ketika hati masih menyimpan perasaan yang belum tahu kapan akan benar-benar rela dilepaskan dengan ikhlas?*
+
+Dulu aku mengira seseorang baru boleh melangkah maju setelah seluruh lukanya benar-benar kering. Aku mengira kita harus menunggu sampai tidak lagi merindukan, tidak lagi mengingat tanggal-tanggal kecil, dan tidak lagi tersenyum getir setiap kali melewati tempat-tempat yang pernah menyimpan cerita.
+
+Ternyata hidup tidak pernah bekerja seperti tombol sakelar yang bisa dimatikan dalam satu malam.
+
+Beberapa perasaan memang membutuhkan waktu yang jauh lebih panjang daripada panjangnya kisah itu sendiri. Kita tetap boleh bangun, belajar, bekerja, tertawa bersama teman, membantu keluarga, beribadah dengan tenang, dan memperbaiki diri—sembari di sudut paling dalam dada kita masih ada sepotong rasa yang sedang dirawat pelan-pelan oleh waktu. Kita tidak sedang gagal hanya karena hari ini belum sepenuhnya ikhlas. Kita hanya sedang menjadi manusia yang pernah menyayangi dengan sungguh-sungguh.
+
+Aku tidak lagi ingin terburu-buru memaksa hatiku melupakan. Aku hanya ingin memastikan satu hal: perasaan itu tidak boleh berubah menjadi alasan bagiku untuk berhenti hidup dengan baik. Ia tidak boleh membuatku menjadi pribadi yang tertutup, getir, penuh amarah, atau menyalahkan takdir setiap kali teringat apa yang sudah usai.
+
+Justru sebaliknya—aku ingin membawa rasa ini sebagai pengingat yang lembut untuk terus menjadi lebih baik. Setiap kali aku merasa tidak bersemangat seperti pagi ini, aku akan kembali mengingatkan diriku bahwa **diam terlalu lama tidak akan memperbaiki apa pun**. Menyerah pada rasa sedih tidak akan pernah menghormati kisah indah yang pernah kulalui. Cara paling terhormat untuk mengenang seseorang yang pernah begitu berarti dalam hidup kita adalah dengan memastikan bahwa selepas kepergiannya, kita bertumbuh menjadi pribadi yang lebih matang, lebih tenang, lebih peka, dan lebih layak untuk masa depan yang baik.
+
+Hari ini aku belajar berjalan dengan hati yang belum seratus persen utuh, namun dengan niat yang jauh lebih jelas. Aku tidak tahu tanggal berapa nanti perasaan ini akan benar-benar rela kulepaskan tanpa sedikit pun rasa mengganjal. Mungkin beberapa pekan lagi. Mungkin beberapa bulan lagi. Mungkin butuh pergantian musim yang lebih panjang. Tidak apa-apa. Aku tidak akan mengejar waktu untuk menyuruhku cepat lupa. Aku cukup berjanji pada diriku sendiri bahwa sambil menunggu hari ikhlas itu tiba, aku akan tetap bangun setiap pagi, merawat diriku sendiri, menuntaskan tanggung jawabku, dan menjalani hari-hariku dengan sebaik mungkin—bahkan lebih baik dari hari-hari kemarin.
+
+### MENOLEH SEKALI LAGI: SATU TAHUN YANG MENDEWASAKAN
+
+Sebelum aku benar-benar menutup buku tebal ini, izinkan aku duduk sebentar lebih lama di halaman ini dan menoleh ke belakang—bukan untuk membuka luka lama, melainkan untuk memandang seluruh tahun 2026 sebagai satu lukisan utuh yang akhirnya selesai dikerjakan oleh waktu.
+
+Sungguh tidak mudah mempercayai bahwa seluruh halaman dalam buku ini terjadi hanya dalam satu putaran dua belas bulan.
+
+Ketika aku mengingat **Januari hingga awal Maret**, aku seperti sedang menatap potret diriku sendiri yang terasa begitu jauh. Di awal tahun itu, hari-hari berjalan datar. Banyak hal terasa biasa saja, bahkan cenderung hambar. Aku sempat merasa hanya menjadi figuran di dalam cerita yang terus bergerak cepat di sekelilingku. Aku belum tahu kejutan seperti apa yang sedang disiapkan 2026. Aku belum tahu berapa banyak tawa, tangisan, pelajaran, dan nama baik yang akan singgah di sepanjang kalender.
+
+Lalu **29 Maret 2026** hadir seperti pelukan panjang di tengah keramaian Idulfitri. Di usia dua puluh satu tahun, untuk pertama kalinya ulang tahunku terasa begitu ramai dirayakan bukan hanya oleh kedua orang tua, tetapi juga oleh abang, kakak ipar, dan keponakan-keponakanku yang bahkan sudah menyiapkan kejutan sejak 26 Maret lalu kembali merayakannya di hari kelahiranku—hingga keluarga kecilku di Divisi MC KSE pun ikut menghadirkan kue ketiga dan doa-doa tulus. Hari itu mengajariku satu hal yang sering kali luput kusadari: ternyata aku dikelilingi oleh begitu banyak kasih sayang, bahkan sebelum aku sempat memintanya.
+
+Bulan **April** menjadi jeda yang jujur untuk berdamai dengan diri sendiri. Di sana aku belajar meletakkan beban pikiran yang tidak perlu terus kupikul, berhenti menggantungkan ketenangan pada hal-hal di luar kendaliku, dan mulai menata ulang arah langkah dengan kepala yang jauh lebih jernih. April tidak berjalan dengan gegap gempita, tetapi justru di ketenangan itulah fondasi diriku yang baru mulai terbentuk.
+
+Ketika **Agustus** tiba, aku kembali menemukan irama yang penuh warna di dalam rumah kedua yang selalu ramah: keluarga besar KSE UINSU. Di antara rapat, kegiatan, tugas, dan kebersamaan, aku belajar kembali bahwa tumbuh bukan hanya tentang seberapa tinggi nilai atau seberapa rapi rencana kita seorang diri, melainkan tentang bagaimana kita hadir, berkontribusi, saling membantu, dan menjadi manfaat bagi orang-orang di sekitar kita.
+
+Lalu datanglah musim yang membuat seluruh halaman diary ini berdetak jauh lebih kencang: **Oktober hingga Desember**.
+
+Oktober membawa kehangatan yang sama sekali tidak pernah kurencanakan—pandangan pertama yang terasa tenang di ruang rapat PKSE, obrolan sederhana yang tumbuh menjadi nyaman, sambungan telepon malam yang meredakan lelah, layar bioskop yang sempat membuatku sedikit salah tingkah, hingga semangkuk bakso hangat yang diam-diam kusempatkan tinggal abadi di ingatan. Bahkan ketika sebuah jeda sempat hadir di antara kami, bulan itu tetap mengajariku cara menghormati perasaan seseorang tanpa paksaan, cara menjaga batas secara terhormat, dan cara mendoakan dari jauh tanpa mengharapkan balasan.
+
+Kemudian **Desember** tiba dengan seluruh pasang surutnya yang luar biasa dramatis. Pada sore menjelang magrib **1 Desember**, dua baris pesan singkat datang mengetuk pintu harapan yang kukira hampir tertutup. Lima hari setelahnya, pada **6 Desember 2026**, sebuah perjalanan sederhana namun tak terlupakan berlangsung: kegiatan KSE, buket bunga pertama yang ternyata terlalu besar untuk kusembunyikan, film *3726 MDPL*, dan dua cangkir kopi di sebuah kedai sore ketika keberanianku akhirnya dijawab dengan dua kata yang membuat dadaku terasa seperti menemukan pelabuhan: *aku diterima*.
+
+Selama hari-hari singkat selepas itu, aku merasa telah menemukan seseorang yang ingin kuceritakan kepada seluruh lembaran masa depan. Aku menulis dengan penuh rasa syukur tentang wajahnya, senyumnya, kebaikan hatinya, dan doaku agar takdir mengizinkan kebersamaan itu bertahan lebih lama.
+
+Namun sebagaimana sebuah laut yang tidak selamanya tenang, Desember juga menyimpan ombak paling besar yang akhirnya membentukku menjadi manusia yang berbeda hari ini.
+
+Pada malam **20 Desember**, sebuah kekeliruan kecil dalam menyebut hari dan tanggal membuka mataku bahwa dalam sebuah hubungan, hal-hal yang mungkin terlihat sederhana bagiku ternyata bisa memiliki arti yang teramat besar di hati orang lain. Malam itu aku belajar untuk tidak hanya menjaga momen besar, tetapi juga memberi perhatian penuh pada detail kecil—dan belajar bahwa menyayangi terkadang berarti menghargai ruang ketika seseorang sedang membutuhkannya.
+
+Sehari setelahnya, **21 Desember**, kehangatan yang selama ini begitu nyaman perlahan berubah menjadi senyap. Kabar-kabar yang kutunggu tidak lagi hadir seperti kemarin. Di dalam diam yang dingin itu, aku dipaksa berdiri di depan cermin paling jujur dan mengakui segala kelalaianku sendiri—peringatan-peringatan yang sempat kuanggap lewat, sikap yang belum cukup matang, dan kesalahan yang tidak sempat kutebus sebelum jarak terlanjur membesar.
+
+Dan tepat pada **22 Desember 2026**, kisah singkat yang begitu kunantikan itu resmi usai. Aku terpaksa membuka tangan dan melepaskan seseorang yang kupandang bak permata indah—bukan karena perasaanku berkurang, bukan pula karena aku berhenti peduli, melainkan karena menghargai keputusannya juga merupakan bagian dari cinta yang sebenarnya. Di sanalah aku menutup fase cinta masa remajaku dengan hormat, dengan penyesalan yang kujadikan tugas memperbaiki diri, dan dengan rasa syukur yang tak pernah kupadamkan.
+
+Hingga akhirnya hari ini, **23 Desember 2026**, aku terbangun di halaman terakhir perjalanan panjang itu.
+
+Bila aku menjumlahkan seluruh rasa dari Januari hingga hari ini—datar, hangat, damai, bersemangat, salah tingkah, gugup, bahagia, kecewa, sunyi, sedih, hingga belajar ikhlas—sungguh tidak ada satu pun bab yang sia-sia. Semua rasa itu ternyata sedang bekerja sama menyusun satu hal besar: **kedewasaan Riski Ananda**.
+
+> "Kita tidak selalu bisa memilih badai mana yang menghampiri hidup kita, tetapi kita selalu punya hak untuk memilih manusia seperti apa kita keluar dari badai itu."
+> — Viktor E. Frankl, *refleksi dari Man's Search for Meaning*
+
+Jika dulu aku mengira tahun yang berhasil adalah tahun yang berjalan mulus tanpa satu pun air mata, kini di penghujung 2026 aku tahu jawabannya berbeda. Tahun yang benar-benar berhasil adalah tahun yang berani mengujimu, melunakkan egomu, mengajari dirimu meminta maaf tanpa membela diri, menunjukkan siapa yang tulus tinggal saat cuaca berubah, dan mengakhiri Desember dengan dirimu yang jauh lebih sadar, lebih jujur, dan lebih kuat daripada dirimu pada pagi 1 Januari lalu.
+
+### PELAJARAN-PELAJARAN YANG TIDAK DIAJARKAN BANGKU KULIAH
+
+Sepanjang 2026, ada begitu banyak pelajaran yang masuk bukan lewat buku teks, melainkan lewat pertemuan, tawa, kesalahpahaman, dan kehilangan. Aku ingin menuliskannya dengan rapi di sini agar kelak, ketika aku kembali membaca diary ini beberapa tahun mendatang, aku tidak pernah melupakan harga dari setiap kebijaksanaan kecil yang kudapatkan tahun ini.
+
+**Pertama, belajarlah bahwa niat baik saja tidak pernah cukup jika tidak diwujudkan lewat kepekaan dan tindakan nyata.** Sepanjang Desember aku menyadari satu kebenaran yang pahit namun sangat menyelamatkan: memiliki perasaan yang tulus di dalam dada tidak otomatis membuat seseorang merasa aman dan dihargai jika kita lalai pada hal-hal kecil yang berarti baginya. Kata *sayang* perlu ditemani oleh telinga yang sungguh-sungguh mendengar, ingatan yang mau mencatat hal-hal penting, serta kemauan untuk berubah *sebelum* peringatan terakhir berubah menjadi perpisahan.
+
+**Kedua, belajarlah bahwa mengakui kesalahan dengan rendah hati adalah awal dari semua perbaikan.** Tidak mudah menelan gengsi dan berkata *“iya, ini memang salahku.”* Jauh lebih menggoda untuk menyalahkan keadaan, ketidakcocokan waktu, atau hal-hal lain di luar kendali kita. Tetapi hanya orang yang berani mengakui kelalaiannya secara utuh yang kelak benar-benar sanggup tumbuh melampaui kesalahannya.
+
+**Ketiga, belajarlah bahwa mencintai dengan dewasa tidak selalu berbentuk memiliki.** Ada masa ketika cinta hadir sebagai genggaman yang erat, namun ada pula masa ketika cinta diuji melalui keberanian membuka tangan dan mendoakan dari jauh. Melepaskan seseorang dengan penuh hormat—tanpa amarah, tanpa kata-kata buruk, tanpa merendahkan cerita indah yang pernah terjadi—adalah bentuk penghormatan tertinggi baik bagi dirinya maupun bagi dirimu sendiri.
+
+**Keempat, belajarlah menghargai setiap orang selagi mereka masih berada di sampingmu.** Tidak semua percakapan bisa diulang esok hari. Tidak semua senyum akan tetap tersedia di meja yang sama bulan depan. Tidak semua kebersamaan diberi durasi sepanjang yang kita harapkan. Karena itulah, hadir sepenuhnya saat kita sedang bersama keluarga, sahabat, rekan organisasi, maupun seseorang yang kita sayangi adalah hadiah paling sederhana sekaligus paling mahal yang bisa kita berikan.
+
+**Kelima, belajarlah bahwa jatuh dan sedih tidak mengurangi nilai hidupmu.** Menangis bukan tanda lemah. Merasa tidak bersemangat di pagi seperti 23 Desember bukan bukti bahwa kamu gagal. Itu hanya tanda bahwa hatimu masih hidup, masih bisa merasakan dengan dalam, dan masih mampu membedakan mana kenangan yang benar-benar berharga. Yang menentukan masa depanmu bukanlah apakah kamu sempat terjatuh di Desember ini, melainkan apakah kamu tetap memilih berdiri dan berjalan lagi setelahnya.
+
+**Keenam, belajarlah menjadi tokoh utama yang bertanggung jawab atas masa depanmu sendiri.** Jangan lagi mengecilkan dirimu di dalam cerita orang lain. Rawat tubuhmu, jaga ibadahmu, hormati orang tuamu, selesaikan studimu dengan sungguh-sungguh, bangun karya yang bermanfaat, dan jadilah pribadi yang membawa ketenangan ke mana pun langkahmu pergi.
+
+> "Jangan bersedih terlalu lama karena bunga yang layu di musim gugur; perhatikanlah akar yang diam-diam tetap tumbuh lebih dalam di bawah tanah, menyiapkan musim semi yang jauh lebih kokoh."
+> — Rainer Maria Rilke, *refleksi puitis*
+
+Setiap pelajaran di atas kudapatkan dengan cara yang tidak selalu nyaman. Namun jika hari ini ada seseorang yang bertanya apakah aku menyesali seluruh perjalanan tahun 2026 ini, jawabanku tegas: **aku tidak menyesali satu pun pertemuan dan pelajarannya.** Aku hanya menyesali bagian-bagian di mana aku belum cukup baik menjaganya—dan penyesalan itu kini kuubah menjadi bahan bakar paling jernih untuk memperbaiki diriku di tahun-tahun yang akan datang.
+
+### TERIMA KASIH UNTUK PARA SAKSI DAN AKTOR DI TAHUN 2026
+
+Satu buku tidak pernah ditulis oleh satu orang sendirian. Meskipun namaku yang tertera di sampul *Diary 2026* ini, sesungguhnya setiap bab, setiap senyum, setiap keberanian untuk bangkit, dan setiap doa yang menguatkan langkahku hadir berkat begitu banyak kerabat, keluarga, dan rekan yang bersedia menjadi saksi sekaligus aktor di dalam perjalanan hidupku sepanjang tahun ini.
+
+Pertama dan yang paling utama, **terima kasih sebesar-besarnya kepada kedua orang tuaku.**
+
+Di tengah segala kesibukan hidupku di luar rumah, di antara tawa dan kesedihan yang tidak selalu sempat kuceritakan seluruhnya kepada kalian, kalian tetap menjadi fondasi paling kokoh tempat seluruh langkahku berpijak. Terima kasih atas doa-doa diam yang tidak pernah putus kalian langitkan untukku—doa yang barangkali menjadi alasan paling besar mengapa aku tetap diberi kesehatan, tetap dipertemukan dengan orang-orang baik, tetap kuat saat menghadapi kekecewaan, dan tetap bisa menutup tahun ini dengan kepala tegak.
+
+Terima kasih kepada **abangku, kakak ipar, dan seluruh keponakanku tercinta.** Kalian adalah pengingat paling nyata bahwa pulang selalu memiliki rasa yang hangat. Aku tidak akan pernah melupakan keramaian Idulfitri dan kejutan ulang tahunku yang ke-21 pada Maret kemarin—dua kali dirayakan penuh tawa bersama kalian adalah kenangan keluarga yang akan selalu kusimpan rapat di hati. Terima kasih telah selalu hadir, menjadi bagian dari proses pendewasaanku, dan memberi warna ceria di sela-sela keseriusan hidupku.
+
+Terima kasih kepada **teman-teman kuliahku** yang telah berjalan berdampingan melewati kelas, tugas, diskusi panjang, candaan sederhana di sela jadwal padat, dan segala dinamika kehidupan mahasiswa sepanjang 2026. Terima kasih kepada **seluruh teman-temanku di luar kampus**—teman lama, rekan seperjuangan, kerabat, dan setiap orang baik yang tidak dapat kusebutkan namanya satu per satu di dalam halaman ini. Meskipun mungkin tidak setiap nama tertulis tebal di daftar isi, percayalah bahwa setiap sapaan, setiap obrolan ringan, setiap bantuan kecil, dan setiap tawa yang kalian bagikan sepanjang tahun ini telah mengambil peran penting dalam membentukku sampai di titik ini.
+
+### UNTUK RUMAH KEDUA: KSE UINSU — KABINET AKSANTARA DAN ABHYUDAYA
+
+Ada satu tempat istimewa yang tidak mungkin tidak kutuliskan secara khusus di halaman penutup *Diary 2026* ini. Sebuah ruang bertumbuh yang sejak lama bukan lagi sekadar organisasi bagiku, melainkan benar-benar terasa seperti **rumah kedua dan keluarga di luar rumah**: **KSE UINSU.**
+
+Terima kasih yang sebesar-besarnya kepada seluruh orang baik di **Kabinet Aksantara** dan **Kabinet Abhyudaya**.
+
+![Sketsa kebersamaan hangat mahasiswa di bawah naungan pepohonan kampus, mengenang keluarga besar KSE UINSU Kabinet Aksantara dan Abhyudaya](illustrations/desember-23-aksantara-abhyudaya.svg)
+
+Dari dua kabinet inilah aku menyaksikan dan merasakan langsung begitu banyak perjalanan luar biasa sepanjang 2026. Bersama **Kabinet Aksantara**, aku belajar banyak tentang langkah awal, kerja sama, dinamika kepengurusan, ketekunan menjalankan program, serta bagaimana sekumpulan mahasiswa dari latar belakang yang berbeda bisa saling menopang demi menghadirkan kebermanfaatan yang nyata.
+
+Dan bersama **Kabinet Abhyudaya**, aku kembali diingatkan bahwa api semangat selalu bisa dinyalakan kembali ketika kita dikelilingi oleh orang-orang yang tulus berjalan ke arah yang sama. Terima kasih untuk setiap rapat yang panjang namun penuh tawa, setiap momen lelah yang berubah menjadi cerita lucu setelah acara selesai, setiap proyek yang menguji kesabaran, setiap kejutan hangat dari kawan-kawan Divisi MC saat ulang tahunku di usia 21, dan setiap bahu yang siap menguatkan tanpa pernah banyak bertanya.
+
+Di antara dinding ruang pertemuan, di tangga tempat kami berfoto bersama, di halaman kampus yang teduh, hingga di tengah riuh kegiatan sosial dan pengabdian—kalian bukan hanya menjadi rekan kerja organisasi. Kalian telah menjadi saksi tumbuh kembangku sepanjang tahun 2026. Kalian menyaksikan aku tertawa lepas, menyaksikan aku sibuk dan lelah, menyaksikan aku belajar memimpin dan mendengarkan, dan secara tidak langsung ikut menjaga langkahku agar tidak pernah berjalan terlalu jauh sendirian.
+
+> "Orang-orang yang kita temui dalam perjalanan bukanlah kebetulan; sebagian datang sebagai cermin, sebagian sebagai pelajaran, dan yang paling berharga datang sebagai rumah tempat kita belajar kembali menjadi diri sendiri."
+> — Andrea Hirata, *inspirasi dari Laskar Pelangi*
+
+Terima kasih kepada seluruh pengurus, pembina, kakak-kakak, adik-adik, dan seluruh anggota keluarga besar **KSE UINSU — Kabinet Aksantara maupun Kabinet Abhyudaya**. Semoga segala kebaikan, keringat, waktu, dan doa yang kita tanamkan bersama di rumah kedua ini kembali kepada kalian semua dalam bentuk ilmu yang berkah, rezeki yang lapang, kesuksesan di bidang masing-masing, serta persaudaraan yang tetap hangat jauh setelah masa kepengurusan berakhir.
+
+Suatu saat nanti, ketika kita semua sudah melangkah ke kota dan kehidupan masing-masing, mungkin kita akan kembali menengok catatan ini dan tersenyum mengingat betapa berharganya pernah menjadi bagian dari Aksantara dan Abhyudaya di tahun 2026.
+
+### SURAT PERSEMBAHAN TERAKHIR — UNTUK AKTOR UTAMA 2026, NAILA SALSABILA TANJUNG
+
+Kini tibalah aku pada bagian yang paling sunyi, paling pelan, dan barangkali paling sulit kutulis di seluruh *Diary 2026* ini—namun justru bagian yang paling ingin kutuliskan dengan segenap kejujuran dan ketulusan hati.
+
+Setelah mengucapkan terima kasih kepada orang tua, keluarga, KSE UINSU Kabinet Aksantara dan Abhyudaya, serta seluruh teman-teman yang hadir sepanjang tahun, ada satu nama yang secara khusus pantas mendapatkan ruang penghormatan paling dalam di lembaran penutup ini.
+
+**Naila Salsabila Tanjung.**
+
+Jika tahun 2026 adalah sebuah film panjang yang diputar kembali dari bulan Januari hingga penghujung Desember, maka tanpa sedikit pun keraguan aku akan berkata bahwa **kamulah aktor utama dan sosok paling spesial** yang mengisi begitu banyak bagian terindah di dalam buku ini.
+
+Lihat saja hampir separuh perjalanan di *Diary 2026* ini. Sejak namamu mulai hadir, gaya tulisku ikut berubah. Hari-hari yang sebelumnya kutulis pendek dan datar tiba-tiba menjadi panjang, penuh warna, penuh detail kecil, seolah setiap percakapan, setiap senyum, setiap kejadian sederhana yang terjadi bersamamu terlalu berharga untuk sekadar lewat tanpa diabadikan.
+
+![Sketsa buku diary terbuka dengan setangkai bunga kering, sepucuk surat tertutup berpita, dan pena sebagai persembahan terima kasih paling tulus](illustrations/desember-23-terima-kasih-bunga.svg)
+
+Aku masih ingat hampir semuanya dengan begitu jernih—bukan karena aku sengaja menolak untuk lupa, melainkan karena kenangan yang dilahirkan dari ketulusan memang selalu memiliki caranya sendiri untuk tinggal lebih lama di ingatan.
+
+Aku ingat bagaimana satu pandangan pertama di ruang rapat PKSE mampu menarik perhatianku ke arah yang begitu tenang. Aku ingat rasa gugup saat memberanikan diri memulai obrolan. Aku ingat hangatnya suara di ujung telepon pada malam-malam yang semula terasa sepi. Aku ingat tawa kecil kita di bioskop, semangkuk bakso hangat yang sederhana namun terasa luar biasa, hingga momen-momen lucu yang selalu membuatku tersenyum sendiri setiap kali teringat.
+
+Aku ingat sore menjelang magrib di tanggal 1 Desember ketika pesan singkatmu kembali menyalakan harapan. Aku ingat betapa konyol sekaligus manisnya 6 Desember ketika buket bunga pertama yang kupesan ternyata terlalu besar untuk kusembunyikan, bagaimana binar wajahmu saat menerimanya, bagaimana rasanya duduk di sebelahmu menonton *3726 MDPL*, dan bagaimana dua kata sederhana sore itu di kedai kopi sempat terasa seperti hadiah terindah yang pernah diberikan hidup kepadaku.
+
+Bahkan pada malam 20 Desember yang membuatku begitu sedih atas kekeliruanku sendiri, hingga malam 21 Desember yang sunyi dan tanggal 22 Desember saat semuanya akhirnya harus berakhir—tidak satu pun dari momen itu pernah kulihat dengan rasa benci.
+
+Benar, Naila—**kisah kita memang singkat.** Jika dihitung dengan angka di kalender, barangkali kebersamaan resmi kita tidak berlangsung selama berbulan-bulan atau bertahun-tahun. Orang luar yang hanya membaca angkanya mungkin mengira seharusnya mudah untuk melupakan cerita sesingkat itu.
+
+Tetapi aku yang menjalaninya tahu betul bahwa kedalaman sebuah rasa tidak pernah diukur hanya dari seberapa lama tanggal di kalender berjalan.
+
+Ada pertemuan yang berlangsung bertahun-tahun namun terasa hambar tanpa meninggalkan jejak. Sebaliknya, ada pula kisah yang hadir hanya sekejap saja—singkat sekali—tetapi sanggup mengubah cara seseorang memandang hidup, mengajari arti menghargai hal-hal kecil, memunculkan doa-doa paling tulus, dan meninggalkan kehangatan yang **tidak akan sirna dalam waktu yang singkat**.
+
+Kisah kita adalah yang kedua.
+
+Aku ingin kamu tahu satu hal yang barangkali tidak pernah cukup terucap dengan sempurna ketika kita masih berjalan bersama: aku benar-benar menyesali setiap kelalaianku yang pernah membuatmu kecewa, membuatmu merasa kurang diperhatikan, atau membuatmu merasa lelah. Aku tidak sedang mencari pembelaan apa pun di halaman ini. Kamu berhak atas ketenangan, kamu berhak dijaga dengan peka, dan kamu berhak dihargai dengan sebaik-baiknya. Jika keputusan untuk mengakhiri kisah ini adalah jalan terbaik untuk menjaga hatimu hari ini, maka sekali lagi aku menghargainya sepenuhnya dengan kepala tertunduk hormat.
+
+Namun di samping seluruh permintaan maaf itu, ada satu rasa yang jauh lebih besar dan tidak pernah berubah sejak awal sampai detik aku menulis paragraf ini: **rasa terima kasih yang teramat dalam.**
+
+Terima kasih banyak karena sudah sempat hadir di dalam kehidupanku di tahun 2026.
+
+Terima kasih atas kebaikan hatimu, atas sifat periangmu yang menular, atas senyum dan tatapan teduhmu yang pernah menjadi obat paling sederhana di hari-hari yang melelahkan. Terima kasih karena sudah pernah mengizinkanku menjadi bagian dari pengalaman pertamamu, pernah menjadi alasan mengapa aku begitu bersemangat menuliskan begitu banyak halaman diary, dan pernah mengajarkanku betapa indahnya menyayangi seseorang dengan sepenuh kesungguhan.
+
+Aku juga berterima kasih karena lewat kehadiranmu—sekaligus lewat berakhirnya kisah kita—aku akhirnya dipaksa bertumbuh menjadi laki-laki yang jauh lebih dewasa. Aku belajar tentang tanggung jawab. Aku belajar bahwa cinta harus dibuktikan lewat konsistensi. Aku belajar menahan ego, belajar meminta maaf, belajar menghargai ruang, dan belajar bahwa melepaskan dengan baik adalah tanda kedewasaan yang sesungguhnya.
+
+> "Ada orang-orang yang singgah hanya sebentar di dalam hidup kita, namun cahaya yang mereka tinggalkan cukup terang untuk menemani kita belajar menjadi lebih baik selama bertahun-tahun setelahnya."
+> — Dee Lestari, *refleksi sastra*
+
+Maka, untukmu **Naila Salsabila Tanjung**, biarlah kupersembahkan doa paling baik dari halaman terakhir *Diary 2026* ini. Semoga langkahmu selalu dikelilingi oleh kesehatan, kedamaian, dan orang-orang yang menyayangimu dengan tepat serta tulus. Semoga segala cita-cita yang sedang kamu perjuangkan—pendidikanmu, mimpimu, kebahagiaan keluargamu—satu per satu dipermudah oleh Tuhan menuju akhir yang paling indah. Teruslah menjadi gadis baik, periang, dan kuat yang selalu kukagumi. Jangan pernah merasa kecil, dan jangan pernah ragu bahwa kamu adalah seseorang yang sangat layak dicintai dengan cara yang terbaik.
+
+Dan tentang perasaanku sendiri? Aku tidak akan berpura-pura menulis kata-kata yang tidak sesuai dengan isi dadaku. Sampai halaman terakhir ini kututup, aku tetap menyimpannya dengan hormat dan ketenangan.
+
+**Terima kasih banyak sudah sempat hadir di kehidupanku. Aku akan selalu mencintaimu.**
+
+Biarlah cinta itu kini tinggal di tempat yang paling sopan—tidak mengganggu langkahmu, tidak memaksamu menoleh kembali, tidak menuntut apa pun dari masa depanmu. Biarlah ia bersemayam tenang sebagai doa baik yang diam-diam kupanjatkan di antara upaya panjangku untuk memperbaiki diri sendiri. Jika suatu hari nanti takdir kembali melukis pertemuan yang lebih baik di antara kita ketika keduanya sudah jauh lebih dewasa, aku akan menyambutnya dengan penuh syukur. Namun jika takdir memilih menulis jalan yang berbeda bagi kita masing-masing, aku pun tetap akan bersyukur seumur hidup karena di tahun 2026 ini aku pernah mengenal, mengagumi, dan mencintai seorang **Naila Salsabila Tanjung**.
+
+### BERJALAN MENUJU 2027 DENGAN KEPALA TEGAK
+
+Sekarang, tarik napas yang panjang, Riski.
+
+Tengoklah ke luar jendela sejenak. Matahari 23 Desember 2026 sudah mulai naik lebih tinggi. Pagi yang semula terasa agak berat perlahan mulai menemukan kembali bentuknya. Waktu tidak pernah berhenti—dan begitu juga dengan hidup yang masih terbentang luas di hadapanku.
+
+Setelah halaman ini kututup, masih ada begitu banyak tanggung jawab besar yang menungguku. Masih ada kedua orang tua yang ingin kubanggakan dengan seluruh usahaku. Masih ada keluarga besar yang senantiasa menaruh harapan baik padaku. Masih ada rumah kedua **KSE UINSU**—tempat begitu banyak pelajaran, karya, dan persaudaraan menunggu untuk terus dijaga. Masih ada cita-cita kuliah, pengembangan diri, dan masa depan yang harus kubangun dengan kerja keras, disiplin, dan hati yang bersih.
+
+Aku berjanji kepada diriku sendiri ketika memasuki tahun **2027** nanti:
+
+Aku akan bangun dengan lebih disiplin, tidak lagi menunda-nunda kebaikan atau perbaikan diri. Aku akan lebih peka terhadap perasaan orang-orang yang kupedulikan. Aku akan lebih sabar ketika diuji, lebih cepat meminta maaf ketika keliru, lebih tenang ketika mendengar kabar yang tidak sesuai harapan, dan lebih kuat menjaga prinsip yang benar.
+
+Aku tidak akan membiarkan patah hati di penghujung 2026 merampas kelembutan hatiku. Aku tidak akan berubah menjadi seseorang yang takut peduli atau enggan berbuat baik hanya karena pernah kehilangan. Sebaliknya, biarlah seluruh pengalaman tahun ini membuatku menjadi pribadi yang jauh lebih hangat, lebih bijaksana, dan lebih tulus dalam menghargai setiap hari yang masih dipercayakan Tuhan kepadaku.
+
+> "Setiap akhir adalah pintu gerbang yang disamarkan. Ia mungkin terasa berat saat ditutup, namun di sisi sebaliknya selalu terbentang ruang baru bagi jiwa yang mau terus bertumbuh."
+> — Seneca, *Letters from a Stoic*
+
+Aku ingin kelak di akhir 2027—atau lima tahun lagi, atau sepuluh tahun lagi, ketika aku sudah menjadi Riski Ananda yang jauh lebih dewasa dan barangkali sedang duduk tenang di suatu sore—aku kembali membuka buku ini dari halaman paling pertama sampai halaman paling akhir.
+
+Saat itu nanti, aku ingin melihat anak muda berusia dua puluh satu tahun yang pernah menulis dengan hati yang begitu jujur di penghujung 2026. Aku ingin tersenyum bangga padanya—bukan karena hidupnya selalu mudah, melainkan karena di saat paling sunyi dan paling sedih sekalipun, ia tidak pernah berhenti bersyukur, tidak pernah menyalahkan siapa pun, tetap menghormati orang-orang yang dicintainya, dan memilih bangkit untuk menjadi pribadi yang lebih baik.
+
+Aku ingin mengucapkan terima kasih kepada diriku sendiri di hari ini. Terima kasih sudah bertahan melewati Januari yang hambar. Terima kasih sudah merayakan usia dua puluh satu dengan penuh hangat bersama keluarga dan sahabat. Terima kasih sudah berani berdamai di bulan April. Terima kasih sudah terus berkarya di Aksantara dan Abhyudaya. Terima kasih sudah pernah berani jujur mengungkapkan perasaan di 6 Desember. Terima kasih sudah sanggup menelan gengsi dan mengakui kesalahan di 20 dan 21 Desember. Dan terima kasih sudah memiliki keberanian untuk melepaskan dengan hormat pada 22 Desember, lalu tetap bangun pagi pada **23 Desember 2026** untuk menyelesaikan buku ini sampai titik terakhir.
+
+Kamu sudah melakukan yang terbaik yang kamu mampu hari ini. Sekarang beristirahatlah dengan tenang, lalu bersiaplah berjalan lagi esok hari.
+
+### CATATAN-CATATAN KECIL DI SISA PAGI 23 DESEMBER
+
+Ketika aku selesai menyeduh segelas air hangat dan kembali duduk di dekat jendela, tiba-tiba begitu banyak potongan kecil dari sepanjang tahun kembali melintas satu per satu—seperti lembar foto yang tidak sempat kulabeli tanggalnya, namun tetap terasa sangat nyata saat disentuh ingatan.
+
+Aku teringat betapa seringnya sepanjang 2026 aku terburu-buru. Terburu-buru ingin cepat sampai ke bulan berikutnya. Terburu-buru ingin jawaban dari hal-hal yang belum waktunya dijelaskan. Terburu-buru menilai sebuah hari sebagai hari yang buruk hanya karena satu rencana tidak berjalan sesuai bayangan. Padahal ketika seluruh dua belas bulan itu dilihat sekaligus dari kejauhan seperti pagi ini, justru bagian-bagian yang tidak berjalan sesuai rencanalah yang paling banyak menyimpankan makna.
+
+Di awal tahun, aku sempat mengira tahun ini akan lewat begitu saja tanpa cerita besar. Aku salah. Tahun ini justru memberiku begitu banyak cerita yang tidak akan pernah kulupakan seumur hidupku—dari kehangatan rumah saat Idulfitri ketika usia dua puluh satuku dirayakan tiga kali berturut-turut, hingga kesadaran tenang tentang arti melepaskan di penghujung Desember.
+
+Aku teringat juga bagaimana sebuah tempat bisa berubah rasa hanya karena orang-orang yang pernah duduk bersama kita di sana. Ruang rapat kampus yang semula hanya terasa seperti ruangan penuh kursi dan meja berubah menjadi penuh tawa saat keluarga KSE berkumpul. Sebuah kedai kopi sederhana berubah menjadi titik balik emosional yang akan selalu teringat sepanjang usia. Sebuah kursi bioskop, sebuah jalan sore yang tenang, selembar foto dengan boneka lucu, atau secangkir minuman hangat yang mendingin di meja—semuanya menyimpan gema kecil dari versi diriku di tahun 2026 yang sedang belajar mencintai hidup dengan lebih sungguh-sungguh.
+
+> "Kenangan adalah satu-satunya tempat di mana waktu tidak lagi memiliki kuasa untuk mengambil apa pun yang pernah benar-benar kita jaga dengan hati."
+> — Pramoedya Ananta Toer, *refleksi sastra*
+
+Di pagi ini pula aku menyadari betapa beruntungnya aku pernah menjadi seseorang yang memilih *menulis*. Andai saja sepanjang 2026 aku tidak pernah menuliskan satu pun perasaan ke dalam lembaran diary ini, barangkali begitu banyak detail hangat sudah terhapus pelan oleh kesibukan harian. Barangkali aku sudah lupa bagaimana gugupnya aku sebelum menyampaikan perasaan pada 6 Desember. Barangkali aku sudah lupa kalimat-kalimat syukur yang memenuhi dadaku saat ulang tahun ke-21. Barangkali aku sudah lupa betapa jujurnya air mata dan kesadaran yang lahir pada 21 dan 22 Desember.
+
+Menulis diary ini ternyata bukan hanya cara untuk menyimpan masa lalu. Ia adalah caraku berbicara dengan versi diriku yang lebih jujur, tanpa topeng, tanpa perlu terlihat selalu kuat di hadapan dunia. Di dalam halaman-halaman inilah aku mengizinkan diriku sendiri merasa utuh sebagai manusia—boleh bahagia setinggi langit, boleh gugup dan salah tingkah, boleh keliru dan menyesal, boleh menangis diam-diam, dan boleh menutup tahun dengan penuh rasa terima kasih.
+
+### SEBUAH SURAT SINGKAT UNTUK DIRIKU DI MASA DEPAN
+
+Riski Ananda di tahun-tahun mendatang—entah kapan kamu sedang membaca halaman ini kembali—ada beberapa pesan kecil yang ingin kutitipkan kepadamu langsung dari pagi tanggal **23 Desember 2026**.
+
+Saat kamu membaca baris-baris ini nanti, mungkin kamu sedang berada di fase kehidupan yang jauh berbeda. Mungkin kamu sudah menyelesaikan kuliahmu dan melangkah ke dunia kerja yang baru. Mungkin kedua orang tuamu semakin menua dan sedang merasakan hasil dari kerja keras yang hari ini baru mulai kamu bangun. Mungkin sahabat-sahabat Aksantara dan Abhyudaya sudah tersebar di berbagai kota, namun tetap menyimpan hangat kenangan saat berjuang bersama di kampus. Dan mungkin perasaanmu terhadap kisah singkat di Desember 2026 ini sudah berubah menjadi senyuman tenang yang tidak lagi perih.
+
+Apa pun keadaanmu saat itu nanti, kumohon ingatlah satu hal: **jangan pernah menertawakan versi dirimu yang berusia dua puluh satu tahun ini.**
+
+Jangan menganggapnya terlalu berlebihan saat menulis panjang lebar tentang perasaan. Jangan menganggapnya naif karena pernah begitu serius berharap pada satu kisah singkat. Jangan pula menyalahkannya terus-menerus atas kekeliruan yang pernah ia lakukan di malam 20 dan 21 Desember. Anak muda di pagi 23 Desember 2026 ini sedang belajar dengan sepenuh hati. Ia masih terus bertumbuh, masih meraba arah, masih mencoba mencintai dengan cara terbaik yang ia ketahui pada waktunya—dan yang terpenting, ia memilih tetap berdiri tegak setelah jatuh.
+
+Tanyakanlah tiga hal ini kepada dirimu sendiri ketika suatu hari nanti kamu membuka kembali buku ini:
+
+1. **Apakah kamu masih rajin membahagiakan dan mendoakan kedua orang tuamu serta keluargamu?** Sebab di atas seluruh kisah cinta, pertemanan, dan ambisi dunia, merekalah rumah paling abadi yang sejak awal tidak pernah pergi.
+2. **Apakah kamu sudah menjadi pribadi yang jauh lebih peka, sabar, dan konsisten dalam menjaga perasaan orang-orang yang kamu sayangi?** Jika iya, maka pelajaran pahit di penghujung Desember 2026 ini benar-benar tidak sia-sia.
+3. **Apakah kamu masih memiliki hati yang jujur, tulus, dan bersyukur atas hal-hal kecil seperti saat kamu menutup *Diary 2026* ini?** Jika iya, maka kamu telah tumbuh dengan cara yang paling membanggakan.
+
+Dan jika saat membaca surat ini ternyata hatimu masih sesekali terasa hangat ketika melihat nama **Naila Salsabila Tanjung**, tersenyumlah saja dengan tenang. Kirimkan satu doa singkat untuk kebaikan hidupnya, lalu kembali lanjutkan harimu dengan penuh semangat. Sebab cinta yang pernah disimpan dengan hormat tidak pernah memalukan—ia hanya bukti bahwa di suatu masa dalam perjalananmu menuju dewasa, kamu pernah memiliki hati yang begitu tulus untuk diberikan.
+
+### RASA SYUKUR YANG MENUTUP SELURUH RASA
+
+Seiring siang yang mulai tiba pada **23 Desember 2026**, rasa sesak yang tadinya menempel berat saat aku pertama kali bangun pagi perlahan terasa lebih longgar. Tidak berarti semuanya langsung sembuh total. Rindu masih ada. Sesal kecil masih sesekali lewat. Kehilangan tetap terasa nyata.
+
+Namun sekarang ada satu rasa lain yang berdiri tegak sejajar di samping semua itu: **rasa syukur.**
+
+Aku bersyukur karena tahun ini aku masih diberi napas panjang, tubuh yang sehat, dan pikiran yang waras untuk melewati seluruh ujiannya. Aku bersyukur karena aku masih bisa merasakan tawa bersama keluarga yang utuh. Aku bersyukur karena KSE UINSU—Kabinet Aksantara maupun Abhyudaya—memberiku begitu banyak saudara seperjuangan dan ruang belajar yang luar biasa. Aku bersyukur karena setiap teman kuliah dan teman di luar kampus sudi menemani langkahku dengan caranya masing-masing.
+
+Aku bersyukur pernah merasakan jatuh cinta lagi dengan sedalam itu. Aku bersyukur pernah diberi keberanian untuk menyampaikan perasaan dengan jelas, bukan terus-menerus memendamnya dalam diam. Aku bersyukur pernah memiliki kenangan 6 Desember yang indah, pernah belajar dari 20 Desember, pernah bercermin jujur di 21 Desember, dan pernah belajar melepaskan dengan hormat pada 22 Desember.
+
+Sebab tanpa seluruh rasa itu—tanpa bahagia, tanpa sedih, tanpa tawa, tanpa air mata, tanpa pertemuan, dan tanpa perpisahan—aku tidak akan pernah mengenal siapa Riski Ananda yang sesungguhnya hari ini.
+
+> "Segala sesuatu memiliki masanya untuk datang, dan segala sesuatu memiliki masanya untuk pulang; yang paling indah bukanlah menahan semuanya agar abadi, melainkan bersyukur sepenuh hati atas setiap detik saat ia pernah ada."
+> — Kahlil Gibran, *refleksi sastra*
+
+Aku siap melangkah keluar dari halaman ini. Tidak dengan dada yang kosong, melainkan dengan hati yang dipenuhi pelajaran berharga, doa yang tidak pernah putus, serta cinta yang tenang kepada kehidupan.
+
+### PENUTUP — RESMI BERAKHIR
+
+Di halaman-halaman terakhir sebuah buku yang panjang, selalu ada saat ketika kita akhirnya harus menutup kalimat, menyimpan tanda baca terakhir, lalu perlahan merapatkan sampulnya.
+
+Rasanya aneh sekali mengetik bagian ini. Seperti baru kemarin aku menuliskan kata pertama di prolog dengan hati yang masih bertanya-tanya tentang arah tahun ini. Tidak kusangka, di antara begitu banyak tawa, perayaan, kebersamaan, rasa gugup, kebahagiaan yang meluap, kesunyian, penyesalan, dan perpisahan yang mendewasakan—semuanya kini sudah terangkai lengkap di dalam satu rumah kertas digital yang akan abadi menemaniku sepanjang waktu.
+
+![Sketsa kedua tangan yang perlahan menutup buku diary tebal di dekat jendela saat fajar pagi baru menyingsing tenang](illustrations/desember-23-menutup-diary.svg)
+
+Seluruh cerita yang memang ditakdirkan terjadi di tahun 2026 telah dituliskan dengan sebaik dan sejujur yang aku bisa. Tidak ada lagi yang perlu kusembunyikan. Tidak ada lagi yang ingin kuubah dengan paksa.
+
+Terima kasih kepada **tahun 2026**, untuk setiap babnya—baik yang membuatku tersenyum lebar maupun yang membuatku menunduk diam. Semua menjadi bagian yang tak terpisahkan dari kisah perjalananku.
+
+Terima kasih kepada **orang tuaku, abangku, kakak iparku, keponakanku, dan seluruh keluarga**.
+
+Terima kasih kepada **seluruh keluarga besar KSE UINSU — Kabinet Aksantara dan Kabinet Abhyudaya**.
+
+Terima kasih kepada **seluruh teman-teman kuliah dan teman-teman di luar kampus** yang telah menjadi saksi dan aktor berharga sepanjang perjalananku tahun ini.
+
+Dan sekali lagi, dari ruang paling tulus di dalam dada: **terima kasih sebesar-besarnya kepada Naila Salsabila Tanjung.** Terima kasih telah menjadi warna, cerita, pelajaran, dan aktor utama paling spesial di tahun 2026 ini. Kisah kita memang singkat, namun rasa dan kebaikan yang pernah kamu hadirkan tidak akan sirna dalam waktu yang singkat. Terima kasih banyak sudah sempat hadir di kehidupanku. Aku akan selalu mencintaimu—dalam tenang, dalam hormat, dan dalam doa-doa terbaikku.
+
+Kini pena ini kuletakkan dengan dada yang lapang dan hati yang penuh syukur. Lampu meja kubiarkan tetap hangat sebentar lagi sebelum sampul biru navy ini akhirnya kututup rapat.
+
+Sampai jumpa di cerita, pembelajaran, dan harapan baru pada lembaran tahun berikutnya.
+
+Selamat tinggal, 2026. Terima kasih atas segalanya.
+
+**Dan dengan ini, Diary 2026 — Riski Ananda, resmi berakhir.**
+
+---
+
+*— Riski Ananda · 23 Desember 2026 · Penutup Resmi Diary 2026*

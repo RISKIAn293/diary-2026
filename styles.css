@@ -5315,8 +5315,12 @@ html[data-theme='lamp'] .gallery-thumb__img {
   pointer-events: none;
 }
 
+.reply-card .timeline-spread__kicker {
+  padding-right: 88px;
+}
+
 .reply-card .timeline-spread__heading {
-  padding-right: 78px;
+  padding-right: 88px;
 }
 
 .reply-card__desc {

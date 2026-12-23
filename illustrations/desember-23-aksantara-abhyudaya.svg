@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#ffffff" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Soft leafy tree canopy arching overhead -->
+    <path d="M84 156 C126 78 232 54 316 96 C348 112 372 134 388 158" stroke="#5f584f" stroke-width="1.4" />
+    <path d="M716 156 C672 72 564 56 482 98 C452 114 432 132 414 152" stroke="#5f584f" stroke-width="1.4" />
+    <path d="M138 142 C178 96 246 92 292 128" stroke="#857c72" stroke-width="1" />
+    <path d="M662 142 C622 96 554 92 508 128" stroke="#857c72" stroke-width="1" />
+    <!-- Airy leaf clusters -->
+    <path d="M118 118 Q134 102 152 116 Q136 128 118 118 Z" stroke="#6c645a" stroke-width="1.05" />
+    <path d="M188 86 Q204 72 222 86 Q206 98 188 86 Z" stroke="#6c645a" stroke-width="1.05" />
+    <path d="M254 102 Q272 88 288 104 Q272 116 254 102 Z" stroke="#7d756b" stroke-width="1" />
+    <path d="M512 104 Q530 88 548 102 Q530 116 512 104 Z" stroke="#7d756b" stroke-width="1" />
+    <path d="M582 88 Q600 72 618 86 Q600 98 582 88 Z" stroke="#6c645a" stroke-width="1.05" />
+    <path d="M648 118 Q664 102 682 116 Q664 128 648 118 Z" stroke="#6c645a" stroke-width="1.05" />
+    <!-- Subtle tree trunks -->
+    <path d="M118 160 C124 222 120 302 112 378" stroke="#4f483f" stroke-width="1.8" />
+    <path d="M138 158 C134 222 138 302 146 378" stroke="#696157" stroke-width="1.3" />
+    <path d="M662 158 C666 222 662 302 654 378" stroke="#696157" stroke-width="1.3" />
+    <path d="M682 160 C676 222 680 302 688 378" stroke="#4f483f" stroke-width="1.8" />
+
+    <!-- Subtle campus arch silhouette in distant background -->
+    <path d="M236 258 L236 188 L400 156 L564 188 L564 258" stroke="#a69e94" stroke-width="1.1" />
+    <path d="M294 258 L294 206 Q322 184 350 206 L350 258" stroke="#b6afa6" stroke-width="1" />
+    <path d="M372 258 L372 204 Q400 180 428 204 L428 258" stroke="#b6afa6" stroke-width="1" />
+    <path d="M450 258 L450 206 Q478 184 506 206 L506 258" stroke="#b6afa6" stroke-width="1" />
+
+    <!-- Five warm student silhouettes gathered around a long table -->
+    <!-- Student 1 (far left) -->
+    <circle cx="240" cy="242" r="14" stroke="#36302a" stroke-width="1.5" />
+    <path d="M226 244 Q228 226 242 226 Q254 226 256 246" stroke="#36302a" stroke-width="1.2" />
+    <path d="M214 318 C214 282 224 260 240 260 C256 260 266 282 266 318" stroke="#36302a" stroke-width="1.5" />
+    <!-- Student 2 (hijab silhouette) -->
+    <circle cx="318" cy="236" r="13.5" stroke="#36302a" stroke-width="1.5" />
+    <path d="M300 262 C298 232 308 220 318 220 C330 220 340 232 338 262 C338 272 344 288 346 318 L292 318 C294 288 298 272 300 262 Z" fill="#fbfaf8" stroke="#36302a" stroke-width="1.4" />
+    <!-- Student 3 (center, slightly taller, smiling forward) -->
+    <circle cx="400" cy="228" r="15" stroke="#2c2722" stroke-width="1.7" />
+    <path d="M385 224 Q400 212 415 224" stroke="#2c2722" stroke-width="1.6" />
+    <path d="M368 318 C368 278 380 248 400 248 C420 248 432 278 432 318" stroke="#2c2722" stroke-width="1.6" />
+    <!-- Student 4 (hijab silhouette) -->
+    <circle cx="482" cy="236" r="13.5" stroke="#36302a" stroke-width="1.5" />
+    <path d="M464 262 C462 232 472 220 482 220 C494 220 504 232 502 262 C502 272 508 288 510 318 L456 318 C458 288 462 272 464 262 Z" fill="#fbfaf8" stroke="#36302a" stroke-width="1.4" />
+    <!-- Student 5 (far right) -->
+    <circle cx="560" cy="242" r="14" stroke="#36302a" stroke-width="1.5" />
+    <path d="M546 244 Q548 226 562 226 Q574 226 576 246" stroke="#36302a" stroke-width="1.2" />
+    <path d="M534 318 C534 282 544 260 560 260 C576 260 586 282 586 318" stroke="#36302a" stroke-width="1.5" />
+
+    <!-- Subtle warm gesture lines -->
+    <path d="M352 292 Q364 276 378 284" stroke="#5d554c" stroke-width="1.2" />
+    <path d="M448 292 Q436 276 422 284" stroke="#5d554c" stroke-width="1.2" />
+
+    <!-- Long gathering table foreground -->
+    <path d="M168 318 L632 318 L614 336 L186 336 Z" fill="#faf9f6" stroke="#2f2a25" stroke-width="1.9" />
+    <line x1="204" y1="336" x2="204" y2="386" stroke="#302b26" stroke-width="2" />
+    <line x1="596" y1="336" x2="596" y2="386" stroke="#302b26" stroke-width="2" />
+    <line x1="204" y1="364" x2="596" y2="364" stroke="#7c7469" stroke-width="1" />
+
+    <!-- Stacked notebooks, open planner, cups & tote bag on table -->
+    <path d="M236 310 L292 308 L296 318 L240 318 Z" fill="#ffffff" stroke="#453f37" stroke-width="1.3" />
+    <path d="M242 302 L288 300 L292 308 L246 310 Z" fill="#f7f5f1" stroke="#5b544c" stroke-width="1.2" />
+    <path d="M358 312 L400 308 L442 312 L438 318 L362 318 Z" fill="#ffffff" stroke="#3c362f" stroke-width="1.3" />
+    <line x1="400" y1="308" x2="400" y2="318" stroke="#625a50" stroke-width="1" />
+    <!-- Two small paper cups -->
+    <path d="M478 298 L482 318 L496 318 L500 298 Z" fill="#ffffff" stroke="#4a433b" stroke-width="1.3" />
+    <path d="M512 301 L515 318 L527 318 L530 301 Z" fill="#ffffff" stroke="#4a433b" stroke-width="1.3" />
+    <!-- Leaning tote bag on floor right -->
+    <path d="M618 352 L654 352 L660 388 L612 388 Z" fill="#fcfbfa" stroke="#464038" stroke-width="1.4" />
+    <path d="M626 352 C626 336 646 336 646 352" stroke="#464038" stroke-width="1.3" />
+
+    <!-- Subtle ground hatching & scattered fallen leaves -->
+    <line x1="88" y1="388" x2="712" y2="388" stroke="#3b352f" stroke-width="1.3" />
+    <ellipse cx="170" cy="396" rx="6" ry="2.2" transform="rotate(-12 170 396)" stroke="#8b8378" stroke-width="1" />
+    <ellipse cx="305" cy="400" rx="5.5" ry="2" transform="rotate(8 305 400)" stroke="#8b8378" stroke-width="1" />
+    <ellipse cx="520" cy="398" rx="6" ry="2.2" transform="rotate(-6 520 398)" stroke="#8b8378" stroke-width="1" />
+    <ellipse cx="640" cy="402" rx="5.5" ry="2" transform="rotate(14 640 402)" stroke="#8b8378" stroke-width="1" />
+
+    <!-- Tiny floating warmth sparkles -->
+    <path d="M356 176 L358 182 L364 184 L358 186 L356 192 L354 186 L348 184 L354 182 Z" stroke="#857c72" stroke-width="0.9" />
+    <path d="M446 168 L448 173 L453 175 L448 177 L446 182 L444 177 L439 175 L444 173 Z" stroke="#857c72" stroke-width="0.9" />
+  </g>
+</svg>

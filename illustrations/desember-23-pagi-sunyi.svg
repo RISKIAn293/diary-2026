@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#ffffff" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Subtle morning sunbeams entering window -->
+    <polygon points="278,68 492,68 625,388 308,388" fill="#f5f3ef" stroke="none" opacity="0.85" />
+    <line x1="305" y1="88" x2="405" y2="386" stroke="#ded9d0" stroke-width="1" stroke-dasharray="6 10" />
+    <line x1="365" y1="88" x2="500" y2="386" stroke="#ded9d0" stroke-width="0.9" stroke-dasharray="4 12" />
+    <line x1="425" y1="88" x2="585" y2="386" stroke="#ded9d0" stroke-width="0.8" stroke-dasharray="5 11" />
+
+    <!-- Horizon & pale morning sky through window -->
+    <path d="M276 238 Q340 218 408 232 T502 224" stroke="#8a8278" stroke-width="1.2" />
+    <circle cx="436" cy="144" r="24" stroke="#7c7369" stroke-width="1.2" stroke-dasharray="3 3" />
+    <path d="M404 166 Q430 156 468 164" stroke="#9e958a" stroke-width="0.9" />
+    <path d="M312 118 Q326 112 338 118 Q350 110 364 118" stroke="#9e958a" stroke-width="0.9" />
+    <path d="M294 268 Q342 250 388 266 Q438 252 496 268" stroke="#9a9186" stroke-width="1" />
+
+    <!-- Delicate distant rooftops / trees -->
+    <path d="M290 282 L290 250 L310 242 L328 250 L328 282" stroke="#6f675d" stroke-width="1.1" />
+    <path d="M452 282 C448 254 468 238 486 246 C496 250 498 268 494 282" stroke="#6f675d" stroke-width="1.1" />
+    <line x1="472" y1="264" x2="472" y2="282" stroke="#6f675d" stroke-width="1" />
+
+    <!-- Wooden Window Frame -->
+    <rect x="268" y="62" width="234" height="224" stroke="#302b26" stroke-width="2.2" />
+    <rect x="278" y="72" width="214" height="204" stroke="#4f483f" stroke-width="1.2" />
+    <line x1="385" y1="72" x2="385" y2="276" stroke="#3b352f" stroke-width="1.8" />
+    <line x1="278" y1="184" x2="492" y2="184" stroke="#3b352f" stroke-width="1.6" />
+    <!-- Window sill -->
+    <path d="M250 286 L520 286 L512 298 L258 298 Z" fill="#faf9f6" stroke="#302b26" stroke-width="1.8" />
+    <line x1="264" y1="291" x2="506" y2="291" stroke="#857c72" stroke-width="0.9" />
+
+    <!-- Soft flowing sheer curtains -->
+    <path d="M262 56 C252 132 288 184 264 294 C244 338 228 360 220 390" stroke="#342f2a" stroke-width="1.7" />
+    <path d="M276 58 C272 128 308 182 286 286 C272 332 260 364 252 388" stroke="#5b544c" stroke-width="1.15" />
+    <path d="M294 60 C298 118 324 166 306 232" stroke="#8a8278" stroke-width="0.9" />
+    <path d="M220 390 Q238 394 252 388" stroke="#4f483f" stroke-width="1.1" />
+    <path d="M508 56 C520 130 486 190 510 294 C526 338 544 360 554 390" stroke="#342f2a" stroke-width="1.7" />
+    <path d="M494 58 C498 128 468 186 488 286 C500 330 516 364 524 388" stroke="#5b544c" stroke-width="1.15" />
+    <path d="M476 60 C474 118 450 162 468 228" stroke="#8a8278" stroke-width="0.9" />
+    <path d="M524 388 Q540 394 554 390" stroke="#4f483f" stroke-width="1.1" />
+    <!-- Curtain rod -->
+    <line x1="230" y1="54" x2="540" y2="54" stroke="#302b26" stroke-width="2.2" />
+    <circle cx="226" cy="54" r="4.5" stroke="#302b26" stroke-width="1.5" />
+    <circle cx="544" cy="54" r="4.5" stroke="#302b26" stroke-width="1.5" />
+
+    <!-- Bedside wooden table & warm ceramic mug on right -->
+    <path d="M512 316 L662 316 L654 328 L520 328 Z" fill="#fdfcfa" stroke="#322d27" stroke-width="1.6" />
+    <line x1="534" y1="328" x2="534" y2="394" stroke="#322d27" stroke-width="1.8" />
+    <line x1="640" y1="328" x2="640" y2="394" stroke="#322d27" stroke-width="1.8" />
+    <line x1="534" y1="364" x2="640" y2="364" stroke="#625a50" stroke-width="1.1" />
+    <!-- Warm mug with gentle steam -->
+    <path d="M558 290 L558 313 Q558 316 562 316 L584 316 Q588 316 588 313 L588 290 Z" fill="#ffffff" stroke="#302b26" stroke-width="1.6" />
+    <path d="M588 296 Q598 296 598 304 Q598 312 588 312" stroke="#302b26" stroke-width="1.4" />
+    <ellipse cx="573" cy="290" rx="15" ry="3.2" stroke="#4f483f" stroke-width="1.1" />
+    <path d="M567 281 Q562 272 569 263 T568 245" stroke="#7d756b" stroke-width="1.1" />
+    <path d="M578 282 Q584 273 577 264 T579 248" stroke="#968e83" stroke-width="0.95" />
+    <!-- Small closed notebook beside mug -->
+    <path d="M604 310 L646 306 L652 316 L608 316 Z" fill="#faf9f7" stroke="#4a433b" stroke-width="1.3" />
+    <line x1="612" y1="313" x2="646" y2="311" stroke="#857c72" stroke-width="0.9" />
+
+    <!-- Edge of tidy morning bed & soft pillow on left -->
+    <path d="M108 336 Q190 326 320 334 Q358 338 386 352 L386 392 L108 392 Z" fill="#fcfbfa" stroke="#302b26" stroke-width="1.7" />
+    <path d="M126 328 Q166 312 214 322 Q232 326 232 334 Q180 336 126 334 Z" fill="#ffffff" stroke="#464038" stroke-width="1.4" />
+    <path d="M148 354 Q216 348 288 356 Q334 360 368 368" stroke="#6f675d" stroke-width="1" />
+    <path d="M138 370 Q210 364 310 374" stroke="#8d8479" stroke-width="0.9" />
+    <!-- Soft diagonal graphite hatching for floor shadow -->
+    <path d="M90 392 L710 392" stroke="#3b352f" stroke-width="1.4" />
+    <line x1="150" y1="400" x2="215" y2="400" stroke="#9e958a" stroke-width="0.9" />
+    <line x1="320" y1="402" x2="465" y2="402" stroke="#aba298" stroke-width="0.9" />
+    <line x1="510" y1="401" x2="650" y2="401" stroke="#9e958a" stroke-width="0.9" />
+
+    <!-- Potted sprout on left sill corner -->
+    <path d="M294 286 L298 266 L318 266 L322 286 Z" fill="#faf9f6" stroke="#3b352f" stroke-width="1.4" />
+    <path d="M308 266 Q306 250 296 244 Q306 244 308 256" stroke="#4a433b" stroke-width="1.2" />
+    <path d="M308 262 Q314 248 322 246 Q316 256 308 260" stroke="#4a433b" stroke-width="1.2" />
+
+    <!-- Subtle floating morning dust motes -->
+    <circle cx="352" cy="212" r="1.4" fill="#9c9388" stroke="none" />
+    <circle cx="394" cy="252" r="1.1" fill="#b4aca2" stroke="none" />
+    <circle cx="446" cy="316" r="1.3" fill="#a89f94" stroke="none" />
+    <circle cx="412" cy="342" r="1" fill="#bcb5ab" stroke="none" />
+  </g>
+</svg>
