@@ -8569,12 +8569,50 @@
       }
     });
 
-    el.coverBookCard.addEventListener('mousemove', (e) => {
+    let coverTiltRaf = null;
+    let coverTiltTarget = { x: 0, y: 0, sx: 34, sy: 26 };
+    const applyCoverTilt = () => {
+      coverTiltRaf = null;
+      if (state.isOpen || state.isCoverAnimating) {
+        el.coverBookCard.classList.remove('is-tilting');
+        return;
+      }
+      el.coverBookCard.style.setProperty('--tilt-x', `${coverTiltTarget.x.toFixed(2)}deg`);
+      el.coverBookCard.style.setProperty('--tilt-y', `${coverTiltTarget.y.toFixed(2)}deg`);
+      el.coverBookCard.style.setProperty('--shine-x', `${coverTiltTarget.sx.toFixed(1)}%`);
+      el.coverBookCard.style.setProperty('--shine-y', `${coverTiltTarget.sy.toFixed(1)}%`);
+    };
+
+    el.coverBookCard.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse' || state.isOpen || state.isCoverAnimating || prefersReducedMotion()) {
+        return;
+      }
       const rect = el.coverBookCard.getBoundingClientRect();
-      const xPct = Math.round(((e.clientX - rect.left) / rect.width) * 100);
-      const yPct = Math.round(((e.clientY - rect.top) / rect.height) * 100);
-      el.coverBookCard.style.setProperty('--shine-x', `${xPct}%`);
-      el.coverBookCard.style.setProperty('--shine-y', `${yPct}%`);
+      if (!rect.width || !rect.height) return;
+      const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      coverTiltTarget = {
+        x: (0.5 - ny) * 6.5,
+        y: (nx - 0.5) * 8.5,
+        sx: nx * 100,
+        sy: ny * 100,
+      };
+      el.coverBookCard.classList.add('is-tilting');
+      if (!coverTiltRaf) {
+        coverTiltRaf = requestAnimationFrame(applyCoverTilt);
+      }
+    });
+
+    el.coverBookCard.addEventListener('pointerleave', () => {
+      if (coverTiltRaf) {
+        cancelAnimationFrame(coverTiltRaf);
+        coverTiltRaf = null;
+      }
+      el.coverBookCard.classList.remove('is-tilting');
+      el.coverBookCard.style.setProperty('--tilt-x', '0deg');
+      el.coverBookCard.style.setProperty('--tilt-y', '0deg');
+      el.coverBookCard.style.setProperty('--shine-x', '34%');
+      el.coverBookCard.style.setProperty('--shine-y', '26%');
     });
 
     el.btnOpenBook.addEventListener('click', () => openBook(0, true));
