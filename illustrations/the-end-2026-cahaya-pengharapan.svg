@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#ffffff" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Vast calm horizon separating dawn sky and quiet sea -->
+    <line x1="94" y1="242" x2="706" y2="242" stroke="#4f483f" stroke-width="1.35" />
+
+    <!-- First delicate rays of dawn breaking gently above distant sea -->
+    <path d="M342 242 A58 58 0 0 1 458 242" stroke="#6c645a" stroke-width="1.2" stroke-dasharray="4 4" />
+    <path d="M312 242 A88 88 0 0 1 488 242" stroke="#a69e94" stroke-width="0.95" stroke-dasharray="3 6" />
+    <line x1="400" y1="126" x2="400" y2="152" stroke="#8d8479" stroke-width="1" />
+    <line x1="336" y1="148" x2="352" y2="168" stroke="#9e958a" stroke-width="0.95" />
+    <line x1="464" y1="148" x2="448" y2="168" stroke="#9e958a" stroke-width="0.95" />
+    <line x1="286" y1="194" x2="310" y2="204" stroke="#b4aca2" stroke-width="0.9" />
+    <line x1="514" y1="194" x2="490" y2="204" stroke="#b4aca2" stroke-width="0.9" />
+
+    <!-- Fading quiet night stars at top corners -->
+    <path d="M214 96 L216 102 L222 104 L216 106 L214 112 L212 106 L206 104 L212 102 Z" stroke="#7c7469" stroke-width="0.95" />
+    <path d="M584 86 L586 92 L592 94 L586 96 L584 102 L582 96 L576 94 L582 92 Z" stroke="#7c7469" stroke-width="0.95" />
+    <circle cx="294" cy="84" r="1.5" fill="#9e958a" stroke="none" />
+    <circle cx="512" cy="96" r="1.5" fill="#9e958a" stroke="none" />
+    <circle cx="642" cy="144" r="1.3" fill="#b4aca2" stroke="none" />
+    <!-- Soft layered clouds near horizon -->
+    <path d="M138 178 Q176 164 218 178 Q242 172 264 182" stroke="#9e958a" stroke-width="1" />
+    <path d="M536 174 Q576 158 618 174 Q644 168 666 178" stroke="#9e958a" stroke-width="1" />
+
+    <!-- Calm reflecting water ripples extending toward shore -->
+    <path d="M352 256 Q400 252 448 256" stroke="#6f675d" stroke-width="1.15" />
+    <path d="M326 272 Q400 267 474 272" stroke="#7d756b" stroke-width="1.1" />
+    <path d="M294 290 Q400 284 506 290" stroke="#8d8479" stroke-width="1.05" />
+    <path d="M332 308 Q400 304 468 308" stroke="#9e958a" stroke-width="1" />
+    <path d="M132 276 Q178 272 224 276" stroke="#b6afa6" stroke-width="0.95" />
+    <path d="M572 280 Q624 276 672 280" stroke="#b6afa6" stroke-width="0.95" />
+    <path d="M168 318 Q226 314 276 318" stroke="#c2bbb1" stroke-width="0.9" />
+    <path d="M526 322 Q588 318 642 322" stroke="#c2bbb1" stroke-width="0.9" />
+
+    <!-- Wooden pier extending peacefully from bottom center into calm water -->
+    <path d="M266 398 L334 316 L466 316 L534 398" stroke="#302b26" stroke-width="1.9" />
+    <line x1="334" y1="316" x2="466" y2="316" stroke="#302b26" stroke-width="1.8" />
+    <line x1="318" y1="336" x2="482" y2="336" stroke="#4f483f" stroke-width="1.35" />
+    <line x1="302" y1="356" x2="498" y2="356" stroke="#4f483f" stroke-width="1.35" />
+    <line x1="286" y1="376" x2="514" y2="376" stroke="#4f483f" stroke-width="1.35" />
+    <line x1="266" y1="398" x2="534" y2="398" stroke="#302b26" stroke-width="1.8" />
+    <!-- Pier support posts -->
+    <line x1="338" y1="316" x2="338" y2="344" stroke="#5b544c" stroke-width="1.3" />
+    <line x1="462" y1="316" x2="462" y2="344" stroke="#5b544c" stroke-width="1.3" />
+
+    <!-- Warm glass lantern resting steadily at the end of the pier -->
+    <g transform="translate(374, 240)">
+      <!-- Soft glow halo -->
+      <circle cx="26" cy="52" r="46" stroke="#d5cfc6" stroke-width="0.9" stroke-dasharray="3 6" />
+      <circle cx="26" cy="52" r="32" stroke="#bab3a8" stroke-width="1" stroke-dasharray="2 4" />
+      <!-- Lantern ring handle -->
+      <path d="M16 14 C16 4 36 4 36 14" stroke="#302b26" stroke-width="1.5" />
+      <!-- Lantern cap -->
+      <path d="M10 24 L26 12 L42 24 Z" fill="#faf9f6" stroke="#2c2722" stroke-width="1.7" />
+      <line x1="6" y1="24" x2="46" y2="24" stroke="#2c2722" stroke-width="1.8" />
+      <!-- Glass body -->
+      <path d="M11 24 L9 74 L43 74 L41 24 Z" fill="#ffffff" stroke="#2c2722" stroke-width="1.7" />
+      <line x1="26" y1="24" x2="26" y2="74" stroke="#9e958a" stroke-width="0.9" />
+      <!-- Steadfast inner flame -->
+      <path d="M26 64 C20 55 21 44 26 36 C31 44 32 55 26 64 Z" fill="#f7f3ea" stroke="#302b26" stroke-width="1.45" />
+      <path d="M26 60 C23.5 55 24 49 26 45 C28 49 28.5 55 26 60 Z" stroke="#6c645a" stroke-width="0.9" />
+      <!-- Lantern base -->
+      <rect x="6" y="74" width="40" height="7" rx="1.5" fill="#faf9f6" stroke="#2c2722" stroke-width="1.7" />
+    </g>
+
+    <!-- Single gentle wildflower / reed growing beside right shore -->
+    <path d="M622 396 C624 366 632 338 644 316" stroke="#5b544c" stroke-width="1.3" />
+    <path d="M636 396 C640 374 648 352 660 338" stroke="#7c7469" stroke-width="1.1" />
+    <path d="M644 316 C638 308 642 300 648 304 C652 308 648 314 644 316 Z" stroke="#5b544c" stroke-width="1.1" />
+    <path d="M178 396 C174 370 166 348 156 328" stroke="#6c645a" stroke-width="1.2" />
+    <path d="M162 396 C160 378 152 362 142 348" stroke="#857c72" stroke-width="1.05" />
+
+    <!-- Subtle bottom baseline -->
+    <line x1="120" y1="406" x2="680" y2="406" stroke="#8d8479" stroke-width="1" stroke-dasharray="14 8" />
+  </g>
+</svg>

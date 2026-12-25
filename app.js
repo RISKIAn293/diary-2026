@@ -5,8 +5,9 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'diary_2026_ebook_v17';
+  const STORAGE_KEY = 'diary_2026_ebook_v18';
   const LEGACY_KEYS = [
+    'diary_2026_ebook_v17',
     'diary_2026_ebook_v16',
     'diary_2026_ebook_v15',
     'diary_2026_ebook_v14',
@@ -80,18 +81,18 @@
   };
 
   const MOOD_ARC_POINTS = [
-    { x: 20, y: 118, month: 'Jan', mood: 'Sunyi', label: 'Prolog · Datar & Sepi', entryId: 'pembuka-2026' },
-    { x: 49, y: 46, month: 'Mar', mood: 'Hangat', label: '29 Maret · Usia 21 & Tiga Kue', entryId: 'maret-ulang-tahun-2026' },
-    { x: 78, y: 102, month: 'Apr', mood: 'Berdamai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
-    { x: 107, y: 62, month: 'Agu', mood: 'Bersyukur', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
-    { x: 136, y: 30, month: 'Okt', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
-    { x: 165, y: 98, month: 'Jeda', mood: 'Jeda', label: 'Untuk Kamu · Menjaga Jarak', entryId: 'untuk-kamu-2026' },
-    { x: 194, y: 82, month: 'Nov', mood: 'Doa', label: 'Desember · Menitipkan Doa', entryId: 'desember-2026' },
-    { x: 223, y: 42, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
-    { x: 252, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
-    { x: 281, y: 112, month: '21 Des', mood: 'Senyap', label: '21 Des · Hangat Menjadi Diam', entryId: 'desember-21-senyap-2026' },
-    { x: 310, y: 92, month: '22 Des', mood: 'Melepaskan', label: '22 Des · Melepaskan & Janji Diri', entryId: 'desember-22-melepaskan-2026' },
-    { x: 340, y: 48, month: '23 Des', mood: 'Syukur', label: '23 Des · Penutup Resmi Diary 2026', entryId: 'desember-23-penutup-2026' },
+    { x: 42, y: 118, month: 'Jan', mood: 'Sunyi', label: 'Prolog · Datar & Sepi', entryId: 'pembuka-2026' },
+    { x: 70, y: 46, month: 'Mar', mood: 'Hangat', label: '29 Maret · Usia 21 & Tiga Kue', entryId: 'maret-ulang-tahun-2026' },
+    { x: 98, y: 102, month: 'Apr', mood: 'Damai', label: 'April · Berdamai & Memilih Diri', entryId: 'april-2026' },
+    { x: 126, y: 62, month: 'Agu', mood: 'Syukur', label: 'Agustus · Rumah KSE', entryId: 'agustus-2026' },
+    { x: 154, y: 30, month: 'Okt', mood: 'Berbinar', label: 'Oktober · Ruang Rapat & Bakso', entryId: 'oktober-2026' },
+    { x: 182, y: 94, month: 'Nov', mood: 'Jeda', label: 'Surat & Terima Kasih Oktober', entryId: 'untuk-kamu-2026' },
+    { x: 210, y: 44, month: '1 Des', mood: 'Harapan', label: '1 Desember · Senja Magrib', entryId: 'desember-kesempatan-2026' },
+    { x: 238, y: 20, month: '6 Des', mood: 'Berlabuh', label: '6 Des · Naila, Pelabuhanku', entryId: 'desember-pelabuhanku-2026' },
+    { x: 266, y: 52, month: '20 Des', mood: 'Belajar', label: '20 Des · Tanggal & Orang Terindah', entryId: 'desember-20-2026' },
+    { x: 294, y: 114, month: '21 Des', mood: 'Senyap', label: '21 Des · Hangat Menjadi Diam', entryId: 'desember-21-senyap-2026' },
+    { x: 320, y: 90, month: '22 Des', mood: 'Ikhlas', label: '22–23 Des · Melepaskan & Bangkit', entryId: 'desember-22-melepaskan-2026' },
+    { x: 346, y: 58, month: 'End', mood: 'Doa', label: 'The End 2026 · Bersatu dalam Doa', entryId: 'the-end-2026-doa' },
   ];
 
   const MONTHS_ID = [
@@ -451,6 +452,7 @@
     'desember-21-senyap-2026': 'rindu',
     'desember-22-melepaskan-2026': 'sunyi',
     'desember-23-penutup-2026': 'harapan',
+    'the-end-2026-doa': 'sunyi',
   };
 
   const CURATED_EMBED_TRACKS = [
@@ -511,12 +513,13 @@
     { id: 'desember-2026', label: 'Bab 8 · Desember' },
     { id: 'desember-kesempatan-2026', label: 'Bab 9 · 1 Des Kesempatan' },
     { id: 'desember-pelabuhanku-2026', label: 'Bab 10 · 6 Des Pelabuhanku' },
-    { id: 'desember-20-2026', label: 'Bab 11 · 20 Desember' },
-    { id: 'orang-terindah-2026', label: 'Bab 12 · Orang Terindah' },
-    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 13 · Akhir 2026 (Kita Ke Sana)' },
+    { id: 'akhir-2026-kita-ke-sana', label: 'Bab 11 · Harapan 2026 (Kita Ke Sana)' },
+    { id: 'desember-20-2026', label: 'Bab 12 · 20 Desember' },
+    { id: 'orang-terindah-2026', label: 'Bab 13 · Orang Terindah' },
     { id: 'desember-21-senyap-2026', label: 'Bab 14 · 21 Des Senyap' },
     { id: 'desember-22-melepaskan-2026', label: 'Bab 15 · 22 Des Melepaskan' },
     { id: 'desember-23-penutup-2026', label: 'Bab 16 · 23 Des Penutup Resmi' },
+    { id: 'the-end-2026-doa', label: 'Bab 17 · The End 2026 (Doa)' },
     { id: 'puisi-penutup', label: 'Epilog · Puisi Penutup' },
     { id: 'umum', label: 'Semua Bab (Cadangan)' },
   ];
@@ -549,6 +552,16 @@
         'the scientist',
       ],
       artists: [],
+    },
+    {
+      slot: 'the-end-2026-doa',
+      titles: [
+        'yura yunita',
+        'sorai',
+        'gala bunga matahari',
+        'cahaya',
+      ],
+      artists: ['yura yunita'],
     },
     {
       slot: 'desember-23-penutup-2026',
@@ -618,7 +631,6 @@
       titles: [
         'april',
         'pamit',
-        'sorai',
         'mesin waktu',
         'let it go',
         'happier',
@@ -710,13 +722,12 @@
         'sedikit lebih lama',
         'peri cintaku',
         'monokrom',
-        'tenang',
         'sesuatu di jogja',
         'senja di jakarta',
         'river flows in you',
         'pluto projector',
       ],
-      artists: ['yura yunita', 'adhitia sofyan', 'yiruma', 'rex orange county'],
+      artists: ['adhitia sofyan', 'yiruma', 'rex orange county'],
     },
     {
       slot: 'orang-terindah-2026',
@@ -755,7 +766,6 @@
       slot: 'desember-2026',
       titles: [
         'kota ini tak sama tanpamu',
-        'gala bunga matahari',
         'hanya rindu',
         'kisah sempurna',
         'desember',
@@ -778,7 +788,6 @@
         'salahi aku',
         'ku jatuh cinta lagi',
         'berharap pada timur',
-        'cahaya',
         'pelangi',
         'seberapa pantas',
         'nuvole bianche',
@@ -2472,6 +2481,12 @@
       'gonna live forever in me',
       'everglow',
     ],
+    'the-end-2026-doa': [
+      'yura yunita',
+      'sorai',
+      'gala bunga matahari',
+      'cahaya',
+    ],
     'puisi-penutup': ['masa indah lainnnya', 'masa ini nanti'],
   };
 
@@ -2504,7 +2519,9 @@
   function pickTracksForSlot(slotId) {
     let chain;
     if (slotId === 'puisi-penutup') {
-      chain = ['puisi-penutup', 'desember-23-penutup-2026', 'desember-22-melepaskan-2026', 'akhir-2026-kita-ke-sana', 'desember-pelabuhanku-2026', 'umum'];
+      chain = ['puisi-penutup', 'the-end-2026-doa', 'desember-23-penutup-2026', 'desember-22-melepaskan-2026', 'akhir-2026-kita-ke-sana', 'umum'];
+    } else if (slotId === 'the-end-2026-doa') {
+      chain = ['the-end-2026-doa', 'desember-23-penutup-2026', 'desember-22-melepaskan-2026', 'umum'];
     } else if (slotId === 'desember-23-penutup-2026') {
       chain = ['desember-23-penutup-2026', 'desember-22-melepaskan-2026', 'akhir-2026-kita-ke-sana', 'umum'];
     } else if (slotId === 'desember-22-melepaskan-2026') {
@@ -3079,10 +3096,11 @@
     'desember-pelabuhanku-2026': '6 Des',
     'desember-20-2026': '20 Des',
     'orang-terindah-2026': 'Orang Terindah',
-    'akhir-2026-kita-ke-sana': 'Akhir 2026',
+    'akhir-2026-kita-ke-sana': 'Kita Ke Sana',
     'desember-21-senyap-2026': '21 Des',
     'desember-22-melepaskan-2026': '22 Des',
     'desember-23-penutup-2026': '23 Des',
+    'the-end-2026-doa': 'The End 2026',
     'puisi-penutup': 'Puisi Penutup',
     umum: 'Umum',
   };
@@ -4691,22 +4709,22 @@
       entryId: 'desember-pelabuhanku-2026',
     },
     {
+      period: '14 Desember',
+      title: 'Harapan 2026 — Mari Kita Ke Sana',
+      sub: 'Merayakan hari-hari sederhana & mimpi menuju 2027',
+      entryId: 'akhir-2026-kita-ke-sana',
+    },
+    {
       period: '20 Desember',
       title: 'Takdir yang Kusyukuri & Belajar Menjaga',
       sub: 'Tentang sebuah tanggal, hal kecil & memberi ruang',
       entryId: 'desember-20-2026',
     },
     {
-      period: 'Des · Khusus',
+      period: '20–21 Des',
       title: 'Orang Terindah Jatuh Kepada Kamu',
       sub: 'Persembahan khusus & 5 sketsa potret Naila Salsabila',
       entryId: 'orang-terindah-2026',
-    },
-    {
-      period: 'Akhir 2026',
-      title: 'Mari Kita Ke Sana — Menuju 2027',
-      sub: 'Merayakan hari-hari sederhana & melangkah bersama',
-      entryId: 'akhir-2026-kita-ke-sana',
     },
     {
       period: '21 Desember',
@@ -4725,6 +4743,12 @@
       title: 'Penutup Resmi Diary 2026',
       sub: 'Syukur, KSE Aksantara & Abhyudaya, Naila & langkah ke 2027',
       entryId: 'desember-23-penutup-2026',
+    },
+    {
+      period: 'The End 2026',
+      title: 'Menerima Segala Rasa & Bersatu dalam Doa',
+      sub: 'Menitipkan seluruh kejadian 2026 dan yang hilang kepada Sang Kuasa',
+      entryId: 'the-end-2026-doa',
     },
   ];
 
@@ -4882,12 +4906,12 @@
             <stop offset="100%" stop-color="currentColor" stop-opacity="0.01"></stop>
           </linearGradient>
         </defs>
-        <line class="mood-arc-grid" x1="16" y1="32" x2="344" y2="32"></line>
-        <line class="mood-arc-grid" x1="16" y1="78" x2="344" y2="78"></line>
-        <line class="mood-arc-grid" x1="16" y1="124" x2="344" y2="124"></line>
-        <text class="mood-arc-axis" x="16" y="26">Berbinar</text>
-        <text class="mood-arc-axis" x="16" y="72">Hangat</text>
-        <text class="mood-arc-axis" x="16" y="118">Sunyi</text>
+        <line class="mood-arc-grid" x1="36" y1="32" x2="352" y2="32"></line>
+        <line class="mood-arc-grid" x1="36" y1="78" x2="352" y2="78"></line>
+        <line class="mood-arc-grid" x1="36" y1="124" x2="352" y2="124"></line>
+        <text class="mood-arc-axis" x="3" y="34">Berbinar</text>
+        <text class="mood-arc-axis" x="3" y="80">Hangat</text>
+        <text class="mood-arc-axis" x="3" y="126">Sunyi</text>
         <path class="mood-arc-area" d="${areaD}" fill="url(#moodArcFillGrad)"></path>
         <path class="mood-arc-line" d="${lineD}"></path>
         ${dotsMarkup}
@@ -7033,7 +7057,8 @@
       slot === 'orang-terindah-2026' ||
       slot === 'akhir-2026-kita-ke-sana' ||
       slot === 'desember-22-melepaskan-2026' ||
-      slot === 'desember-23-penutup-2026'
+      slot === 'desember-23-penutup-2026' ||
+      slot === 'the-end-2026-doa'
     ) {
       return 'stars';
     }
@@ -7071,7 +7096,8 @@
       slot === 'desember-2026' ||
       slot === 'desember-20-2026' ||
       slot === 'desember-22-melepaskan-2026' ||
-      slot === 'desember-23-penutup-2026'
+      slot === 'desember-23-penutup-2026' ||
+      slot === 'the-end-2026-doa'
     ) {
       return 'desember';
     }

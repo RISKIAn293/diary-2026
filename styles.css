@@ -4857,19 +4857,19 @@ html[data-theme='lamp'] .btn-action--resume {
   height: 100%;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .mood-arc-sub {
-  margin: 0 0 2px;
-  font-size: 11.5px;
-  line-height: 1.45;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
   color: var(--ink-muted);
 }
 
 .mood-arc-chart {
   width: 100%;
-  padding: 10px 8px 6px;
+  padding: 7px 6px 4px;
   border-radius: 9px;
   border: 1px solid var(--paper-rule);
   background: rgba(139, 94, 60, 0.035);
@@ -4892,8 +4892,8 @@ html[data-theme='lamp'] .btn-action--resume {
 .mood-arc-axis {
   fill: var(--ink-muted);
   font-family: var(--font-ui);
-  font-size: 8.5px;
-  letter-spacing: 0.04em;
+  font-size: 7.5px;
+  letter-spacing: 0.02em;
 }
 
 .mood-arc-line {
@@ -4935,27 +4935,28 @@ html[data-theme='lamp'] .btn-action--resume {
 .mood-arc-month {
   fill: var(--ink-soft);
   font-family: var(--font-ui);
-  font-size: 9px;
+  font-size: 7.4px;
   font-weight: 600;
 }
 
 .mood-arc-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .mood-arc-chip {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 3.5px 8px;
+  gap: 4px;
+  padding: 2.5px 6.5px;
   border-radius: 999px;
   border: 1px solid var(--paper-rule);
   background: transparent;
   color: var(--ink-soft);
   font-family: var(--font-ui);
-  font-size: 10.5px;
+  font-size: 10px;
+  line-height: 1.25;
   cursor: pointer;
   transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
@@ -4973,7 +4974,8 @@ html[data-theme='lamp'] .btn-action--resume {
 
 .mood-colophon {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 7px;
+  padding-bottom: 2px;
   border-top: 1px solid var(--paper-rule);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));

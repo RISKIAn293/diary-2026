@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#ffffff" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Tall quiet night window frame -->
+    <rect x="242" y="42" width="316" height="224" stroke="#302b26" stroke-width="2" />
+    <rect x="252" y="52" width="296" height="204" stroke="#5b544c" stroke-width="1.15" />
+    <line x1="400" y1="52" x2="400" y2="256" stroke="#3f3933" stroke-width="1.5" />
+    <line x1="252" y1="164" x2="548" y2="164" stroke="#3f3933" stroke-width="1.4" />
+    <!-- Window sill -->
+    <path d="M226 266 L574 266 L566 278 L234 278 Z" fill="#faf9f6" stroke="#302b26" stroke-width="1.7" />
+
+    <!-- Calm night sky outside: crescent moon, stars & soft shooting star -->
+    <path d="M466 86 A22 22 0 1 0 492 114 A17 17 0 1 1 466 86 Z" stroke="#3b352f" stroke-width="1.5" />
+    <path d="M312 88 L314 95 L321 97 L314 99 L312 106 L310 99 L303 97 L310 95 Z" stroke="#5e564d" stroke-width="1" />
+    <path d="M432 126 L434 131 L439 133 L434 135 L432 140 L430 135 L425 133 L430 131 Z" stroke="#6f675d" stroke-width="0.95" />
+    <path d="M288 134 L344 106" stroke="#9e958a" stroke-width="1" stroke-dasharray="18 5 6 6" />
+    <circle cx="282" cy="76" r="1.5" fill="#6f675d" stroke="none" />
+    <circle cx="356" cy="78" r="1.4" fill="#857c72" stroke="none" />
+    <circle cx="516" cy="84" r="1.5" fill="#6f675d" stroke="none" />
+    <circle cx="526" cy="138" r="1.2" fill="#8d8479" stroke="none" />
+    <circle cx="372" cy="136" r="1.3" fill="#8d8479" stroke="none" />
+    <!-- Soft distant treeline silhouette -->
+    <path d="M254 254 C272 226 296 228 314 242 C332 218 364 222 384 244 C412 224 446 226 468 242 C492 220 524 226 546 254" stroke="#6c645a" stroke-width="1.2" />
+
+    <!-- Subtle starlight beam descending onto prayer hands -->
+    <polygon points="324,256 476,256 548,396 252,396" fill="#f6f4f0" stroke="none" opacity="0.72" />
+
+    <!-- Quiet wooden prayer/writing table -->
+    <line x1="126" y1="306" x2="674" y2="306" stroke="#302b26" stroke-width="1.8" />
+    <line x1="140" y1="315" x2="660" y2="315" stroke="#b6afa6" stroke-width="1" />
+
+    <!-- Closed thick diary resting gently to the left -->
+    <path d="M160 286 L282 286 L290 306 L152 306 Z" fill="#ffffff" stroke="#36302a" stroke-width="1.6" />
+    <path d="M158 306 L158 318 L288 318 L288 306" fill="#faf9f7" stroke="#4f483f" stroke-width="1.2" />
+    <line x1="166" y1="312" x2="282" y2="312" stroke="#9e958a" stroke-width="0.9" />
+    <line x1="184" y1="296" x2="256" y2="296" stroke="#857c72" stroke-width="1" />
+
+    <!-- Small glass candle glowing softly on the right -->
+    <path d="M566 274 L566 306 L596 306 L596 274 Z" fill="#ffffff" stroke="#3b352f" stroke-width="1.5" />
+    <ellipse cx="581" cy="274" rx="15" ry="3.2" stroke="#5b544c" stroke-width="1.1" />
+    <path d="M581 271 C575 262 577 251 581 245 C585 251 587 262 581 271 Z" fill="#faf8f3" stroke="#302b26" stroke-width="1.3" />
+    <circle cx="581" cy="258" r="19" stroke="#bab3a8" stroke-width="0.85" stroke-dasharray="2 4" />
+    <circle cx="581" cy="258" r="30" stroke="#d5cfc6" stroke-width="0.75" stroke-dasharray="2 6" />
+
+    <!-- Serene cupped hands raised gently in silent prayer (center foreground) -->
+    <path d="M310 404 C318 370 326 346 340 328 C350 314 366 306 376 312 C384 316 392 332 396 346" fill="#fefefe" stroke="#2d2823" stroke-width="1.8" />
+    <path d="M490 404 C482 370 474 346 460 328 C450 314 434 306 424 312 C416 316 408 332 404 346" fill="#fefefe" stroke="#2d2823" stroke-width="1.8" />
+    <!-- Cupped inner palms & delicate fingers -->
+    <path d="M342 328 C354 338 374 352 400 354 C426 352 446 338 458 328" stroke="#3b352f" stroke-width="1.4" />
+    <path d="M352 346 C368 358 386 364 400 364 C414 364 432 358 448 346" stroke="#5e564d" stroke-width="1.15" />
+    <path d="M332 356 C352 374 378 386 400 386 C422 386 448 374 468 356" stroke="#4f483f" stroke-width="1.35" />
+    <line x1="400" y1="346" x2="400" y2="386" stroke="#7c7469" stroke-width="1" />
+    <!-- Gentle ascending prayer wisps / light motes above cupped palms -->
+    <path d="M388 324 Q382 308 390 294" stroke="#9e958a" stroke-width="1" />
+    <path d="M412 324 Q418 308 410 294" stroke="#9e958a" stroke-width="1" />
+    <path d="M400 320 L400 284" stroke="#857c72" stroke-width="0.95" stroke-dasharray="3 5" />
+    <path d="M400 266 L402 272 L408 274 L402 276 L400 282 L398 276 L392 274 L398 272 Z" stroke="#6f675d" stroke-width="0.95" />
+
+    <!-- Ground / foreground edge -->
+    <line x1="150" y1="404" x2="650" y2="404" stroke="#7c7469" stroke-width="1.1" stroke-dasharray="14 8" />
+  </g>
+</svg>
