@@ -4645,6 +4645,39 @@
       pages.pop();
     }
 
+    // Balance any sparse 1-2 line trailing closing page (<= 28 words without media)
+    if (pages.length >= 2) {
+      const last = pages[pages.length - 1];
+      const prev = pages[pages.length - 2];
+      const lastTypes = last._blockTypes || [];
+      const hasMedia = lastTypes.some((t) =>
+        t === 'sketch' || t === 'polaroid' || t === 'literary-quote' || t === 'entry-header'
+      );
+      const lastWords = last.nodes
+        .map((n) => (n.textContent || '').trim())
+        .join(' ')
+        .split(/\s+/)
+        .filter(Boolean).length;
+
+      if (!hasMedia && lastWords <= 28 && prev.nodes.length >= 2) {
+        const prevTypes = prev._blockTypes || [];
+        const borrowedNode = prev.nodes[prev.nodes.length - 1];
+        const borrowedType = prevTypes[prevTypes.length - 1];
+        if (borrowedType !== 'entry-header' && borrowedType !== 'epigraph') {
+          const candidate = [
+            borrowedNode.cloneNode(true),
+            ...last.nodes.map((n) => n.cloneNode(true)),
+          ];
+          if (!measureContentOverflow(candidate, maxHeight)) {
+            prev.nodes.pop();
+            prevTypes.pop();
+            last.nodes.unshift(borrowedNode);
+            lastTypes.unshift(borrowedType);
+          }
+        }
+      }
+    }
+
     // Strip internal _blockTypes metadata
     for (const p of pages) {
       delete p._blockTypes;
